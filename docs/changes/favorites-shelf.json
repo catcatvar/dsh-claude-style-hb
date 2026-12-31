@@ -1,0 +1,8 @@
+{
+  "at": "2027-01-01",
+  "group": "new",
+  "order": 3,
+  "external": true,
+  "zh": "收藏夹，在侧边栏顶部列出已收藏的会话并可直接给它们下达任务",
+  "en": "Favorites shelf listing the favorite sessions at the top of the sidebar, with a task input on each row"
+}

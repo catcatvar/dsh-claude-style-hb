@@ -1,0 +1,135 @@
+/* The favorites shelf (D122): the skin's own section above the workspace list.
+   It borrows the sidebar's row size and ink so it reads as part of the tree, and
+   carries no colour of its own. */
+body[data-dsh-claude-style] .dsh-claude-fav-shelf {
+  margin-block: 2px 6px;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--dsw-alias-label-secondary, #70686a);
+  font-family: var(--dsw-font-family);
+  font-size: calc(12px * var(--dsh-claude-interface-font-scale, 1));
+  line-height: 16px;
+  user-select: none;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-head:hover {
+  background: var(--dsh-claude-hover-bg, rgba(0, 0, 0, 0.08));
+}
+body[data-dsh-claude-style] .dsh-claude-fav-chevron {
+  width: 12px;
+  text-align: center;
+  font-size: 10px;
+  opacity: 0.7;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-count {
+  flex: none;
+  opacity: 0.7;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-family: var(--dsw-font-family);
+}
+body[data-dsh-claude-style] .dsh-claude-fav-row:hover {
+  background: var(--dsh-claude-hover-bg, rgba(0, 0, 0, 0.08));
+}
+body[data-dsh-claude-style] .dsh-claude-fav-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dsw-alias-label-tertiary, #9a9294);
+}
+body[data-dsh-claude-style] .dsh-claude-fav-dot[data-running="true"] {
+  background: var(--dsw-alias-brand-primary, #d97757);
+}
+body[data-dsh-claude-style] .dsh-claude-fav-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, #70686a);
+  font: inherit;
+  font-size: calc(13px * var(--dsh-claude-interface-font-scale, 1));
+  line-height: 18px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-row[data-live="true"]:hover .dsh-claude-fav-open {
+  color: var(--dsw-alias-label-primary, #161616);
+}
+body[data-dsh-claude-style] .dsh-claude-fav-open:disabled,
+body[data-dsh-claude-style] .dsh-claude-fav-act:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-act {
+  flex: none;
+  height: 22px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, #70686a);
+  font: inherit;
+  font-size: calc(11px * var(--dsh-claude-interface-font-scale, 1));
+  cursor: pointer;
+  opacity: 0;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-row:hover .dsh-claude-fav-act,
+body[data-dsh-claude-style] .dsh-claude-fav-act:focus-visible {
+  opacity: 1;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-act:hover:not(:disabled) {
+  background: var(--dsh-claude-hover-bg, rgba(0, 0, 0, 0.08));
+  color: var(--dsw-alias-label-primary, #161616);
+}
+body[data-dsh-claude-style] .dsh-claude-fav-input {
+  flex: 1 1 100%;
+  box-sizing: border-box;
+  margin: 2px 0 4px;
+  min-height: 30px;
+  max-height: 120px;
+  padding: 6px 8px;
+  border: 1px solid var(--dsw-alias-border-default, rgba(0, 0, 0, 0.14));
+  border-radius: 6px;
+  background: var(--dsw-alias-bg-default, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: calc(12px * var(--dsh-claude-interface-font-scale, 1));
+  resize: vertical;
+}
+body[data-dsh-claude-style] .dsh-claude-fav-more {
+  padding: 2px 6px;
+  color: var(--dsw-alias-label-tertiary, #9a9294);
+  font-family: var(--dsw-font-family);
+  font-size: calc(11px * var(--dsh-claude-interface-font-scale, 1));
+}

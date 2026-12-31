@@ -12,7 +12,8 @@
  * the browser half addresses the same names.
  */
 import { PACKAGE_NAME } from '@dsh-claude-style/contracts/package'
-import { MASCOT_PACK_PATH, PEAKRATE_PATH, PRICES_PATH, PROMPT_POLISH_PATH, ROUTE_PREFIX, SESSION_COMPACT_PATH, SESSION_COST_PATH, SESSION_DELETE_PATH, SESSION_PANEL_PATH, SESSION_SEARCH_PATH, SOUND_PATH, TASKBAR_BADGE_PATH, USAGE_PATH, USERNAME_PATH, WEBFONTS_PATH } from '@dsh-claude-style/contracts/routes'
+import { FAVORITES_PATH, MASCOT_PACK_PATH, PEAKRATE_PATH, PRICES_PATH, PROMPT_POLISH_PATH, ROUTE_PREFIX, SESSION_COMPACT_PATH, SESSION_COST_PATH, SESSION_DELETE_PATH, SESSION_PANEL_PATH, SESSION_SEARCH_PATH, SOUND_PATH, TASKBAR_BADGE_PATH, USAGE_PATH, USERNAME_PATH, WEBFONTS_PATH } from '@dsh-claude-style/contracts/routes'
+import { readFavoriteIds } from './favorites.js'
 import { PROMPT_POLISH_MAX, PROMPT_POLISH_NATURAL, PROMPT_POLISH_STYLES } from '@dsh-claude-style/contracts/prompt'
 import type { PromptPolishService } from './prompt-polish.js'
 import { OPTIONAL_WEBFONTS } from '@dsh-claude-style/contracts/webfonts'
@@ -387,6 +388,15 @@ export function registerRoutes(
     const polish = sharedPolish ?? (() => null)
     registerGuarded('prompt polish', 'exact', PROMPT_POLISH_PATH, ['POST'], (req, res) => {
       void polishRequest(req, res, polish).catch((error: unknown) => routeFailure(res, error))
+    })
+
+    // GET answers the favorite session ids the archive manager stored (D122). The
+    // shelf is the only reader, and a file this half cannot read answers empty so
+    // the sidebar keeps working.
+    registerGuarded('favorites', 'exact', FAVORITES_PATH, ['GET'], (_req, res) => {
+      void readFavoriteIds(ctx).then((sessionIds) => {
+        sendJson(res, 200, { sessionIds })
+      }, (error: unknown) => routeFailure(res, error))
     })
 
     register('session delete', {

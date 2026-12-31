@@ -5,7 +5,7 @@ import type { HostUiWorkspaceService } from '@dsh-claude-style/contracts/service
 import { SESSION_REWIND_COMMIT_PATH, SESSION_REWIND_PLAN_PATH } from '@dsh-claude-style/contracts/routes'
 import type { LogicalConversation, RewindAction, RewindPlan } from '@dsh-claude-style/contracts/session-rewind'
 import type { ReaderMessage } from './message-cut'
-import { seedDraft } from './message-cut'
+import { seedDraft } from '../../shared/composer-draft'
 import { refreshConversations } from './revision-history'
 
 async function request<Value>(path: string, body: unknown): Promise<Value> {

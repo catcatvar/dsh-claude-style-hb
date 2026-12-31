@@ -67,6 +67,7 @@ export interface Handles {
   taskbarBadge: FeatureHandle
   promptStash: FeatureHandle
   promptPolish: FeatureHandle
+  favoritesShelf: FeatureHandle
   sodium: FeatureHandle
   surface: FeatureHandle
   activeFirst: FeatureHandle

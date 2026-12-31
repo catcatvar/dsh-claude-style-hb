@@ -46,6 +46,7 @@
 | [D119](D119-taskbar-unread-badge.md) | 任务栏未读角标由宿主半边绘制，计数留在页面侧 |  |
 | [D120](D120-sound-manager.md) | 三个时刻各自选音色，一个触发时机与一个音量 | D89 |
 | [D121](D121-prompt-tools.md) | 暂存留在页面，润色借宿主的模型 |  |
+| [D122](D122-favorites-shelf.md) | 收藏夹是一个只读分组 |  |
 
 ## 作废的编号
 

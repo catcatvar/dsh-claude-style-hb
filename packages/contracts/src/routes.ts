@@ -97,6 +97,9 @@ export const TASKBAR_BADGE_PATH = `${ROUTE_PREFIX}/taskbar-badge`
 /** `POST { draft, style }` rewrites a draft through the host's own model (D121). */
 export const PROMPT_POLISH_PATH = `${ROUTE_PREFIX}/prompt-polish`
 
+/** `GET` answers the favorite session ids read from the archive manager's storage (D122). */
+export const FAVORITES_PATH = `${ROUTE_PREFIX}/favorites`
+
 /** `?id=` selects the session; the answer is the session panel sections' folded data (D113). */
 export const SESSION_PANEL_PATH = `${ROUTE_PREFIX}/session-panel`
 

@@ -13,8 +13,6 @@ import {
   conversationSessionId,
   currentSessionId,
   findChatTarget,
-  hostConversation,
-  hostSessions,
 } from '@dsh-claude-style/engine/host'
 import type { HostContext } from '@dsh-claude-style/engine/host'
 
@@ -23,11 +21,6 @@ import type { HostContext } from '@dsh-claude-style/engine/host'
  * Agent；插件的确认计划、文件恢复和逻辑会话关系在 rewind-client.ts 中编排，
  * 原 Session 永远不被改写（D111）。
  */
-
-/** 活动版本挂上输入框的上限：宿主要先建物理 fork、再把它的绑定交给页面。 */
-const DRAFT_SEED_WAIT_MS = 4000
-/** 两次查看绑定之间的间隔。 */
-const DRAFT_SEED_POLL_MS = 60
 
 /** 一条读者消息：它所在的会话、它的事件序号、它发出的正文，以及那一轮是否还在跑。 */
 export interface ReaderMessage {
@@ -117,32 +110,4 @@ export function answerPromptOf(ctx: HostContext, row: Element): ReaderMessage | 
   if (turn === null || flow === null) return null
   const prompt = flow.querySelector(`[${FLOW_KIND_ATTRIBUTE}="${USER_ROW_KIND}"][${CHAT_TURN_ATTRIBUTE}="${CSS.escape(turn)}"]`)
   return prompt === null ? null : readerMessageOf(ctx, prompt)
-}
-
-/**
- * 把 `text` 放进活动版本的输入框并等它真的落到那里；`send` 为真时接着用宿主的
- * 提交动作发出去（与编辑器里按 Enter 同一个入口）。
- *
- * 分岔刚返回时会话可能还没绑定到页面，读不到它的输入框；这里按固定间隔再看，
- * 到上限还没有就抛出 —— 分岔已经把消息切掉了，读者的文字不能悄悄不见。
- */
-export async function seedDraft(ctx: HostContext, sessionId: string, text: string, send: boolean): Promise<void> {
-  const deadline = Date.now() + DRAFT_SEED_WAIT_MS
-  for (;;) {
-    const binding = hostSessions(ctx)?.binding(sessionId)
-    const conversation = binding === undefined || binding === null ? null : hostConversation(binding.ctx)
-    if (binding !== undefined && binding !== null && conversation !== null) {
-      const input = conversation.input.for(binding.ctx)
-      input.setDraft(text)
-      if (send) {
-        if (typeof input.actions?.submit !== 'function') throw new Error('message-actions: the host composer offers no submit action')
-        input.actions.submit()
-      } else {
-        input.focus()
-      }
-      return
-    }
-    if (Date.now() >= deadline) throw new Error(`message-actions: the forked session ${sessionId} never bound its composer`)
-    await new Promise<void>((resolve) => { setTimeout(resolve, DRAFT_SEED_POLL_MS) })
-  }
 }

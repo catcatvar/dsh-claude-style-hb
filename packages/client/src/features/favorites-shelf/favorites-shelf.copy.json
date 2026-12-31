@@ -1,0 +1,17 @@
+{
+  "favoritesTitle": { "zh": "收藏", "en": "Favorites" },
+  "favoritesCollapse": { "zh": "收起收藏", "en": "Collapse favorites" },
+  "favoritesExpand": { "zh": "展开收藏", "en": "Expand favorites" },
+  "favoritesDispatch": { "zh": "下达", "en": "Send task" },
+  "favoritesPlaceholder": { "zh": "给这条会话说点什么…", "en": "Say something to this session…" },
+  "favoritesMore": { "zh": "还有 {n} 条", "en": "{n} more" },
+  "favoritesUnavailable": { "zh": "已归档或已删除", "en": "Archived or deleted" },
+  "favoritesDraftOnly": { "zh": "已填入草稿，打开这条会话后按发送", "en": "Filled into the draft; open this session and press send" },
+  "favoritesFailed": { "zh": "没能送出，请重试", "en": "Could not dispatch; try again" },
+  "favoritesShelfTitle": { "zh": "收藏夹", "en": "Favorites shelf" },
+  "favoritesShelfDesc": { "zh": "在侧边栏顶部列出已收藏的会话，可以直接给它们下达任务", "en": "List the favorite sessions at the top of the sidebar and hand tasks to them" },
+  "favoritesDispatchTitle": { "zh": "下达方式", "en": "Dispatch" },
+  "favoritesDispatchDesc": { "zh": "直接送进目标会话并提交，或者只把文字填进它的草稿", "en": "Send straight into the session, or only fill its draft" },
+  "favoritesDispatchSend": { "zh": "直接发送", "en": "Send" },
+  "favoritesDispatchDraft": { "zh": "只填草稿", "en": "Draft only" }
+}

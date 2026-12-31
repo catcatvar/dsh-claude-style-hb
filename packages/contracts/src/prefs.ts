@@ -25,6 +25,7 @@ export {
   CONTEXT_RAMP_MODE_DEFAULT,
 } from '@dsh-claude-style/contracts/context-ramp'
 import { SOUND_CHOICES, SOUND_TRIGGER_OFF, SOUND_TRIGGERS, SOUND_VOLUME_DEFAULT } from '@dsh-claude-style/contracts/sound'
+import { FAVORITES_DISPATCHES, FAVORITES_DISPATCH_SEND } from '@dsh-claude-style/contracts/favorites'
 import { PROMPT_POLISH_NATURAL, PROMPT_POLISH_STYLES } from '@dsh-claude-style/contracts/prompt'
 import { clampFontStack, FONT_NAME_MAX, FONT_STACK_MAX } from '@dsh-claude-style/contracts/typeface'
 
@@ -447,6 +448,10 @@ export const PREFS = {
   promptPolish: { type: 'boolean', default: false },
   /** How a draft is rewritten: natural prose, a structured brief, or an engineering task. */
   promptPolishStyle: { type: 'choice', values: PROMPT_POLISH_STYLES, default: PROMPT_POLISH_NATURAL },
+  /** Whether the sidebar draws the favorites shelf above the workspace list (D122). */
+  favoritesShelf: { type: 'boolean', default: false },
+  /** How a task is handed to a favorite: straight into its session, or only into its draft. */
+  favoritesDispatch: { type: 'choice', values: FAVORITES_DISPATCHES, default: FAVORITES_DISPATCH_SEND },
   /** Background system notifications; the reader grants permission from the settings switch. */
   systemNotifications: { type: 'boolean', default: false },
   /** Windows taskbar unread badge; the host half draws it, so only a desktop host carries the choice. */
