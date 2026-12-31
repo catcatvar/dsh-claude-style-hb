@@ -3,7 +3,7 @@ import type { FeatureManifest } from '../../core/feature'
 export default {
   id: 'promptPolish',
   order: 55,
-  contracts: ['composer.right-slot'],
+  contracts: ['composer.activity-slot'],
   pref: 'promptPolish',
   stylesheets: [],
   // A switch and the style it rewrites in: the host holds the model, so the row

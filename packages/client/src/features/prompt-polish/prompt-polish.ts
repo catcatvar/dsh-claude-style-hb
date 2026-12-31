@@ -10,8 +10,14 @@ import type { HostContext } from '@dsh-claude-style/engine/host'
 import type { FeatureUi } from '../../core/feature'
 import type manifest from './prompt-polish.manifest'
 
-/** The host slot the button stands in, beside the composer's own controls (D121). */
-const BUTTON_SLOT = 'conversation.input.right'
+/**
+ * The host slot the button stands in (D121): the activity seat the host's own voice
+ * input takes, entered ahead of it so the reader reaches the rewrite first.
+ */
+const BUTTON_SLOT = 'conversation.input.activity'
+
+/** Ahead of the host's own entry in that seat, which registers with the default order. */
+const BUTTON_ORDER = -10
 
 /** The draft a rewrite replaced, and the text it became, so one pair can be undone. */
 interface Rewrite {
@@ -68,7 +74,7 @@ function createPolishButton(run: () => Promise<void>) {
     const [busy, setBusy] = React.useState(false)
     return React.createElement('button', {
       type: 'button',
-      className: 'dsh-claude-prompt-tool dsh-claude-prompt-tool-right',
+      className: 'dsh-claude-prompt-tool',
       disabled: busy,
       title: copy('promptPolishButton'),
       onClick: () => {
@@ -112,7 +118,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
 
   window.addEventListener('keydown', onKeyDown, true)
   const fiber = registerSlotEntries(ctx, [{
-    options: { name: BUTTON_SLOT, id: 'claude-style-prompt-polish', order: 30 },
+    options: { name: BUTTON_SLOT, id: 'claude-style-prompt-polish', order: BUTTON_ORDER },
     component: createPolishButton(polish),
   }], 'dsh-claude-style-hb: prompt polish button')
   ui.promptPolish = {}
