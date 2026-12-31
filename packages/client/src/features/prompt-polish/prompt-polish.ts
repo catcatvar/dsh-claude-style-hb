@@ -67,7 +67,7 @@ function createPolisher(ctx: HostContext) {
 function createPolishElement(run: () => Promise<void>) {
   const button = document.createElement('button')
   button.type = 'button'
-  button.className = 'dsh-claude-prompt-tool'
+  button.className = 'dsh-claude-prompt-tool dsh-claude-prompt-tool-send'
   button.title = copy('promptPolishButton')
   button.textContent = copy('promptPolishButton')
   let busy = false

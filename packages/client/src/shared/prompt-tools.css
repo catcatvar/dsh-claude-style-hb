@@ -37,9 +37,10 @@ body[data-dsh-claude-style] .dsh-claude-prompt-tool-left {
    (D121). That arrow and the stop button beside it are lifted out of the toolbar's
    flow onto the input line (features/composer/inline.css), so a toolbar entry next
    to them is read from the same box rather than from the row: the same anchor, moved
-   left by the arrow's own box and the gap after it. */
-body[data-dsh-claude-style] [data-composer-card][data-composer-variant="inline"] .dsh-claude-prompt-tool,
-body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-composer-variant="hero"]) [data-composer-card] .dsh-claude-prompt-tool {
+   left by the arrow's own box and the gap after it. Only the rewrite takes this
+   placement; a button left in its slot stays on the toolbar line. */
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant="inline"] .dsh-claude-prompt-tool-send,
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-composer-variant="hero"]) [data-composer-card] .dsh-claude-prompt-tool-send {
   position: absolute;
   bottom: calc(var(--dsh-claude-composer-toolbar-height, 28px) + 25px);
   right: 40px;
