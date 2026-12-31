@@ -29,7 +29,7 @@ import { modelComparator as compareModelOrder } from './model-order'
 export const MODEL_CHEVRON_SVG = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg>'
 
 /** A provider group's fold choice outlives the card and the page (D12). */
-const GROUP_EXPANDED_KEY = 'dsh-claude-style:model-group-expanded:'
+const GROUP_EXPANDED_KEY = 'dsh-claude-style-hb:model-group-expanded:'
 
 function readGroupExpanded(groupId: string): boolean | null {
   try {
@@ -41,7 +41,7 @@ function readGroupExpanded(groupId: string): boolean | null {
   } catch (error) {
     // The control must keep working when browser storage is unavailable or
     // damaged; the default still gives this group a valid state (D12).
-    console.warn('dsh-claude-style: could not read a model group fold state:', error)
+    console.warn('dsh-claude-style-hb: could not read a model group fold state:', error)
     return null
   }
 }
@@ -51,7 +51,7 @@ function writeGroupExpanded(groupId: string, expanded: boolean): void {
     localStorage.setItem(GROUP_EXPANDED_KEY + groupId, String(expanded))
   } catch (error) {
     // The visible fold still follows the press; only its persistence is lost (D12).
-    console.warn('dsh-claude-style: could not save a model group fold state:', error)
+    console.warn('dsh-claude-style-hb: could not save a model group fold state:', error)
   }
 }
 

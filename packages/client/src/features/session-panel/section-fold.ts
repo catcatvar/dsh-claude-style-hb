@@ -40,7 +40,7 @@ const NATIVE_FOLD_ATTRS = [
   'data-session-panel-folded',
 ] as const
 
-export const SECTION_FOLD_STORAGE_KEY = 'dsh-claude-style.sessionPanelFolded'
+export const SECTION_FOLD_STORAGE_KEY = 'dsh-claude-style-hb.sessionPanelFolded'
 const STORAGE_KEY = SECTION_FOLD_STORAGE_KEY
 const DEFAULT_FOLDED = new Set(['claude-style-stats', 'claude-style-tokens'])
 

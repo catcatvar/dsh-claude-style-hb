@@ -73,7 +73,7 @@ let arrived = false
 const listeners = new Set<(changed: ReadonlySet<string>) => void>()
 
 function vocabulary(): PartClassVocabulary {
-  if (adopted === null) throw new Error('dsh-claude-style engine: part classes were asked for before the skin handed its vocabulary over')
+  if (adopted === null) throw new Error('dsh-claude-style-hb engine: part classes were asked for before the skin handed its vocabulary over')
   return adopted
 }
 

@@ -1,0 +1,17 @@
+{
+  "taskbarBadgeTitle": { "zh": "任务栏未读角标", "en": "Taskbar unread badge" },
+  "taskbarBadgeDesc": { "zh": "在 Windows 任务栏图标上显示等待你处理的会话数量", "en": "Show how many sessions wait on you on the Windows taskbar icon" },
+  "taskbarBadgeColorTitle": { "zh": "角标颜色", "en": "Badge colour" },
+  "taskbarBadgeColorDesc": { "zh": "角标的底色，白字在上面对比度都够高", "en": "The badge's fill; every choice keeps white ink legible" },
+  "taskbarBadgeSizeTitle": { "zh": "角标大小", "en": "Badge size" },
+  "taskbarBadgeSizeDesc": { "zh": "角标占任务栏图标的比例，图标本身的大小由系统决定", "en": "How much of the taskbar icon the badge fills; the icon's own size is the system's" },
+  "taskbarBadgeClay": { "zh": "陶土", "en": "Clay" },
+  "taskbarBadgeInk": { "zh": "墨黑", "en": "Ink" },
+  "taskbarBadgeBlue": { "zh": "蓝", "en": "Blue" },
+  "taskbarBadgeGreen": { "zh": "绿", "en": "Green" },
+  "taskbarBadgeRed": { "zh": "红", "en": "Red" },
+  "taskbarBadgeViolet": { "zh": "紫", "en": "Violet" },
+  "taskbarBadgeSmall": { "zh": "小", "en": "Small" },
+  "taskbarBadgeMedium": { "zh": "中", "en": "Medium" },
+  "taskbarBadgeLarge": { "zh": "大", "en": "Large" }
+}

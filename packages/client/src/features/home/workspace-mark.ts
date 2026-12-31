@@ -86,7 +86,7 @@ export function installWorkspaceExecutionMark(ctx: HostContext): { dispose(): vo
       name: HERO_WORKSPACE_MARK_SLOT,
       id: 'claude-style-execution-host',
       order: 20,
-    }, component)), 'dsh-claude-style: hero workspace mark')
+    }, component)), 'dsh-claude-style-hb: hero workspace mark')
   })
   return {
     dispose() {

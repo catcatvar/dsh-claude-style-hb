@@ -53,7 +53,7 @@ export function createModelTeamIcon(options: {
     }
   }
 
-  const declaredFiber: HostFiber | null = watchSlotDeclared(options.ctx, TEAM_ICON_SLOT_KEY, 'dsh-claude-style: team icon declaration', next => {
+  const declaredFiber: HostFiber | null = watchSlotDeclared(options.ctx, TEAM_ICON_SLOT_KEY, 'dsh-claude-style-hb: team icon declaration', next => {
     if (disposed) return
     declared = next
     if (!next) {

@@ -11,7 +11,7 @@ import webpDecoder from '@jsquash/webp/codec/dec/webp_dec.js'
 import { defaultOptions } from '@jsquash/webp/meta.js'
 
 export const INLINE_LIMIT_BYTES = 16 * 1024
-export const ASSETS_ROUTE = '/dsh-claude-style/assets/'
+export const ASSETS_ROUTE = '/dsh-claude-style-hb/assets/'
 export const ASSETS_MANIFEST = 'manifest.json'
 export const FONT_DIR = 'fonts'
 /** Anthropic's fonts are repository-only and never enter the package. */

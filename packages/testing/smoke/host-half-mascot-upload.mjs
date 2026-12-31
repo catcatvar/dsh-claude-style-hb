@@ -5,7 +5,7 @@ import path from 'node:path'
 import { setTimeout as pause } from 'node:timers/promises'
 import { check } from './shared.mjs'
 
-const ROUTE = '/dsh-claude-style/mascot-packs'
+const ROUTE = '/dsh-claude-style-hb/mascot-packs'
 const BOUNDARY = 'smokeUploadBoundary'
 const WEBP = Buffer.from('UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA', 'base64')
 const LIMIT = 448 * 1024 * 1024
@@ -23,7 +23,7 @@ async function until(condition) {
 }
 
 export async function hostMascotUpload({ host, browser, home }) {
-  const root = path.join(home, 'dsh-claude-style', 'mascots')
+  const root = path.join(home, 'dsh-claude-style-hb', 'mascots')
   const stages = () => fs.existsSync(root) ? fs.readdirSync(root).filter(name => name.startsWith('.incoming-')) : []
   const server = http.createServer((req, res) => { void host.routes[ROUTE].handler(req, res) })
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))

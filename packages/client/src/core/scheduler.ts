@@ -64,6 +64,7 @@ export interface Handles {
   settingsNav: FeatureHandle
   soundCues: FeatureHandle
   systemNotifications: FeatureHandle
+  taskbarBadge: FeatureHandle
   sodium: FeatureHandle
   surface: FeatureHandle
   activeFirst: FeatureHandle

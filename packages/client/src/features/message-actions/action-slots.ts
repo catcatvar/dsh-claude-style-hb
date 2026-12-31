@@ -68,13 +68,13 @@ export function installMessageActionSlots(
       scope.effect(() => slots.inject(slotName, () => {
         declared.add(slotName)
         updateActive()
-        const unregister = slots.register({ name: slotName, id: 'dsh-claude-style:message-actions' }, ActionSlotItem)
+        const unregister = slots.register({ name: slotName, id: 'dsh-claude-style-hb:message-actions' }, ActionSlotItem)
         return () => {
           unregister()
           declared.delete(slotName)
           updateActive()
         }
-      }), `dsh-claude-style: ${slotName}`)
+      }), `dsh-claude-style-hb: ${slotName}`)
     }
   })
 

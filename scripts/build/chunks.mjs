@@ -63,7 +63,7 @@ const chunkFileName = (id) => `client.${id}.js`
  * chunk's exports are therefore its body, which the bundle runs against the
  * modules it shares (packages/engine/src/chunks.ts).
  */
-const chunkOpen = (packageId, id) => `/* dsh-claude-style feature chunk "${id}". GENERATED FILE — do not edit; \`npm run build\` writes it from packages/client/src/. */
+const chunkOpen = (packageId, id) => `/* dsh-claude-style-hb feature chunk "${id}". GENERATED FILE — do not edit; \`npm run build\` writes it from packages/client/src/. */
 window.__ModuleLoader__.load({
   id: ${JSON.stringify(packageId)},
   chunk: ${JSON.stringify(chunkFileName(id))},

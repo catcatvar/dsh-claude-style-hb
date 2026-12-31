@@ -44,6 +44,7 @@
 | [D116](D116-dense-stream-follow.md) | 密集流式增长直接跟随宿主位置 | D95 |
 | [D117](D117-suspend-unmounted-host-rules.md) | 组件缺席时暂停宿主的跨区域结构规则 |  |
 | [D118](D118-context-compact-capability.md) | 上下文一节按当前会话的压缩能力显示手动压缩入口 | D100 |
+| [D119](D119-taskbar-unread-badge.md) | 任务栏未读角标由宿主半边绘制，计数留在页面侧 |  |
 
 ## 作废的编号
 

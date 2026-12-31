@@ -86,7 +86,7 @@ export function mascotRoutes(ctx: DshContext) {
           cache.set(name, readPack(join(root, name), name))
         } catch (error) {
           problems.push(name)
-          console.warn('[dsh-claude-style] mascot unavailable', name, error)
+          console.warn('[dsh-claude-style-hb] mascot unavailable', name, error)
         }
       }
     }

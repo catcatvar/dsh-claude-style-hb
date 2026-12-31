@@ -144,7 +144,7 @@ export function createAccountProfile(ctx: HostContext, onChange: () => void) {
     const remote = hostRemote(ctx)
     if (account === null || typeof account.watch !== 'function' || typeof remote?.$stream !== 'function') return false
     const stream = remote.$stream({
-      name: 'dsh-claude-style account',
+      name: 'dsh-claude-style-hb account',
       open(signal: AbortSignal) { return account.watch(signal) },
       ended() { return new Error('account stream ended') }
     })
@@ -178,7 +178,7 @@ export function createAccountProfile(ctx: HostContext, onChange: () => void) {
    */
   let accountFiber: HostFiber | null = null
   if (typeof ctx.inject === 'function') {
-    accountFiber = injectAssociatedService(ctx, 'remote.account', 'dsh-claude-style: account', () => {
+    accountFiber = injectAssociatedService(ctx, 'remote.account', 'dsh-claude-style-hb: account', () => {
       if (!followAccount()) loadAccount()
       return stopFollowingAccount
     })

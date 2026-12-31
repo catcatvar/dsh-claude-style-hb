@@ -67,7 +67,7 @@ export function installWorkspacePicker(ctx: HostContext, switching: HostSnapshot
     // The factory owns this declaration. Waiting for it preserves the native picker on older hosts (D43).
     scope.effect(() => slots.inject(FACTORY_DIRECTORY_FLOW, () => slots.inject(HERO_PICKER, () => (
       slots.register({ name: HERO_PICKER, priority: -1 }, WorkspacePicker)
-    ))), 'dsh-claude-style: workspace picker')
+    ))), 'dsh-claude-style-hb: workspace picker')
   })
   return () => fiber?.dispose()
 }

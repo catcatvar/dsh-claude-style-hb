@@ -40,7 +40,7 @@ function samePlayback(a: Catalogue, b: Catalogue) {
  * mascot is ever on the page.
  */
 export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
-  const workshop = registerRightPage(ctx, 'dsh-claude-style-mascot-workshop', () => copy('packWorkshop'), Workshop, connectWorkshop)
+  const workshop = registerRightPage(ctx, 'dsh-claude-style-hb-mascot-workshop', () => copy('packWorkshop'), Workshop, connectWorkshop)
   const crab = createMascotCrab(ctx, ui)
   const whale = createMascotWhale(ctx, ui)
   const whaleGirl = createMascotWhaleGirl(ctx, ui)
@@ -65,7 +65,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   function onChange(event: Event) { setCatalogue((event as CustomEvent<Catalogue>).detail) }
   window.addEventListener(packChange, onChange)
   void getCatalogue().then(data => { if (!catalogue) setCatalogue(data) }, () => {
-    if (!disposed && !catalogue) console.warn('[dsh-claude-style] Local mascot catalogue unavailable')
+    if (!disposed && !catalogue) console.warn('[dsh-claude-style-hb] Local mascot catalogue unavailable')
   })
 
   function sync() {

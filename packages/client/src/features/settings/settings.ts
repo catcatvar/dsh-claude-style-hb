@@ -576,7 +576,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
         label() { return copy('title') },
       },
       ClaudeStyleBundleConfig,
-    )), 'dsh-claude-style: plugin page')
+    )), 'dsh-claude-style-hb: plugin page')
     // The same page also renders as a tab of the settings dialog, which keeps
     // a route to it there. Two live instances share the prefs store, so a
     // change in one shows in the other.
@@ -590,7 +590,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
         label() { return copy('title') },
       },
       ClaudeStyleSettingsSection,
-    )), 'dsh-claude-style: settings section')
+    )), 'dsh-claude-style-hb: settings section')
   })
   return () => {
     stopThemeFlip()

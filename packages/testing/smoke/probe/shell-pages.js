@@ -215,7 +215,7 @@
       // The search feature arrives in its own chunk; its registrations are read
       // once they land rather than on the first frame after the page boots.
       for (var waited = 0; waited < 3000 && !(window.__slots || []).some(function (entry) {
-        return entry.id === 'dsh-claude-style.search'
+        return entry.id === 'dsh-claude-style-hb.search'
       }); waited += 50) await sleep(50)
       // The takeover follows the host's button on a pass: the registration
       // above can land in the pass that stamps that part only afterwards. Ask
@@ -241,7 +241,7 @@
         sidebarSlot.appendChild(document.createElement('i'))
         await probe.nextPass('the search style to pass over the sidebar')
         var entries = (window.__slots || []).filter(function (entry) {
-          return entry.id === 'dsh-claude-style.search' || entry.seat === 'dsh-claude-style.search'
+          return entry.id === 'dsh-claude-style-hb.search' || entry.seat === 'dsh-claude-style-hb.search'
         })
         var panel = entries.filter(function (entry) { return entry.key === 'sidebar.panellist' })[0]
         var slot = sidebarSlot.querySelector('[data-dsh-claude-part~="search-slot"]')
@@ -256,7 +256,7 @@
         }
       }
       r.search = {
-        registered: (window.__slots || []).some(function (entry) { return entry.key === 'sidebar.panellist' && entry.id === 'dsh-claude-style.search' }),
+        registered: (window.__slots || []).some(function (entry) { return entry.key === 'sidebar.panellist' && entry.id === 'dsh-claude-style-hb.search' }),
         rowMarked: logoRow.hasAttribute('data-dsh-claude-search-row'),
         modalRendered: !!probe.searchRoot && probe.searchRoot.renders > 0,
       }

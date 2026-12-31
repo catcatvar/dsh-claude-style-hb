@@ -12,7 +12,7 @@
  * the browser half addresses the same names.
  */
 import { PACKAGE_NAME } from '@dsh-claude-style/contracts/package'
-import { MASCOT_PACK_PATH, PEAKRATE_PATH, PRICES_PATH, ROUTE_PREFIX, SESSION_COMPACT_PATH, SESSION_COST_PATH, SESSION_DELETE_PATH, SESSION_PANEL_PATH, SESSION_SEARCH_PATH, SOUND_PATH, USAGE_PATH, USERNAME_PATH, WEBFONTS_PATH } from '@dsh-claude-style/contracts/routes'
+import { MASCOT_PACK_PATH, PEAKRATE_PATH, PRICES_PATH, ROUTE_PREFIX, SESSION_COMPACT_PATH, SESSION_COST_PATH, SESSION_DELETE_PATH, SESSION_PANEL_PATH, SESSION_SEARCH_PATH, SOUND_PATH, TASKBAR_BADGE_PATH, USAGE_PATH, USERNAME_PATH, WEBFONTS_PATH } from '@dsh-claude-style/contracts/routes'
 import { OPTIONAL_WEBFONTS } from '@dsh-claude-style/contracts/webfonts'
 import { existsSync } from 'node:fs'
 import { userInfo } from 'node:os'
@@ -24,6 +24,7 @@ import type { DshContext, DshPeerScope, DshRequest, DshResponse, DshRoute, DshSc
 import { packageRoot, pluginPath } from './paths.js'
 import { fenceRefused, methodRefused, readJsonBody, routeFailure, sendJson } from '@dsh-claude-style/engine/node/http'
 import { clampSoundVolume, isSoundName, playSystemSound, soundCapability } from './sound.js'
+import { TASKBAR_BADGE_MAX, createTaskbarBadge, type TaskbarBadgeService } from './taskbar-badge.js'
 import { createStaticFiles } from '@dsh-claude-style/engine/node/static-files'
 import { createPeakRate } from './peakrate.js'
 import { createPrices } from './prices.js'
@@ -37,7 +38,7 @@ import { createUsage, type UsageService } from './usage.js'
 import type { HostConfigSource } from './session-rewind-config.js'
 import { SessionRewind } from './session-rewind.js'
 import { sessionRewindRoutes } from './session-rewind-routes.js'
-import { HOME_SESSION_SCOPE_ACTIVE, HOME_SESSION_SCOPE_ALL, HOME_SESSION_SCOPE_WORKSPACE } from '@dsh-claude-style/contracts/prefs'
+import { HOME_SESSION_SCOPE_ACTIVE, HOME_SESSION_SCOPE_ALL, HOME_SESSION_SCOPE_WORKSPACE, TASKBAR_BADGE_CLAY, TASKBAR_BADGE_COLORS, TASKBAR_BADGE_MEDIUM, TASKBAR_BADGE_SIZES } from '@dsh-claude-style/contracts/prefs'
 
 /** The copy document, built from `packages/client/data/model-descriptions.json` by scripts/build/build.mjs. */
 const COPY_FILE = 'model-descriptions.json'
@@ -80,7 +81,7 @@ async function playSoundRequest(req: DshRequest, res: DshResponse) {
  * contract, so no path outside the two directories below is reachable.
  *
  * A name is looked up in the user's own drop point first — the harness home's
- * `dsh-claude-style/fonts/` — and then in the package's `lib/fonts/` (D75). The
+ * `dsh-claude-style-hb/fonts/` — and then in the package's `lib/fonts/` (D75). The
  * Anthropic faces are not in the npm package (copyright), so only a copy the user
  * dropped in answers them; a name neither directory holds is absent, and the
  * browser half registers no `@font-face` for a name this route does not report.
@@ -99,6 +100,44 @@ const FONT_FILES = {
 const WEBFONTS_SUB = WEBFONTS_PATH.slice(ROUTE_PREFIX.length)
 /** Largest play request body read; a real one carries a cue name and a gain. */
 const SOUND_BODY_MAX = 1024
+
+/** Largest badge request body read; a real one carries one integer. */
+const TASKBAR_BADGE_BODY_MAX = 256
+
+/**
+ * Read one badge request and apply its count. The count is the request's own
+ * boundary: a malformed or oversized body answers 400 or 413, and a count the
+ * glyph cannot carry answers 400, so neither reaches the worker (D119).
+ */
+async function applyTaskbarBadge(req: DshRequest, res: DshResponse, badge: TaskbarBadgeService) {
+  const body = await readJsonBody(req, res, TASKBAR_BADGE_BODY_MAX)
+  if (!body.ok) return
+  const parsed = body.value
+  const request = parsed !== null && typeof parsed === 'object'
+    ? parsed as { count?: unknown, color?: unknown, size?: unknown }
+    : null
+  const count = request?.count
+  if (typeof count !== 'number' || !Number.isInteger(count) || count < 0 || count > TASKBAR_BADGE_MAX) {
+    sendJson(res, 400, { ok: false, error: 'invalid count' })
+    return
+  }
+  // The look is the page's pick from the shared tables, and the names are the
+  // whole contract: this host resolves them to a fill and an inset itself, so a
+  // request carries no colour value and no pixel size (D119).
+  const colors: readonly string[] = TASKBAR_BADGE_COLORS
+  const sizes: readonly string[] = TASKBAR_BADGE_SIZES
+  const color = request?.color === undefined ? TASKBAR_BADGE_CLAY : request.color
+  const size = request?.size === undefined ? TASKBAR_BADGE_MEDIUM : request.size
+  if (typeof color !== 'string' || !colors.includes(color)) {
+    sendJson(res, 400, { ok: false, error: 'invalid colour' })
+    return
+  }
+  if (typeof size !== 'string' || !sizes.includes(size)) {
+    sendJson(res, 400, { ok: false, error: 'invalid size' })
+    return
+  }
+  sendJson(res, 200, { ok: true, ...badge.setBadge({ count, color, size }) })
+}
 
 /**
  * Register the plugin's host routes.
@@ -289,6 +328,17 @@ export function registerRoutes(ctx: DshContext, scope: DshScope, config?: HostCo
       void playSoundRequest(req, res).catch((error: unknown) => routeFailure(res, error))
     })
 
+    // GET answers whether this host can badge the taskbar at all; POST applies the
+    // unread count. The badge belongs to the shell, so the host half draws it (D119).
+    const taskbarBadge = createTaskbarBadge()
+    registerGuarded('taskbar badge', 'exact', TASKBAR_BADGE_PATH, ['GET', 'POST'], (req, res) => {
+      if (req.method !== 'POST') {
+        sendJson(res, 200, { ok: true, supported: taskbarBadge.supported })
+        return
+      }
+      void applyTaskbarBadge(req, res, taskbarBadge).catch((error: unknown) => routeFailure(res, error))
+    })
+
     register('session delete', {
       kind: 'exact',
       path: SESSION_DELETE_PATH,
@@ -437,6 +487,7 @@ export function registerRoutes(ctx: DshContext, scope: DshScope, config?: HostCo
         ['session panel', () => sessionPanel.dispose()],
         ['session rewind', () => sessionRewind.dispose()],
         ['static files', () => staticFiles.dispose()],
+        ['taskbar badge', () => taskbarBadge.dispose()],
       ]
       // Isolate every service and route disposer so one failure never leaves
       // remaining services or HTTP routes registered (D12).

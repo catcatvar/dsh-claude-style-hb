@@ -94,6 +94,33 @@ export const PROCESS_ROWS_FLAT = 'flat'
 export const PROCESS_ROWS_COLUMN = 'column'
 export const PROCESS_ROWS_LAYOUTS = [PROCESS_ROWS_FLAT, PROCESS_ROWS_COLUMN] as const
 
+/**
+ * The fills a taskbar badge may draw, named so both halves agree on the choice
+ * while the host half keeps the values (D119). The set stays legible on a dark
+ * taskbar, which is why there is no arbitrary colour: a reader-picked hex could
+ * disappear into it.
+ */
+export const TASKBAR_BADGE_CLAY = 'clay'
+export const TASKBAR_BADGE_INK = 'ink'
+export const TASKBAR_BADGE_BLUE = 'blue'
+export const TASKBAR_BADGE_GREEN = 'green'
+export const TASKBAR_BADGE_RED = 'red'
+export const TASKBAR_BADGE_VIOLET = 'violet'
+export const TASKBAR_BADGE_COLORS = [
+  TASKBAR_BADGE_CLAY,
+  TASKBAR_BADGE_INK,
+  TASKBAR_BADGE_BLUE,
+  TASKBAR_BADGE_GREEN,
+  TASKBAR_BADGE_RED,
+  TASKBAR_BADGE_VIOLET,
+] as const
+
+/** How much of the taskbar's overlay slot the badge fills; the slot itself is the shell's size. */
+export const TASKBAR_BADGE_SMALL = 'small'
+export const TASKBAR_BADGE_MEDIUM = 'medium'
+export const TASKBAR_BADGE_LARGE = 'large'
+export const TASKBAR_BADGE_SIZES = [TASKBAR_BADGE_SMALL, TASKBAR_BADGE_MEDIUM, TASKBAR_BADGE_LARGE] as const
+
 /** Who paints the colours: the skin's own palette, or the host's colour tokens left to the host and other theme plugins. */
 export const PALETTE_CLAUDE = 'claude'
 export const PALETTE_HOST = 'host'
@@ -407,6 +434,12 @@ export const PREFS = {
   soundCues: { type: 'choice', values: SOUND_LEVELS, default: SOUND_LEVEL_OFF },
   /** Background system notifications; the reader grants permission from the settings switch. */
   systemNotifications: { type: 'boolean', default: false },
+  /** Windows taskbar unread badge; the host half draws it, so only a desktop host carries the choice. */
+  taskbarBadge: { type: 'boolean', default: false },
+  /** The badge's fill; the host half renders the value behind each name (D119). */
+  taskbarBadgeColor: { type: 'choice', values: TASKBAR_BADGE_COLORS, default: TASKBAR_BADGE_CLAY },
+  /** How much of the overlay slot the badge fills; the slot's own size belongs to the shell. */
+  taskbarBadgeSize: { type: 'choice', values: TASKBAR_BADGE_SIZES, default: TASKBAR_BADGE_MEDIUM },
 } as const satisfies Record<string, PrefSpec>
 
 /** One preference's key. */

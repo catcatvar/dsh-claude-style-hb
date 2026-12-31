@@ -18,7 +18,7 @@ export function notificationTag(sessionId: string): string {
     second = Math.imul(second ^ code, 0x85ebca6b) >>> 0
   }
   const hash = first.toString(16).padStart(8, '0') + second.toString(16).padStart(8, '0')
-  return `dsh-claude-style:${hash}`
+  return `dsh-claude-style-hb:${hash}`
 }
 
 /** Each page owns the notifications it opened, including the ones still in the system tray. */

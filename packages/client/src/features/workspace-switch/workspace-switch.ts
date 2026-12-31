@@ -87,7 +87,7 @@ function guardWorkspaceNavigation(ctx: HostContext) {
 export function install(ctx: HostContext) {
   if (ctx.inject === undefined) return guardWorkspaceNavigation(ctx)
   const fiber = ctx.inject(['uiWorkspace'], scope => {
-    scope.effect(() => guardWorkspaceNavigation(scope), 'dsh-claude-style: workspace navigation')
+    scope.effect(() => guardWorkspaceNavigation(scope), 'dsh-claude-style-hb: workspace navigation')
   })
   return () => fiber.dispose()
 }

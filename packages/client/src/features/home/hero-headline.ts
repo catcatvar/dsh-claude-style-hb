@@ -67,7 +67,7 @@ export function createHeroHeadline(ctx: HostContext, onNativeChange: (active: bo
         active = false
         if (!stopped) onNativeChange(false)
       }
-    }), 'dsh-claude-style: hero headline layer')
+    }), 'dsh-claude-style-hb: hero headline layer')
   })
   return {
     native() { return active },

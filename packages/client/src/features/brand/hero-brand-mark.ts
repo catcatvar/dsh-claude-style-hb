@@ -66,7 +66,7 @@ export function installHeroBrandMark(
         registerSlot = null
         emit(false)
       }
-    }), 'dsh-claude-style: hero brand mark slot')
+    }), 'dsh-claude-style-hb: hero brand mark slot')
   })
 
   return {

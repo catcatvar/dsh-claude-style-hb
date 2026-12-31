@@ -130,7 +130,7 @@ export function readPack(dir: string, id: string, strict = false) {
       ids.add(row.id)
     } catch (error) {
       if (strict) throw error
-      console.warn('[dsh-claude-style] skipped invalid mascot action', id, error)
+      console.warn('[dsh-claude-style-hb] skipped invalid mascot action', id, error)
     }
   }
   const defaults: Pack['defaults'] = {}

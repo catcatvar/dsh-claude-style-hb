@@ -43,7 +43,7 @@ function messageRewindFilesScenario({ check }) {
     },
     prompt: PROMPT,
     patch: [
-      '- id: ui-skin-claude-style',
+      '- id: ui-skin-claude-style-hb',
       '  config:',
       '    messageActions: true',
     ],

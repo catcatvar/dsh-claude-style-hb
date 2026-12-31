@@ -8,6 +8,8 @@ export interface AttentionReading {
   running: boolean
   /** The session is a top-level conversation, not a subagent. */
   topLevel: boolean
+  /** The host marks the session as finished and not yet read by the reader. */
+  unread: boolean
 }
 
 /** What a reading changed: a prompt the reader has not answered, or a finished run. */
@@ -36,6 +38,7 @@ export function attentionReading(status: HostSessionStatusSnapshot | null, list:
         pending: live?.pendingInteraction !== undefined,
         running: live?.running ?? row?.running === true,
         topLevel: row?.origin !== 'subagent',
+        unread: live?.completionUnread === true,
       })
     }
   }
@@ -46,6 +49,7 @@ export function attentionReading(status: HostSessionStatusSnapshot | null, list:
         pending: live.pendingInteraction !== undefined,
         running: live.running === true,
         topLevel: false,
+        unread: live.completionUnread === true,
       })
     }
   }
@@ -72,4 +76,17 @@ export function attentionChanges(previous: ReadonlyMap<string, AttentionReading>
 /** The sound-only projection; notification readers keep the session id. */
 export function attentionEvents(previous: ReadonlyMap<string, AttentionReading>, next: ReadonlyMap<string, AttentionReading>): AttentionEvent[] {
   return attentionChanges(previous, next).map(change => change.event)
+}
+
+/**
+ * How many sessions wait on the reader: each one the host reports unread, and
+ * each holding a prompt the reader has not answered. A session that both finished
+ * unread and waits on an approval counts once (D119).
+ */
+export function attentionCount(readings: ReadonlyMap<string, AttentionReading>): number {
+  let count = 0
+  for (const reading of readings.values()) {
+    if (reading.unread || reading.pending) count += 1
+  }
+  return count
 }

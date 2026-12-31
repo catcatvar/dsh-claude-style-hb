@@ -58,14 +58,14 @@ function useBrandSeat(kind: BrandImageKind, image: BrandImage | null, preset: Br
       setError(copy('brandImageSize'))
       return
     }
-    if (preset === undefined) throw new Error('dsh-claude-style: a fixed brand set takes no image')
+    if (preset === undefined) throw new Error('dsh-claude-style-hb: a fixed brand set takes no image')
     run((async () => {
       const ref = await uploadBrandingPresetAsset(preset.id, brandingSlot(kind, mode), file)
       await savePrefs(storeBrandingPresetPatch(readPrefs(), withBrandingAsset(preset, kind, mode, ref)))
     })())
   }
   const remove = () => {
-    if (preset === undefined) throw new Error('dsh-claude-style: a fixed brand set takes no image')
+    if (preset === undefined) throw new Error('dsh-claude-style-hb: a fixed brand set takes no image')
     run((async () => {
       await savePrefs(storeBrandingPresetPatch(readPrefs(), withBrandingAsset(preset, kind, mode, null)))
       await removeBrandingPresetAsset(preset.id, brandingSlot(kind, mode))

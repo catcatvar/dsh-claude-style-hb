@@ -5,7 +5,7 @@ import { copy } from './copy'
 
 const origin = 'https://github.com/hunmer/aboutme-pets'
 const base = 'https://raw.githubusercontent.com/hunmer/aboutme-pets/' + index.revision + '/pets/gemini/'
-const cacheName = 'dsh-claude-style:gemini:' + index.revision
+const cacheName = 'dsh-claude-style-hb:gemini:' + index.revision
 export const gemini = {
   version: index.revision.slice(0, 10),
   count: index.actions.length,

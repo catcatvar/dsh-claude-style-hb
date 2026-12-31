@@ -6,7 +6,7 @@ import type { HostContext, HostFiber } from '@dsh-claude-style/engine/host'
 import { copy } from './copy'
 import { registerPanelOpenAction } from '../../shared/panel-actions'
 
-const SEARCH_PANEL_ID = 'dsh-claude-style.search'
+const SEARCH_PANEL_ID = 'dsh-claude-style-hb.search'
 
 /**
  * The host-owned sidebar entry. Its click opens the palette without selecting
@@ -74,7 +74,7 @@ export function createSearchTrigger(ctx: HostContext, options: { open(): void })
         label: () => copy('searchPlaceholder'),
       },
       component: SearchIcon,
-    }], 'dsh-claude-style: sidebar search')
+    }], 'dsh-claude-style-hb: sidebar search')
   }
 
   return { sync, drop: dropSlots }

@@ -31,7 +31,7 @@ import type {
 /** The host's overlay seat the bridge stands in: session-scoped, zero layout. */
 export const SLOT_BRIDGE_SLOT_KEY = 'conversation.input.overlay'
 
-const SLOT_BRIDGE_ID = 'dsh-claude-style-slot-bridge'
+const SLOT_BRIDGE_ID = 'dsh-claude-style-hb-slot-bridge'
 
 type TranslateFn = ReturnType<HostLocaleService['bind']>
 type SnapshotHook = <S = unknown>(selector?: (snapshot: unknown) => S, equal?: (left: S, right: S) => boolean) => S
@@ -234,7 +234,7 @@ class EntryBoundary extends React.Component<{ id: string, children?: React.React
     return { failed: true }
   }
   override componentDidCatch(error: unknown) {
-    console.warn(`dsh-claude-style: the slot entry "${this.props.id}" is hidden, it failed to render:`, error)
+    console.warn(`dsh-claude-style-hb: the slot entry "${this.props.id}" is hidden, it failed to render:`, error)
   }
   override render() {
     return this.state.failed ? null : this.props.children
@@ -403,18 +403,18 @@ function acquireBridgeHub(ctx: HostContext, schedule: () => void): BridgeHub {
 
   hub.slotsFiber = withSlots(ctx, (slots, scope) => {
     hub.slots = slots
-    scope.effect(() => () => { hub.slots = null }, 'dsh-claude-style: slot bridge registry')
+    scope.effect(() => () => { hub.slots = null }, 'dsh-claude-style-hb: slot bridge registry')
     scope.effect(
       () => slots.inject(SLOT_BRIDGE_SLOT_KEY, () => slots.register(
         { name: SLOT_BRIDGE_SLOT_KEY, id: SLOT_BRIDGE_ID },
         BridgeHost,
       )),
-      'dsh-claude-style: slot bridge',
+      'dsh-claude-style-hb: slot bridge',
     )
     scope.effect(() => () => {
       for (const stop of hub.watches.values()) stop()
       hub.watches.clear()
-    }, 'dsh-claude-style: slot bridge watches')
+    }, 'dsh-claude-style-hb: slot bridge watches')
     syncWatches(hub)
   })
 

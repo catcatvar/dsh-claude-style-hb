@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`dsh-claude-style` 是 DeepSeek Harness 的主题插件，复现 Claude Code Desktop 的外观与交互。它是宿主之上的一层：在宿主为某项能力提供扩展点之前，效果由浏览器中的 CSS 和 DOM 覆盖实现（D43）。
+`dsh-claude-style-hb` 是 DeepSeek Harness 的主题插件，复现 Claude Code Desktop 的外观与交互。它是宿主之上的一层：在宿主为某项能力提供扩展点之前，效果由浏览器中的 CSS 和 DOM 覆盖实现（D43）。
 
 本文件只保留每项任务都需要的规则。代码地图与跨模块不变量见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)；方向性决策见 [`docs/adr/README.md`](docs/adr/README.md)。编辑前先阅读改动涉及的决策；当某项决策约束代码时，在代码注释中引用其编号。
 

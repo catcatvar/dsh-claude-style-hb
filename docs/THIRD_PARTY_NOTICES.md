@@ -399,7 +399,7 @@ The package ships seven font files under `lib/fonts/` (copied from `packages/ass
 
 ## Repository-Only Anthropic Typefaces
 
-The Anthropic Sans/Serif/Mono fonts are Anthropic's, for personal use, not covered by MIT, and never shipped in the npm package; `packages/assets/src/fonts/anthropic/` is a repository-only download, and a user's own copy is served from `$DSH_HOME/dsh-claude-style/fonts/`.
+The Anthropic Sans/Serif/Mono fonts are Anthropic's, for personal use, not covered by MIT, and never shipped in the npm package; `packages/assets/src/fonts/anthropic/` is a repository-only download, and a user's own copy is served from `$DSH_HOME/dsh-claude-style-hb/fonts/`.
 
 ## Pixel Crab Artwork
 

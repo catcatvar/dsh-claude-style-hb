@@ -294,13 +294,13 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
 
   /** The rail and the track its marks ride on, while the rail is built (the card opens from it). */
   function mountedRail() {
-    if (mounted === null) throw new Error('dsh-claude-style: the turn rail is not built')
+    if (mounted === null) throw new Error('dsh-claude-style-hb: the turn rail is not built')
     return mounted
   }
 
   /** The card, once ensureCard built it. */
   function builtCard() {
-    if (card === null) throw new Error('dsh-claude-style: the turn card is not built')
+    if (card === null) throw new Error('dsh-claude-style-hb: the turn card is not built')
     return card
   }
 

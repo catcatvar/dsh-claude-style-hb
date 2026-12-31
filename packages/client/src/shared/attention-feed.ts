@@ -16,8 +16,19 @@ import type { HostSessionListSnapshot, HostSessionStatusSnapshot, HostSnapshotSo
  * it never offers waits forever, which is why system notifications stayed
  * silent off a background task. `hostSessionStatus` resolves whichever form
  * the host answers.
+ *
+ * A third reader may ask for the reading itself on every publication: the
+ * taskbar badge counts the sessions that wait on the reader rather than watching
+ * for the moments between them (D119).
+ *
+ * @param onReading - `onReading(readings)` with the whole map, on the first
+ *     publication and every one after it.
  */
-export function createAttentionFeed(ctx: HostContext, onEvent: (event: AttentionEvent, sessionId: string) => void) {
+export function createAttentionFeed(
+  ctx: HostContext,
+  onEvent: (event: AttentionEvent, sessionId: string) => void,
+  onReading?: (readings: ReadonlyMap<string, AttentionReading>) => void,
+) {
   let previous: Map<string, AttentionReading> | null = null
   let statusSource: HostSnapshotSource<HostSessionStatusSnapshot> | undefined
   let listSource: HostSnapshotSource<HostSessionListSnapshot> | undefined
@@ -30,6 +41,7 @@ export function createAttentionFeed(ctx: HostContext, onEvent: (event: Attention
     const status = typeof statusSource?.getSnapshot === 'function' ? statusSource.getSnapshot() : null
     const list = typeof listSource?.getSnapshot === 'function' ? listSource.getSnapshot() : null
     const next = attentionReading(status, list)
+    onReading?.(next)
     if (previous !== null) {
       const changes = attentionChanges(previous, next)
       for (let i = 0; i < changes.length; i++) onEvent(changes[i]!.event, changes[i]!.sessionId)
@@ -72,7 +84,7 @@ export function createAttentionFeed(ctx: HostContext, onEvent: (event: Attention
       for (let index = stops.length - 1; index >= 0; index--) stops[index]!()
     }
     detachCurrent = stop
-    if (owned && typeof scope.effect === 'function') scope.effect(() => stop, 'dsh-claude-style: attention feed')
+    if (owned && typeof scope.effect === 'function') scope.effect(() => stop, 'dsh-claude-style-hb: attention feed')
     read()
   }
 

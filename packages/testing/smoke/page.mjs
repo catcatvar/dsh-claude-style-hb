@@ -445,7 +445,7 @@ function page(name, tier, cases, probe = PROBE) {
   // packages/client/src/shared/peer-plugin.ts reads first (the style element is the other one).
   // dsh-rewind stands in the same list, so the same page answers for the rewind's hand-over (D111).
   var boot = name === 'peer-chat-ux'
-    ? '<script>window.__DSH_BOOT__ = { entries: [{ id: "ui-skin-claude-style", rev: "smoke" }, { id: "@alm-allen/dsh-chat-ux", rev: "smoke" }, { id: "dsh-rewind-plugin", rev: "smoke" }] }</script>'
+    ? '<script>window.__DSH_BOOT__ = { entries: [{ id: "ui-skin-claude-style-hb", rev: "smoke" }, { id: "@alm-allen/dsh-chat-ux", rev: "smoke" }, { id: "dsh-rewind-plugin", rev: "smoke" }] }</script>'
     : ''
   // A skin owns the page from the first frame: the skin center injects this
   // attribute into the served document, before any bundle is evaluated, which
@@ -531,7 +531,7 @@ function page(name, tier, cases, probe = PROBE) {
         '<div class="_sessionRow_x_1" role="treeitem"><span class="_slot_x_1"><span class="_spinner_x_1" data-state="ongoing" style="width:14px;height:14px;--dsh-state-dot-stroke:1.17px;--dsh-state-dot-inset:0.875px" aria-hidden="true"><span></span><span></span></span></span><span class="_title_x_1">running session</span></div>' +
       '</div>'
   return `<!doctype html>
-<html><head><meta charset="utf-8"><title>dsh-claude-style smoke: ${name}</title></head>
+<html><head><meta charset="utf-8"><title>dsh-claude-style-hb smoke: ${name}</title></head>
 <body>
 ${boot}
 ${skinOwner}

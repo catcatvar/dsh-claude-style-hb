@@ -317,7 +317,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
         if (controller.signal.aborted) return
         // A deployment can switch the index off; the title matches stand
         // alone, and the list stops saying it is still searching.
-        console.warn('dsh-claude-style: session content search failed:', reason)
+        console.warn('dsh-claude-style-hb: session content search failed:', reason)
         contentHits = []
         contentQuery = q
         render()

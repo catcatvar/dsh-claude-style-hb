@@ -40,7 +40,7 @@ function fakeHost(mod, options = {}) {
     },
   }
   const ctx = {
-    fiber: fiber ?? { entry: { id: 'include:ui-skin-claude-style' } },
+    fiber: fiber ?? { entry: { id: 'include:ui-skin-claude-style-hb' } },
     logger: { warn() {} },
     get: (name) => {
       if (name === 'connection' && fenced) return connection

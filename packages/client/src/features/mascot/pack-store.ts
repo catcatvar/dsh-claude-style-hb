@@ -10,7 +10,7 @@ export interface Catalogue {
   added?: string
 }
 
-export const packChange = 'dsh-claude-style:mascots'
+export const packChange = 'dsh-claude-style-hb:mascots'
 export const packUrl = (pack: PackSummary) => `${MASCOT_PACK_PATH}?id=${encodeURIComponent(pack.id)}&rev=${pack.rev}`
 export const assetUrl = (pack: PackSummary, index: number | 'avatar') => `${packUrl(pack)}&file=${index}`
 

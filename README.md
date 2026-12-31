@@ -8,8 +8,8 @@
 
 [![简体中文](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red.svg)](README.md)
 [![English](https://img.shields.io/badge/lang-English-blue.svg)](README.en.md)
-[![version](https://img.shields.io/npm/v/dsh-claude-style?style=flat&label=version&color=D97757)](https://www.npmjs.com/package/dsh-claude-style)
-[![downloads](https://img.shields.io/npm/dm/dsh-claude-style?style=flat&label=downloads&color=D97757)](https://www.npmjs.com/package/dsh-claude-style)
+[![version](https://img.shields.io/npm/v/dsh-claude-style-hb?style=flat&label=version&color=D97757)](https://www.npmjs.com/package/dsh-claude-style-hb)
+[![downloads](https://img.shields.io/npm/dm/dsh-claude-style-hb?style=flat&label=downloads&color=D97757)](https://www.npmjs.com/package/dsh-claude-style-hb)
 [![GitHub stars](https://img.shields.io/github/stars/Nwflower/dsh-claude-style?style=flat&label=%E2%98%85&color=08C)](https://github.com/Nwflower/dsh-claude-style)
 
 </div>
@@ -74,11 +74,11 @@
 在官方插件页添加包名，或通过终端安装：
 
 ```
-dsh-claude-style
+dsh-claude-style-hb
 ```
 
 ```bash
-dsh plugin --profile web add dsh-claude-style                    # npm 包（推荐）
+dsh plugin --profile web add dsh-claude-style-hb                    # npm 包（推荐）
 dsh plugin --profile web add Nwflower/dsh-claude-style#dist      # GitHub 发布分支
 ```
 
@@ -88,7 +88,7 @@ dsh plugin --profile web add Nwflower/dsh-claude-style#dist      # GitHub 发布
 
 > Anthropic Sans、Anthropic Serif 与 Anthropic Mono 未公开发行；本仓库仅提供仅供个人研究使用的[副本](https://github.com/Nwflower/dsh-claude-style/tree/master/packages/assets/src/fonts/anthropic)。
 
-启用方式二选一：安装进操作系统，或将 `.ttf` 文件复制到 `$DSH_HOME/dsh-claude-style/fonts/` 后刷新页面。
+启用方式二选一：安装进操作系统，或将 `.ttf` 文件复制到 `$DSH_HOME/dsh-claude-style-hb/fonts/` 后刷新页面。
 
 ## 文档
 

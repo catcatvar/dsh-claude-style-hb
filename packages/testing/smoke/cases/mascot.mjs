@@ -3,7 +3,7 @@ import { check, basicChecks, commonChecks } from './_shared.mjs'
 const is = (state, animation, place) => !!state && state.animation === animation && state.place === place && state.ready === true && state.painted === true
 
 function served(value, extension) {
-  return /^url\("https?:\/\/[^"]*\/dsh-claude-style\/assets\/[0-9a-f]{12}\.(webp|png)"\)$/.exec(value || '')?.[1] === extension
+  return /^url\("https?:\/\/[^"]*\/dsh-claude-style-hb\/assets\/[0-9a-f]{12}\.(webp|png)"\)$/.exec(value || '')?.[1] === extension
 }
 
 export default {

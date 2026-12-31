@@ -310,7 +310,7 @@ export async function hostProperties({ mod, fakeHost, request, browser }) {
   runCheck('SessionRewind isolates corrupt state.json and rejects prototype names or self-loop lineage (bounded model)', () => {
     const home = runsPath(ROOT, 'smoke', 'home-props-rewind')
     fs.rmSync(home, { recursive: true, force: true })
-    const rewindDir = path.join(home, 'dsh-claude-style', 'rewind')
+    const rewindDir = path.join(home, 'dsh-claude-style-hb', 'rewind')
     fs.mkdirSync(rewindDir, { recursive: true })
     fs.writeFileSync(path.join(rewindDir, 'state.json'), '{not-valid-json')
     const warnings = []

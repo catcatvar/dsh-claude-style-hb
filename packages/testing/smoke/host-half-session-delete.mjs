@@ -7,7 +7,7 @@ import fs from 'node:fs'
 import { runsPath } from '../../../scripts/shared/debug-paths.mjs'
 import { ROOT, check } from './shared.mjs'
 
-const DELETE = '/dsh-claude-style/session-delete'
+const DELETE = '/dsh-claude-style-hb/session-delete'
 
 async function deleteStoredSession(request, host, sessionId, browser) {
   const answer = await request(host, DELETE, 'POST', JSON.stringify({ sessionId }), browser)

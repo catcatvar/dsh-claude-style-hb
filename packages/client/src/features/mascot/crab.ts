@@ -51,7 +51,7 @@ export function createMascotCrab(ctx: HostContext, ui: FeatureUi<typeof manifest
         }, error => {
           if (!alive || sheets.get(key) !== 'loading') return
           sheets.set(key, 'failed')
-          console.warn(`[dsh-claude-style] crab's "${key}" sheet did not decode.`, error)
+          console.warn(`[dsh-claude-style-hb] crab's "${key}" sheet did not decode.`, error)
           onReady()
         })
         return false

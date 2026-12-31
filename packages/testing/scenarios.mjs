@@ -311,7 +311,7 @@ const SCENARIOS = {
   rightbar: {
     script: 'greeting',
     prompt: 'hello there',
-    patch: ['- id: ui-skin-claude-style', '  config:', "    pageZoom: '125'"],
+    patch: ['- id: ui-skin-claude-style-hb', '  config:', "    pageZoom: '125'"],
     async assert({ page, session }) {
       const read = () => page.evaluate((selectors) => {
         const mine = [...document.querySelectorAll('.dsh-claude-rightbar-close')]

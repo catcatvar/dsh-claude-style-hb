@@ -265,7 +265,7 @@ export function createTurnNavHost(ctx: HostContext) {
         }
       }
       if (++frames > MARK_WAIT_FRAMES) {
-        throw new Error(`dsh-claude-style: the turn rail never offered a mark for turn ${turn} of ${list.length} (it holds ${railMarkCount(found, list.length)})`)
+        throw new Error(`dsh-claude-style-hb: the turn rail never offered a mark for turn ${turn} of ${list.length} (it holds ${railMarkCount(found, list.length)})`)
       }
       jump.cancelFrame = requestFrame({ write: step })
     }

@@ -8,7 +8,7 @@ export const said = (seq, time, text, kind = 'user') => ({
 
 export async function hostSearch({ mod, fakeHost, request, browser, crossSite, scratchHome }) {
   console.log('\nhost half — message content search')
-  const SEARCH = '/dsh-claude-style/session-search'
+  const SEARCH = '/dsh-claude-style-hb/session-search'
   const delegatedCalls = []
   const delegatedLists = []
   const delegatedReads = []

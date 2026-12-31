@@ -26,7 +26,7 @@ const CANVAS_INK: Record<BrandingAppearance, string> = { light: '#141413', dark:
 const MARK_LAYER: Record<BrandingAppearance, string> = { light: '.dsh-combine-mark-color', dark: '.dsh-combine-mark-mono' }
 
 for (const brand of BRANDING_VENDORS) {
-  if (COMBINE_SVGS[brand] === undefined) throw new Error(`dsh-claude-style: the built-in brand preset "${brand}" has no vendor lockup`)
+  if (COMBINE_SVGS[brand] === undefined) throw new Error(`dsh-claude-style-hb: the built-in brand preset "${brand}" has no vendor lockup`)
 }
 
 const split = new Map<string, BrandImages>()
@@ -34,7 +34,7 @@ const split = new Map<string, BrandImages>()
 /** One layer cut out as its own drawing, its box the ink the layer covers. */
 function layerImage(defs: string, layer: SVGGraphicsElement, ink: string) {
   const box = layer.getBBox()
-  if (box.width === 0 || box.height === 0) throw new Error('dsh-claude-style: a vendor lockup layer has no ink to cut out')
+  if (box.width === 0 || box.height === 0) throw new Error('dsh-claude-style-hb: a vendor lockup layer has no ink to cut out')
   const markup = new XMLSerializer().serializeToString(layer).replace(/currentColor/g, ink)
   const svg = `<svg xmlns="${SVG_NS}" fill="none" viewBox="${box.x} ${box.y} ${box.width} ${box.height}">${defs}${markup}</svg>`
   return { url: 'data:image/svg+xml,' + encodeURIComponent(svg), ratio: box.width / box.height }
@@ -58,7 +58,7 @@ function cut(brand: string, mode: BrandingAppearance): BrandImages {
   try {
     const mark = svg.querySelector<SVGGraphicsElement>(MARK_LAYER[mode]) ?? svg.querySelector<SVGGraphicsElement>('.dsh-combine-mark-mono') ?? svg.querySelector<SVGGraphicsElement>('.dsh-combine-mark-color')
     const word = svg.querySelector<SVGGraphicsElement>('.dsh-combine-text')
-    if (word === null) throw new Error(`dsh-claude-style: the vendor lockup "${brand}" has no word layer`)
+    if (word === null) throw new Error(`dsh-claude-style-hb: the vendor lockup "${brand}" has no word layer`)
     const defs = [...svg.querySelectorAll('defs')].map(node => new XMLSerializer().serializeToString(node)).join('')
     // A lockup drawn as a wordmark alone carries no mark layer, and its set shows no mark.
     const images: BrandImages = { mark: mark === null ? null : layerImage(defs, mark, CANVAS_INK[mode]), wordmark: layerImage(defs, word, CANVAS_INK[mode]), problems: {} }
@@ -79,6 +79,6 @@ export function vendorImages(id: string, mode: BrandingAppearance): BrandImages 
 /** The built-in preset's name: the vendor's own word its lockup draws. */
 export function vendorName(id: string) {
   const brand = brandingVendorOf(id)
-  if (brand === undefined) throw new Error(`dsh-claude-style: "${id}" names no built-in brand preset`)
+  if (brand === undefined) throw new Error(`dsh-claude-style-hb: "${id}" names no built-in brand preset`)
   return COMBINE_WORDS[brand]
 }

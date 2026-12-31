@@ -74,7 +74,7 @@ function messageAnswerActionsScenario({ check }) {
     script: 'greeting',
     prompt: 'hello there',
     patch: [
-      '- id: ui-skin-claude-style',
+      '- id: ui-skin-claude-style-hb',
       '  config:',
       '    messageActions: true',
     ],

@@ -8,8 +8,8 @@
 
 [![English](https://img.shields.io/badge/lang-English-blue.svg)](README.en.md)
 [![简体中文](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red.svg)](README.md)
-[![version](https://img.shields.io/npm/v/dsh-claude-style?style=flat&label=version&color=D97757)](https://www.npmjs.com/package/dsh-claude-style)
-[![downloads](https://img.shields.io/npm/dm/dsh-claude-style?style=flat&label=downloads&color=D97757)](https://www.npmjs.com/package/dsh-claude-style)
+[![version](https://img.shields.io/npm/v/dsh-claude-style-hb?style=flat&label=version&color=D97757)](https://www.npmjs.com/package/dsh-claude-style-hb)
+[![downloads](https://img.shields.io/npm/dm/dsh-claude-style-hb?style=flat&label=downloads&color=D97757)](https://www.npmjs.com/package/dsh-claude-style-hb)
 [![GitHub stars](https://img.shields.io/github/stars/Nwflower/dsh-claude-style?style=flat&label=%E2%98%85&color=08C)](https://github.com/Nwflower/dsh-claude-style)
 
 </div>
@@ -74,11 +74,11 @@ Import a directory or ZIP under Appearance → Mascot to pin a local character o
 Add the package name from the official Plugins page, or install from a terminal:
 
 ```
-dsh-claude-style
+dsh-claude-style-hb
 ```
 
 ```bash
-dsh plugin --profile web add dsh-claude-style                    # npm package (recommended)
+dsh plugin --profile web add dsh-claude-style-hb                    # npm package (recommended)
 dsh plugin --profile web add Nwflower/dsh-claude-style#dist      # GitHub release branch
 ```
 
@@ -88,7 +88,7 @@ Also available from the [plugin market](https://github.com/dsh-market/dsh-market
 
 > Anthropic Sans, Anthropic Serif and Anthropic Mono have no public release; this repository only offers personal-study [copies](https://github.com/Nwflower/dsh-claude-style/tree/master/packages/assets/src/fonts/anthropic).
 
-To enable them, install the `.ttf` files on your system, or copy them into `$DSH_HOME/dsh-claude-style/fonts/` and reload the page.
+To enable them, install the `.ttf` files on your system, or copy them into `$DSH_HOME/dsh-claude-style-hb/fonts/` and reload the page.
 
 ## Documentation
 

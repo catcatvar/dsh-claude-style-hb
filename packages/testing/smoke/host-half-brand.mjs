@@ -4,14 +4,14 @@ import path from 'path'
 import { check } from './shared.mjs'
 
 export async function hostBrand({ host, request, browser, home }) {
-  const directory = path.join(home, 'dsh-claude-style', 'branding')
+  const directory = path.join(home, 'dsh-claude-style-hb', 'branding')
   fs.mkdirSync(directory, { recursive: true })
   const light = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/></svg>'
   const dark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#000"/></svg>'
   fs.writeFileSync(path.join(directory, 'light.svg'), light)
   fs.writeFileSync(path.join(directory, 'dark.svg'), dark)
-  const asset = '/dsh-claude-style/branding/asset'
-  const status = '/dsh-claude-style/branding/status'
+  const asset = '/dsh-claude-style-hb/branding/asset'
+  const status = '/dsh-claude-style-hb/branding/status'
   const headers = { ...browser, 'content-type': 'image/svg+xml' }
   const upload = await request(host, asset + '?id=company&slot=wordmark-light', 'PUT', light, headers)
   check('preset upload returns its managed reference', upload.status === 200 && JSON.parse(upload.body).ref === '@managed/wordmark-light', upload.body)
@@ -34,7 +34,7 @@ export async function hostBrand({ host, request, browser, home }) {
   check('a traversal reference is refused', refused.status === 400, 'HTTP ' + refused.status)
   const wrongType = await request(host, asset + '?id=company&slot=mark-light', 'PUT', light, { ...browser, 'content-type': 'image/gif' })
   check('preset upload keeps the legacy type checks', wrongType.status === 415, 'HTTP ' + wrongType.status)
-  const legacy = '/dsh-claude-style/brand/wordmark'
+  const legacy = '/dsh-claude-style-hb/brand/wordmark'
   const oldUpload = await request(host, legacy, 'PUT', light, headers)
   check('legacy writes keep the two-slot status answer', oldUpload.status === 200
     && JSON.parse(oldUpload.body).wordmark.type === 'image/svg+xml' && 'mark' in JSON.parse(oldUpload.body), oldUpload.body)

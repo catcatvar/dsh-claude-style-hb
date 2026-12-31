@@ -1,5 +1,5 @@
 /**
- * Host half of dsh-claude-style: the surfaces a browser-only plugin cannot
+ * Host half of dsh-claude-style-hb: the surfaces a browser-only plugin cannot
  * provide. It serves the model copy document, the code font and the reader's
  * own text faces, the OS username, the animation sheets, the reader's brand
  * images and the usage figures; the browser half fetches each.

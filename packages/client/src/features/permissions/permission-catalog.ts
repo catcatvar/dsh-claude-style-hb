@@ -308,11 +308,11 @@ export function createPermissionCatalog(ctx: HostContext, schedule: () => void):
 
   function startAutoPresetProbe() {
     if (typeof ctx.inject === 'function') {
-      catalogFiber = injectAssociatedService(ctx, 'remote.permissionPresets', 'dsh-claude-style: permission catalog', () => {
+      catalogFiber = injectAssociatedService(ctx, 'remote.permissionPresets', 'dsh-claude-style-hb: permission catalog', () => {
         probeAutoPreset()
       })
       modeFiber = ctx.inject(['permissionModes'], scope => {
-        scope.effect(() => attachPermissionModes(scope), 'dsh-claude-style: permission modes')
+        scope.effect(() => attachPermissionModes(scope), 'dsh-claude-style-hb: permission modes')
       }) ?? null
     } else {
       probeAutoPreset()

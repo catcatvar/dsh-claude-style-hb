@@ -160,7 +160,7 @@ export function createSectionSourceController(ctx: HostContext, callbacks: Secti
       scope.effect(() => {
         if (!disposed) reconcile(true)
         return onNavigationLost
-      }, 'dsh-claude-style: pluginNavigation section source')
+      }, 'dsh-claude-style-hb: pluginNavigation section source')
     })
   }
   const slots = hostSlots(ctx)

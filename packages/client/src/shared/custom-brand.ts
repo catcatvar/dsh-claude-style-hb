@@ -68,7 +68,7 @@ async function adopt(data: unknown): Promise<BrandImages> {
 
 function deliver(value: BrandImages) {
   images = value
-  for (const [kind, problem] of Object.entries(images.problems)) console.warn('dsh-claude-style: the custom ' + kind + ' image is not shown: ' + problem)
+  for (const [kind, problem] of Object.entries(images.problems)) console.warn('dsh-claude-style-hb: the custom ' + kind + ' image is not shown: ' + problem)
   notifyAll(listeners, images)
 }
 
@@ -107,7 +107,7 @@ function reload() {
   request.reset()
   const mode = pageAppearance()
   const held = heldImages(readPrefs(), readPrefs().brandingPreset, mode)
-  if (!isImages(held)) return request.load(BRANDING_STATUS_PATH, statusRequest(held, mode), error => { console.warn('dsh-claude-style: branding status could not be read: ' + String(error)) })
+  if (!isImages(held)) return request.load(BRANDING_STATUS_PATH, statusRequest(held, mode), error => { console.warn('dsh-claude-style-hb: branding status could not be read: ' + String(error)) })
   deliver(held)
   return Promise.resolve()
 }

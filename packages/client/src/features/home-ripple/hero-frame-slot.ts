@@ -53,7 +53,7 @@ export function installHeroFrameSlot(
         callbacks.onHeroRootChange(null)
         callbacks.onDeclaredChange(false)
       }
-    }), 'dsh-claude-style: hero frame slot')
+    }), 'dsh-claude-style-hb: hero frame slot')
   })
 
   return () => {

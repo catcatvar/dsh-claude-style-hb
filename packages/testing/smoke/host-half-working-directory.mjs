@@ -10,8 +10,8 @@ import { execFileSync } from 'node:child_process'
 import { runsPath } from '../../../scripts/shared/debug-paths.mjs'
 import { ROOT, check } from './shared.mjs'
 
-const PLAN = '/dsh-claude-style/session-rewind-plan'
-const COMMIT = '/dsh-claude-style/session-rewind-commit'
+const PLAN = '/dsh-claude-style-hb/session-rewind-plan'
+const COMMIT = '/dsh-claude-style-hb/session-rewind-commit'
 
 function git(cwd, ...args) {
   return execFileSync('git', args, { cwd, encoding: 'utf8' }).trim()
@@ -26,7 +26,7 @@ function makeRepo(dir, content) {
 }
 
 function readState(home) {
-  return JSON.parse(fs.readFileSync(path.join(home, 'dsh-claude-style', 'rewind', 'state.json'), 'utf8'))
+  return JSON.parse(fs.readFileSync(path.join(home, 'dsh-claude-style-hb', 'rewind', 'state.json'), 'utf8'))
 }
 
 function checkpointOf(home, sessionId, turn) {
@@ -68,7 +68,7 @@ async function panelWorkingDirectoryChecks({ mod, fakeHost, request, browser }) 
     },
   })
   const readValue = async (id) => {
-    const answer = await request(host, `/dsh-claude-style/session-panel?id=${encodeURIComponent(id)}`, 'GET', '', browser)
+    const answer = await request(host, `/dsh-claude-style-hb/session-panel?id=${encodeURIComponent(id)}`, 'GET', '', browser)
     const body = JSON.parse(answer.body)
     return answer.status === 200 && body.ok === true ? body.value : null
   }

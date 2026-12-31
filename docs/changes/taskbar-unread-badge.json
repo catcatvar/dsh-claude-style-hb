@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-31",
+  "group": "new",
+  "order": 0,
+  "external": true,
+  "zh": "Windows 任务栏未读角标，显示等待你处理的会话数量，可选颜色与大小",
+  "en": "A Windows taskbar unread badge showing how many sessions wait on you, with its own colour and size"
+}

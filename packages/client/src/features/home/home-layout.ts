@@ -169,7 +169,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     slotsFiber = registerSlotEntries(ctx, [{
       options: { name: DOCK_SLOT, id: 'claude-style-usage', order: 40 },
       component: HomeUsagePanel,
-    }], 'dsh-claude-style: home usage panel')
+    }], 'dsh-claude-style-hb: home usage panel')
   }
 
   function unmountColdSeat() {

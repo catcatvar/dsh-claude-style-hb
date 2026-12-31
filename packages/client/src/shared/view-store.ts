@@ -4,7 +4,7 @@ import type { HostArchivedFilter, HostSessionGroupBy, HostWorkspaceViewSnapshot,
 export type WorkspaceView = 'active' | 'archived' | 'all'
 
 /** The reader's grouping in 工作区 and 全部, outliving a reload spent in 已归档. */
-const GROUP_BY_STORAGE = 'dsh-claude-style.workspaceGroupBy'
+const GROUP_BY_STORAGE = 'dsh-claude-style-hb.workspaceGroupBy'
 const DATE_BACKUP = 'dsh-claude-group-before-date-view'
 
 // D88: the date view survives a workspace menu reinstall. Only the store

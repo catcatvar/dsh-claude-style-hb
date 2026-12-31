@@ -11,7 +11,7 @@ import { normalizePaletteSchemes } from '@dsh-claude-style/contracts/palette-sch
 import { clampStoredPref, PALETTE_PRESETS, PREFS } from '@dsh-claude-style/contracts/prefs'
 import type { PrefKey } from '@dsh-claude-style/contracts/prefs'
 
-export const BOOT_APPEARANCE_KEY = 'dsh-claude-style.lastAppearance'
+export const BOOT_APPEARANCE_KEY = 'dsh-claude-style-hb.lastAppearance'
 const BOOT_APPEARANCE_VERSION = 1
 
 /** Host-form prefs that decide the first painted colors and typefaces. */

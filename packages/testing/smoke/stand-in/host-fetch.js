@@ -28,7 +28,7 @@
   }
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : (input && input.url) || ''
-    if (url.split('?')[0] === '/dsh-claude-style/appearance-overlays' && (CASE === 'search' || CASE === 'settings')) {
+    if (url.split('?')[0] === '/dsh-claude-style-hb/appearance-overlays' && (CASE === 'search' || CASE === 'settings')) {
       var overlayMethod = (init && init.method) || 'GET'
       if (overlayMethod !== 'PUT') {
         return appearanceReady.then(function () { return jsonResponse({ ok: true, value: window.__appearanceOverlay }) })
@@ -40,22 +40,22 @@
         return jsonResponse({ ok: true, value: window.__appearanceOverlay })
       })
     }
-    if (url === '/dsh-claude-style/username') return Promise.resolve(jsonResponse({ ok: true, username: 'Tester' }))
-    if (url === '/dsh-claude-style/brand') return Promise.resolve(jsonResponse({ ok: true, mark: null, wordmark: null }))
-    if (url === '/dsh-claude-style/branding/status' && CASE === 'custom-brand') {
+    if (url === '/dsh-claude-style-hb/username') return Promise.resolve(jsonResponse({ ok: true, username: 'Tester' }))
+    if (url === '/dsh-claude-style-hb/brand') return Promise.resolve(jsonResponse({ ok: true, mark: null, wordmark: null }))
+    if (url === '/dsh-claude-style-hb/branding/status' && CASE === 'custom-brand') {
       // The custom-brand case's preset holds both images; the bytes are the
       // runner's to serve (packages/testing/smoke/server.mjs), since the page
       // loads them as images.
       return Promise.resolve(jsonResponse({
         ok: true,
-        mark: { type: 'image/png', version: '1-1', url: '/dsh-claude-style/brand/mark?v=1-1' },
-        wordmark: { type: 'image/svg+xml', version: '1-1', url: '/dsh-claude-style/brand/wordmark?v=1-1' },
+        mark: { type: 'image/png', version: '1-1', url: '/dsh-claude-style-hb/brand/mark?v=1-1' },
+        wordmark: { type: 'image/svg+xml', version: '1-1', url: '/dsh-claude-style-hb/brand/wordmark?v=1-1' },
       }))
     }
-    if (url === '/dsh-claude-style/webfonts' && CASE === 'settings') {
+    if (url === '/dsh-claude-style-hb/webfonts' && CASE === 'settings') {
       return Promise.resolve(jsonResponse({ ok: true, faces: [] }))
     }
-    if (url.split('?')[0] === '/dsh-claude-style/usage' && CASE === 'studio') {
+    if (url.split('?')[0] === '/dsh-claude-style-hb/usage' && CASE === 'studio') {
       // A folded answer with the model dimension, so both tabs draw their data.
       // The all-time figures reach past the one listed day (history older than
       // any range window): all time peaks at 3 AM over 500k tokens, today alone
@@ -87,7 +87,7 @@
         totals: { input: 490000, output: 10000, cacheRead: 0, cacheWrite: 0, calls: 9, sessions: 4, activeDays: 3 },
       } }))
     }
-    if (url === '/dsh-claude-style/peakrate') {
+    if (url === '/dsh-claude-style-hb/peakrate') {
       // The rate catalog, in the shape the host half serves it: two profiles,
       // the second one a promotion that runs every day, so that row's badge
       // reads the same whatever the clock says when the case runs. The DeepSeek
@@ -121,12 +121,12 @@
     // switch it drives happens while an ask is in flight. The readings it
     // releases are the spec's to choose, which is how one page can answer an
     // old session's total after the reader has left it.
-    if (url === '/dsh-claude-style/prices' || url.indexOf('/dsh-claude-style/session-cost') === 0) {
+    if (url === '/dsh-claude-style-hb/prices' || url.indexOf('/dsh-claude-style-hb/session-cost') === 0) {
       var cost = window.__costFixture
       if (cost === undefined || cost === null) return realFetch.apply(window, arguments)
       var reading = { url: url, id: new URL(url, window.location.origin).searchParams.get('id') }
       ;(window.__costRequests = window.__costRequests || []).push(reading)
-      if (url === '/dsh-claude-style/prices') {
+      if (url === '/dsh-claude-style-hb/prices') {
         return Promise.resolve(jsonResponse({ ok: true, document: cost.prices, fetchedAt: new Date().toISOString() }))
       }
       if (cost.hold !== true) return Promise.resolve(jsonResponse({ ok: true, value: cost.value }))
@@ -137,7 +137,7 @@
         })
       })
     }
-    if (url === '/dsh-claude-style/sound' && CASE === 'settings') {
+    if (url === '/dsh-claude-style-hb/sound' && CASE === 'settings') {
       // The page is a loopback page, so the player asks here before it falls back
       // to its own synth (features/sound-cues/player.ts): the answer keeps it in
       // system mode and every ask lands in `window.__soundAsks` for the case. A

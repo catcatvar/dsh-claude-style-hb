@@ -80,7 +80,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>, mount:
   let slots: HostSlotsService | null = null
   const slotsFiber = withSlots(ctx, (served, scope) => {
     slots = served
-    scope.effect(() => () => { slots = null }, 'dsh-claude-style: model seat registry')
+    scope.effect(() => () => { slots = null }, 'dsh-claude-style-hb: model seat registry')
     // Rows already hidden by a winner that arrived before this scope did wait
     // on the pass this arrival asks for.
     ui.schedule?.()

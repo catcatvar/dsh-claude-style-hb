@@ -6,7 +6,7 @@ import type { HostContext } from '@dsh-claude-style/engine/host'
 import { closestConversationSession, conversationSessionId, currentSessionId, findChatTarget } from '@dsh-claude-style/engine/host'
 
 export const REVISION_HIDDEN_ATTRIBUTE = 'data-dsh-claude-revision-hidden'
-export const REVISIONS_CHANGED_EVENT = 'dsh-claude-style:revisions-changed'
+export const REVISIONS_CHANGED_EVENT = 'dsh-claude-style-hb:revisions-changed'
 
 let conversationBySession = new Map<string, LogicalConversation>()
 let hiddenSessions = new Set<string>()

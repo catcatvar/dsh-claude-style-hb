@@ -28,7 +28,7 @@ export function setAccountIdentity(name: unknown, avatar: unknown) {
 let usernameFromHost = ''
 
 /** Last OS-user probe this browser saw; the cache that outlives the page. */
-const PROBED_USERNAME_KEY = 'dsh-claude-style.probed-username'
+const PROBED_USERNAME_KEY = 'dsh-claude-style-hb.probed-username'
 let probedUsername = readStoredProbeUsername()
 
 function readStoredProbeUsername() {

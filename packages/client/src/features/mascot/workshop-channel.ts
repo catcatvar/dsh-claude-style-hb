@@ -4,7 +4,7 @@ import type { Catalogue } from './pack-store'
 
 export type StudioTab = 'discover' | 'library' | 'actions'
 
-export const WORKSHOP_LAUNCH_EVENT = 'dsh-claude-style:open-workshop'
+export const WORKSHOP_LAUNCH_EVENT = 'dsh-claude-style-hb:open-workshop'
 
 export interface WorkshopRuntime {
   Workshop: React.ComponentType<{ start?: StudioTab }>

@@ -264,7 +264,7 @@ export function createSearchSources(ctx: HostContext, reveal: (sessionId: string
     },
   })
 
-  const sectionSlotFiber = watchSlotDeclared(ctx, PLUGINS_SECTION_DETAIL_SLOT, 'dsh-claude-style: plugins.section.detail slot', declared => {
+  const sectionSlotFiber = watchSlotDeclared(ctx, PLUGINS_SECTION_DETAIL_SLOT, 'dsh-claude-style-hb: plugins.section.detail slot', declared => {
     sectionDetailDeclared = declared
     rowMemos.plugins.clear()
     sectionController.setDeclared(declared)
@@ -487,12 +487,12 @@ export function createSearchSources(ctx: HostContext, reveal: (sessionId: string
     sectionController.start()
     const settle = () => { if (owner === generation) onLoaded() }
     loadPlugins(owner).then(settle, reason => {
-      console.warn('dsh-claude-style: search could not list plugins:', reason)
+      console.warn('dsh-claude-style-hb: search could not list plugins:', reason)
       if (owner === generation) plugins = []
       settle()
     })
     loadSkills(owner).then(settle, reason => {
-      console.warn('dsh-claude-style: search could not list skills:', reason)
+      console.warn('dsh-claude-style-hb: search could not list skills:', reason)
       if (owner === generation) skills = []
       settle()
     })

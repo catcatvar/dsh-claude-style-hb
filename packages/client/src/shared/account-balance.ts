@@ -46,7 +46,7 @@ function totalsOf(wallets: readonly HostWallet[]): BalanceTotal[] {
   const totals = new Map<HostWallet['currency'], number>()
   for (const wallet of wallets) {
     const micro = Math.round(Number(wallet.balance) * 1_000_000)
-    if (!Number.isFinite(micro)) throw new Error(`dsh-claude-style: the account balance "${wallet.balance}" is not a number`)
+    if (!Number.isFinite(micro)) throw new Error(`dsh-claude-style-hb: the account balance "${wallet.balance}" is not a number`)
     totals.set(wallet.currency, (totals.get(wallet.currency) ?? 0) + micro)
   }
   return [...totals].map(([currency, micro]) => ({ currency, micro }))

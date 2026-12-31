@@ -425,12 +425,12 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   // its arrival asks for a pass, since stored ids wait on it.
   const slotsFiber = withSlots(ctx, (served, scope) => {
     slots = served
-    scope.effect(() => () => { slots = null }, 'dsh-claude-style: sidebar entries registry')
+    scope.effect(() => () => { slots = null }, 'dsh-claude-style-hb: sidebar entries registry')
     // A panel's launcher appears when its own plugin registers the entry, which
     // can be seconds after this bundle runs. Hide the stored ids in that
     // notification, before React draws the row (D43).
     if (typeof served.subscribe === 'function') {
-      scope.effect(() => served.subscribe?.(PANEL_SLOT, replayOnRegistration) ?? (() => undefined), 'dsh-claude-style: sidebar entries registration')
+      scope.effect(() => served.subscribe?.(PANEL_SLOT, replayOnRegistration) ?? (() => undefined), 'dsh-claude-style-hb: sidebar entries registration')
     }
     ui.schedule?.()
   })
@@ -438,7 +438,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   const rowsFiber = registerSlotEntries(ctx, [
     { options: { name: ACTIONS_SLOT, id: 'claude-style-hidden-panels', order: -10 }, component: HiddenPanelRows },
     { options: { name: ACTIONS_SLOT, id: 'claude-style-edit-sidebar', order: 10 }, component: EditSidebarRow },
-  ], 'dsh-claude-style: sidebar entries')
+  ], 'dsh-claude-style-hb: sidebar entries')
 
   ui.sidebarEntries = {
     sync,

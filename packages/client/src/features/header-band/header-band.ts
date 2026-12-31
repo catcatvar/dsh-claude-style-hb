@@ -229,7 +229,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     return registerSlotEntries(ctx, [{
       options: { name: HEADER_UTILITIES_SLOT, id: 'claude-style-rightbar-close', order: 90 },
       component: RightbarClose,
-    }], 'dsh-claude-style: right panel control')
+    }], 'dsh-claude-style-hb: right panel control')
   }
 
   /**

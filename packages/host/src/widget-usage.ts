@@ -16,7 +16,7 @@ import type { DshContext } from '@dsh-claude-style/engine/node/dsh'
 import { createUsage } from './usage.js'
 import type { UsageSummary } from './usage-summary.js'
 
-/** The name the widget manifest declares (`dsh-claude-style:usage`). */
+/** The name the widget manifest declares (`dsh-claude-style-hb:usage`). */
 const WIDGET_USAGE_CAPABILITY = 'usage'
 
 /** How the board names this capability's provider. */

@@ -17,7 +17,7 @@
 
 - 关掉逐字淡入、或把动效设为减弱时，页面上没有这几条步进规则，样式重算回到没有它们的地板。
 - 表在特性挂载时解析一次，之后 `refinish` 只重写这张小表，不碰主表。
-- 页面上多一个 `style` 元素，带 `data-plugin` 与 `data-plugin-css`（`dsh-claude-style/reveal.css`）：宿主的皮肤样式表清理、让路与 teardown 都按 `data-plugin` 认表，与其余表一致。
+- 页面上多一个 `style` 元素，带 `data-plugin` 与 `data-plugin-css`（`dsh-claude-style-hb/reveal.css`）：宿主的皮肤样式表清理、让路与 teardown 都按 `data-plugin` 认表，与其余表一致。
 - 步进规则不能再回到主表：回到主表等于让关掉特性的页面继续付这笔样式重算。
 
 ## 重审条件

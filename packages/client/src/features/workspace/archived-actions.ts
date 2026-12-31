@@ -28,7 +28,7 @@ export function createArchivedActions(options: {
     if (followed === null || typeof followed.refresh !== 'function') return
     // Best effort against the host's sessions service: a rejection leaves the list as it stands (D12).
     followed.refresh().catch((reason: unknown) => {
-      console.warn('dsh-claude-style: session baseline refresh rejected:', reason)
+      console.warn('dsh-claude-style-hb: session baseline refresh rejected:', reason)
     })
   }
 
@@ -54,7 +54,7 @@ export function createArchivedActions(options: {
         refreshSessions()
         return
       }
-      console.warn('dsh-claude-style: session delete rejected:', reason)
+      console.warn('dsh-claude-style-hb: session delete rejected:', reason)
       const status = reason instanceof HostHttpError ? reason.status : undefined
       const code = reason instanceof HostHttpError ? reason.code : undefined
       const detail = reason instanceof Error ? reason.message : String(reason)

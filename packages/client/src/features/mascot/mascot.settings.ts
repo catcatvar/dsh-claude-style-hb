@@ -114,7 +114,7 @@ function MascotSpritePreview(props: { spec: CharacterSpec, reduced: boolean }) {
       applyMode()
     }, error => {
       if (!alive) return
-      console.warn(`[dsh-claude-style] mascot preview "${spec.id}" did not load.`, error)
+      console.warn(`[dsh-claude-style-hb] mascot preview "${spec.id}" did not load.`, error)
     })
     return () => {
       alive = false

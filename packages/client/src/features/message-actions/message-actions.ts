@@ -125,7 +125,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
    * 提示只带走一句通用的话，具体原因留在控制台。
    */
   const report = (error: unknown) => {
-    console.error('[dsh-claude-style] message-actions failed:', error)
+    console.error('[dsh-claude-style-hb] message-actions failed:', error)
     toast.show({ text: copy('failed') })
   }
 

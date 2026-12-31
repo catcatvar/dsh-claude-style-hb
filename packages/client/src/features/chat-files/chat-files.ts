@@ -315,7 +315,7 @@ export function install(ctx: HostContext) {
           releaseSeats()
           if (typeof stopSeat === 'function') stopSeat()
         }
-      }, 'dsh-claude-style: file change row')
+      }, 'dsh-claude-style-hb: file change row')
     })
   }
   return () => {

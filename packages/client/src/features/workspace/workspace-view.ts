@@ -84,7 +84,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
         service.unarchiveSession(id).then(() => {
           list.sync()
         }).catch((reason: unknown) => {
-          console.warn('dsh-claude-style: session unarchive rejected:', reason)
+          console.warn('dsh-claude-style-hb: session unarchive rejected:', reason)
         })
       },
       remove: (id) => actions.removeArchived(id),

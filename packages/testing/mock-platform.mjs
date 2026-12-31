@@ -21,7 +21,7 @@ import path from 'node:path'
 import { argOf } from '../../scripts/shared/args.mjs'
 
 /** The token the stored grant carries; the platform answers any request bearing it. */
-const LANE_TOKEN = 'dsh-claude-style-lane'
+const LANE_TOKEN = 'dsh-claude-style-hb-lane'
 
 /** The picture the profile names, served from this origin so the avatar's <img> loads. */
 const PICTURE = path.join(import.meta.dirname, 'smoke', 'fixtures', 'skin-64.png')

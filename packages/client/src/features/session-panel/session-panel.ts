@@ -72,7 +72,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   // its own switch: the registry is held for this generation, and a handle that
   // arrives or leaves hands the tables back to the route's folded numbers.
   setPanelUi(ui)
-  const fiber = registerSlotEntries(ctx, ENTRIES, 'dsh-claude-style: session panel sections')
+  const fiber = registerSlotEntries(ctx, ENTRIES, 'dsh-claude-style-hb: session panel sections')
   const stopFold = installSectionFold()
   const stopClearance = installComposerClearance()
   // The panel element stands only while the panel shows: the body carries that
