@@ -583,6 +583,9 @@ export const COMPOSER_CONTROLS_SELECTOR = '[data-dsh-claude-part~="composer-cont
 
 export const CONVERSATION_INPUT_RIGHT_SLOT_SELECTOR = '[data-slot="conversation.input.right"]'
 
+/** The composer's leading slot: a plugin's own control stands ahead of the host's controls. */
+export const CONVERSATION_INPUT_LEFT_SLOT_SELECTOR = '[data-slot="conversation.input.left"]'
+
 /** Ephemeral out-of-flow clone measured by the plugin manager page's scroll header. */
 export const PLUGIN_BAR_ATTRIBUTE = 'data-plugin-bar'
 export const PLUGIN_MEASURING_ATTRIBUTE = 'data-measuring'

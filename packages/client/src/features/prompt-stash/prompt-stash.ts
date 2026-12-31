@@ -7,8 +7,8 @@ import type { HostContext } from '@dsh-claude-style/engine/host'
 import type { FeatureUi } from '../../core/feature'
 import type manifest from './prompt-stash.manifest'
 
-/** The host slot the button stands in, beside the composer's own controls (D121). */
-const BUTTON_SLOT = 'conversation.input.right'
+/** The host slot the button stands in: the composer's leading one, so it reads first (D121). */
+const BUTTON_SLOT = 'conversation.input.left'
 
 /** The key one session's drafts live under; the session keeps its own list (D121). */
 const KEY_PREFIX = 'dsh-claude-style-hb.promptStash.'
@@ -69,7 +69,7 @@ function createStashButton(toggle: () => void) {
   return function StashButton() {
     return React.createElement('button', {
       type: 'button',
-      className: 'dsh-claude-prompt-tool',
+      className: 'dsh-claude-prompt-tool dsh-claude-prompt-tool-left',
       title: copy('promptStashButton'),
       onClick: toggle,
     }, copy('promptStashButton'))

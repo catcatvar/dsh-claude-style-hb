@@ -68,7 +68,7 @@ function createPolishButton(run: () => Promise<void>) {
     const [busy, setBusy] = React.useState(false)
     return React.createElement('button', {
       type: 'button',
-      className: 'dsh-claude-prompt-tool',
+      className: 'dsh-claude-prompt-tool dsh-claude-prompt-tool-right',
       disabled: busy,
       title: copy('promptPolishButton'),
       onClick: () => {

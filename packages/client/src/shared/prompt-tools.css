@@ -20,3 +20,11 @@ body[data-dsh-claude-style] .dsh-claude-prompt-tool:disabled {
   cursor: default;
   opacity: 0.55;
 }
+/* Each button keeps the free space on its own outer side, so a slot wider than its
+   control leaves the button against the edge it belongs to (D121). */
+body[data-dsh-claude-style] .dsh-claude-prompt-tool-left {
+  margin-inline-end: auto;
+}
+body[data-dsh-claude-style] .dsh-claude-prompt-tool-right {
+  margin-inline-start: auto;
+}
