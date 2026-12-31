@@ -1,5 +1,5 @@
 import { PROMPT_POLISH_PATH } from '@dsh-claude-style/contracts/routes'
-import { CONVERSATION_ACTIVITY_SLOT_SELECTOR } from '@dsh-claude-style/contracts/dom'
+import { COMPOSER_PRIMARY_BUTTON_SELECTOR } from '@dsh-claude-style/contracts/dom'
 import { readHostJson } from '@dsh-claude-style/engine/resource'
 import { observeMatches, subscribeMutations } from '@dsh-claude-style/engine/bus'
 import { readPrefs } from '../../core/prefs'
@@ -60,10 +60,9 @@ function createPolisher(ctx: HostContext) {
 }
 
 /**
- * The button itself, standing immediately before the dictation seat (D121). That seat
- * is a single-owner slot the host's own voice input fills, so a second registration
- * there never renders; the button is written into the page ahead of it instead, and
- * put back whenever the host redraws the row around it.
+ * The button itself, standing immediately before the composer's primary button (D121).
+ * The host offers no slot beside that button, so it is written into the page there and
+ * put back whenever the card redraws the row around it.
  */
 function createPolishElement(run: () => Promise<void>) {
   const button = document.createElement('button')
@@ -85,24 +84,25 @@ function createPolishElement(run: () => Promise<void>) {
 }
 
 /**
- * Keep the button immediately before the dictation seat. The seat's element is the
- * slot the host renders its microphone into, so standing ahead of it puts the rewrite
- * where the reader already looks (D121).
+ * Keep the button immediately before the composer's primary button, so the rewrite
+ * stands at the send arrow's left and reads as part of that end of the row (D121).
+ * The row carries a send and a stop button and shows one at a time; anchoring on the
+ * first of them keeps the rewrite in the same place as the two swap.
  */
 function mountPolishButton(button: HTMLButtonElement) {
   let matches: { all(): HTMLElement[], release(): void } | null = null
   function place() {
-    const seat = matches === null ? undefined : matches.all()[0]
-    if (seat === undefined) return
-    const parent = seat.parentElement
+    const primary = matches === null ? undefined : matches.all()[0]
+    if (primary === undefined) return
+    const parent = primary.parentElement
     if (parent === null) return
-    if (button.parentElement === parent && button.nextElementSibling === seat) return
+    if (button.parentElement === parent && button.nextElementSibling === primary) return
     if (button.parentElement !== null && button.parentElement !== parent) button.remove()
-    parent.insertBefore(button, seat)
+    parent.insertBefore(button, primary)
   }
-  // The seat arrives and leaves with the composer, and a redraw of the row around it
+  // The button arrives and leaves with the composer, and a redraw of the row around it
   // may drop a node the host does not own, so both are read rather than assumed (D40).
-  matches = observeMatches<HTMLElement>(CONVERSATION_ACTIVITY_SLOT_SELECTOR, place)
+  matches = observeMatches<HTMLElement>(COMPOSER_PRIMARY_BUTTON_SELECTOR, place)
   const stopRedraws = subscribeMutations(document.body, { childList: true, subtree: true, skipQuiet: true }, place)
   place()
   return () => {
@@ -115,9 +115,8 @@ function mountPolishButton(button: HTMLButtonElement) {
 
 /**
  * Ctrl/Cmd+Shift+P and the composer's own button both run the same polish (D121).
- * The button sits in the host's right-hand input slot, so the reader finds it where
- * the other composer controls are; the shortcut remains for the reader who would
- * rather not leave the keyboard.
+ * The button stands at the send arrow's left, where the reader commits a draft; the
+ * shortcut remains for the reader who would rather not leave the keyboard.
  */
 export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   let disposed = false

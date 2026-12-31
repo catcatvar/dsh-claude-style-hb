@@ -295,6 +295,8 @@ export const COMPOSER_STACK_SELECTOR = '[data-dsh-claude-part~="composer-stack"]
 export const COMPOSER_DOCK_SELECTOR = '[data-dsh-claude-part~="composer-dock"]'
 /** The toolbar's trailing cluster containing the model and context controls. */
 export const COMPOSER_TRAILING_SELECTOR = '[data-dsh-claude-part~="trailing"]'
+/** The trailing row's primary button: send or stop, whichever the card leaves standing (D121). */
+export const COMPOSER_PRIMARY_BUTTON_SELECTOR = `${COMPOSER_TRAILING_SELECTOR} button[data-dsh-claude-part~="composer-primary"]`
 /** The ui-attachment rail, named by the parts walk before the composer reads it (D3). */
 export const COMPOSER_ATTACHMENT_RAIL_SELECTOR = '[data-dsh-claude-part~="attachment-rail"]'
 /** Every draft attachment shape named by the parts walk: image, generic item, or file card. */
