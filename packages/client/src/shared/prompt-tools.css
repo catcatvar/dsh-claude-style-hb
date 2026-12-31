@@ -1,6 +1,6 @@
-/* The prompt tools' buttons in the host's right-hand composer slot (D121). They
-   are the composer footer's own control, not a look-alike: the same height, tail,
-   radius, face and ink as the access control (features/permissions/permissions.css)
+/* The prompt tools' buttons in the host's composer slots (D121). They are the
+   composer footer's own control, not a look-alike: the same height, tail, radius,
+   face and ink as the access control (features/permissions/permissions.css)
    standing beside them, so the row reads as one strip (D9). */
 body[data-dsh-claude-style] .dsh-claude-prompt-tool {
   display: inline-flex;
@@ -27,4 +27,12 @@ body[data-dsh-claude-style] .dsh-claude-prompt-tool:focus-visible:not(:disabled)
 }
 body[data-dsh-claude-style] .dsh-claude-prompt-tool:disabled {
   cursor: default;
+}
+/* Each button keeps the free space on its own outer side, so a slot wider than its
+   control leaves the button against the edge it belongs to (D121). */
+body[data-dsh-claude-style] .dsh-claude-prompt-tool-left {
+  margin-inline-end: auto;
+}
+body[data-dsh-claude-style] .dsh-claude-prompt-tool-right {
+  margin-inline-start: auto;
 }
