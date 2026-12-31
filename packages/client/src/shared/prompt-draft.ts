@@ -26,6 +26,17 @@ export function takeDraft(entries: readonly string[]): { entries: string[], draf
   return { entries: rest, draft: first ?? null }
 }
 
+/**
+ * The stash after taking one listed draft back by the place it stood in: the menu
+ * lists the drafts and the reader names one, so a place the list no longer holds —
+ * the list changed under the open menu — hands back nothing rather than a neighbour.
+ */
+export function takeAt(entries: readonly string[], index: number): { entries: string[], draft: string | null } {
+  const draft = Number.isInteger(index) && index >= 0 ? entries[index] ?? null : null
+  if (draft === null) return { entries: [...entries], draft: null }
+  return { entries: [...entries.slice(0, index), ...entries.slice(index + 1)], draft }
+}
+
 /** A stored list read back: anything that is not a list of texts reads as empty. */
 export function readStash(raw: unknown): string[] {
   if (!Array.isArray(raw)) return []

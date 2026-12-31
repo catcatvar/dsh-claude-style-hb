@@ -8,7 +8,7 @@
  */
 import { expect, test } from 'vitest'
 import { PROMPT_STASH_LIMIT, PROMPT_STASH_MAX } from '@dsh-claude-style/contracts/prompt'
-import { readStash, stashDraft, takeDraft } from '@dsh-claude-style/client/pure'
+import { readStash, stashDraft, takeAt, takeDraft } from '@dsh-claude-style/client/pure'
 
 test('a draft goes to the front of an empty stash', () => {
   expect(stashDraft([], 'first')).toEqual(['first'])
@@ -39,6 +39,17 @@ test('an empty or oversized draft is not stored', () => {
 test('taking back hands the newest draft over and leaves the rest', () => {
   expect(takeDraft(['second', 'first'])).toEqual({ entries: ['first'], draft: 'second' })
   expect(takeDraft([])).toEqual({ entries: [], draft: null })
+})
+
+test('a listed draft is taken by the place it stood in', () => {
+  expect(takeAt(['c', 'b', 'a'], 1)).toEqual({ entries: ['c', 'a'], draft: 'b' })
+  expect(takeAt(['only'], 0)).toEqual({ entries: [], draft: 'only' })
+})
+
+test('a place the list no longer holds takes nothing and changes nothing', () => {
+  expect(takeAt(['c', 'b'], 5)).toEqual({ entries: ['c', 'b'], draft: null })
+  expect(takeAt(['c', 'b'], -1)).toEqual({ entries: ['c', 'b'], draft: null })
+  expect(takeAt([], 0)).toEqual({ entries: [], draft: null })
 })
 
 test('a stored list is read back without copies or entries that are not texts', () => {

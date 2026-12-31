@@ -57,3 +57,20 @@ body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-c
   border-radius: 6px;
   z-index: var(--dsh-claude-layer-control);
 }
+/* The stashed drafts hang off their button on the toolbar (D121): wide enough for one
+   line of a draft to be recognised, and short enough that a full list scrolls instead
+   of covering the composer it is about. */
+body[data-dsh-claude-style] .dsh-claude-stash-menu {
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  max-height: 320px;
+  overflow-y: auto;
+}
+body[data-dsh-claude-style] .dsh-claude-stash-empty {
+  margin: 0;
+  padding: 8px 7px;
+  color: var(--dsw-alias-label-caption);
+  font-family: var(--dsw-font-family);
+  font-size: 13px;
+  line-height: 20px;
+}
