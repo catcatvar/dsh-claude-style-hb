@@ -30,10 +30,14 @@ body[data-dsh-claude-style] .dsh-claude-prompt-tool:disabled {
 }
 /* The stashed-draft button stands between the access control and the tools row's own
    add button (D121). That row already orders its cluster — the modes hold order 1 and
-   the add button order 3 (features/composer/inline.css) — so the slot carrying this
-   button takes the place between them. */
+   the add button order 3 (features/composer/inline.css) — so this button takes the
+   place between them. It is named both where the host's slot holds it and as the flex
+   item itself: a slot that renders its entry straight into the row makes the button the
+   item, and one that wraps it makes the wrapper the item. */
 body[data-dsh-claude-style] [data-composer-card][data-composer-variant="inline"] [data-dsh-claude-part~="tools"] > [data-slot="conversation.input.left"],
-body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-composer-variant="hero"]) [data-composer-card] [data-dsh-claude-part~="tools"] > [data-slot="conversation.input.left"] {
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-composer-variant="hero"]) [data-composer-card] [data-dsh-claude-part~="tools"] > [data-slot="conversation.input.left"],
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant="inline"] .dsh-claude-prompt-tool-left,
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-composer-variant="hero"]) [data-composer-card] .dsh-claude-prompt-tool-left {
   order: 2;
 }
 /* The rewrite stands on the input line, one control to the left of the send arrow
