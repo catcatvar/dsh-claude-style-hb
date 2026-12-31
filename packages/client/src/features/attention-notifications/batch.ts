@@ -4,7 +4,7 @@ export function notificationsInBackground(hidden: boolean, focused: boolean) {
   return hidden || !focused
 }
 
-/** The first change starts the 200 ms window. A prompt takes precedence across sessions (D89). */
+/** The first change starts the 200 ms window. A prompt takes precedence across sessions (D120). */
 export function createNotificationBatch(deliver: (change: AttentionChange) => void) {
   let timer: number | null = null
   let pending: AttentionChange | null = null

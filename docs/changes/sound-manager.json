@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-31",
+  "group": "new",
+  "order": 1,
+  "external": true,
+  "zh": "提示音管理，三个时刻各自选音色并可试听，另有触发时机与音量",
+  "en": "Cue management with a voice and a preview per moment, plus a trigger and a volume"
+}

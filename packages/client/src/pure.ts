@@ -108,6 +108,7 @@ export { archiveDeleteNoticeKey } from './features/workspace/archive-delete-copy
 export type { ArchiveDeleteNoticeKey } from './features/workspace/archive-delete-copy'
 export type { ArchivedList } from './features/workspace/archived-list'
 export { attentionChanges, attentionCount, attentionEvents, attentionReading } from './shared/attention'
+export { readStash, stashDraft, takeDraft } from './shared/prompt-draft'
 export type { AttentionEvent, AttentionReading } from './shared/attention'
 export { createNotificationBatch, notificationsInBackground } from './features/attention-notifications/batch'
 export { notificationPermission, notificationTag } from './features/attention-notifications/display'

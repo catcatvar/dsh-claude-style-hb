@@ -17,6 +17,7 @@ import { PACKAGE_NAME } from '@dsh-claude-style/contracts/package'
 import { registerRoutes } from './routes.js'
 import type { DshContext, DshScope } from '@dsh-claude-style/engine/node/dsh'
 import { registerSettings } from './settings.js'
+import { createPromptPolish, type PromptPolishService } from './prompt-polish.js'
 import { createUsage } from './usage.js'
 import { registerWidgetUsage } from './widget-usage.js'
 
@@ -34,11 +35,20 @@ export function apply(ctx: DshContext, config?: Record<string, unknown>) {
   const usage = createUsage(ctx)
   ctx.effect?.(() => () => { usage.dispose() })
 
+  // The polish route rewrites a draft through the host's own model (D121). The
+  // services are declared here because only an inject scope may read them, and the
+  // route reads whichever of them is mounted at the moment of the request.
+  let polish: PromptPolishService | null = null
+  ctx.inject(['llm', 'agentDefaultModel'], (scope: DshScope) => {
+    polish = createPromptPolish(scope)
+    scope.effect(() => () => { polish = null }, `${PACKAGE_NAME}: prompt polish`)
+  })
+
   // The property read inside registerRoutes (`scope.webServer`) is gated by the
   // fiber's inject declaration, and the host half re-applies while the web
   // server is already running (a hot relink after a client-bundle rebuild), so
   // the scope comes from inject.
-  ctx.inject(['webServer'], (scope: DshScope) => { registerRoutes(ctx, scope, config, usage) })
+  ctx.inject(['webServer'], (scope: DshScope) => { registerRoutes(ctx, scope, config, usage, () => polish) })
 
   registerSettings(ctx)
   registerWidgetUsage(ctx, usage)

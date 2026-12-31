@@ -1,0 +1,9 @@
+{
+  "promptPolishTitle": { "zh": "提示词润色", "en": "Prompt polish" },
+  "promptPolishDesc": { "zh": "Ctrl+Shift+P 调用宿主自己配的模型把草稿改写一遍，再按一次换回原样", "en": "Ctrl+Shift+P rewrites the draft with the model the host is configured with; press it again to put the original back" },
+  "promptPolishStyleTitle": { "zh": "润色风格", "en": "Rewrite style" },
+  "promptPolishStyleDesc": { "zh": "决定改写后的草稿读起来像什么，不改变它的意思", "en": "What the rewrite should read like; the meaning stays the same" },
+  "promptPolishNatural": { "zh": "自然表达", "en": "Natural" },
+  "promptPolishStructured": { "zh": "要点清单", "en": "Structured" },
+  "promptPolishEngineering": { "zh": "开发任务", "en": "Engineering" }
+}

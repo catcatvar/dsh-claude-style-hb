@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-31",
+  "group": "new",
+  "order": 2,
+  "external": true,
+  "zh": "提示词暂存与润色，Ctrl+S 收起草稿，Ctrl+Shift+P 借宿主模型改写",
+  "en": "Prompt stash and polish, Ctrl+S puts a draft away and Ctrl+Shift+P rewrites it with the host's own model"
+}

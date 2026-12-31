@@ -12,7 +12,9 @@
  * the browser half addresses the same names.
  */
 import { PACKAGE_NAME } from '@dsh-claude-style/contracts/package'
-import { MASCOT_PACK_PATH, PEAKRATE_PATH, PRICES_PATH, ROUTE_PREFIX, SESSION_COMPACT_PATH, SESSION_COST_PATH, SESSION_DELETE_PATH, SESSION_PANEL_PATH, SESSION_SEARCH_PATH, SOUND_PATH, TASKBAR_BADGE_PATH, USAGE_PATH, USERNAME_PATH, WEBFONTS_PATH } from '@dsh-claude-style/contracts/routes'
+import { MASCOT_PACK_PATH, PEAKRATE_PATH, PRICES_PATH, PROMPT_POLISH_PATH, ROUTE_PREFIX, SESSION_COMPACT_PATH, SESSION_COST_PATH, SESSION_DELETE_PATH, SESSION_PANEL_PATH, SESSION_SEARCH_PATH, SOUND_PATH, TASKBAR_BADGE_PATH, USAGE_PATH, USERNAME_PATH, WEBFONTS_PATH } from '@dsh-claude-style/contracts/routes'
+import { PROMPT_POLISH_MAX, PROMPT_POLISH_NATURAL, PROMPT_POLISH_STYLES } from '@dsh-claude-style/contracts/prompt'
+import type { PromptPolishService } from './prompt-polish.js'
 import { OPTIONAL_WEBFONTS } from '@dsh-claude-style/contracts/webfonts'
 import { existsSync } from 'node:fs'
 import { userInfo } from 'node:os'
@@ -57,7 +59,7 @@ function readBillingRows(query: URLSearchParams) {
  * Read one play request and play its cue. The body is the request's own
  * boundary, so a malformed or oversized one is answered 400 or 413 rather than
  * thrown at the server; an unavailable system player is a 409 the browser half
- * reads as "use your own synthesis" (D89).
+ * reads as "use your own synthesis" (D120).
  */
 async function playSoundRequest(req: DshRequest, res: DshResponse) {
   const body = await readJsonBody(req, res, SOUND_BODY_MAX)
@@ -104,6 +106,41 @@ const SOUND_BODY_MAX = 1024
 /** Largest badge request body read; a real one carries one integer. */
 const TASKBAR_BADGE_BODY_MAX = 256
 
+/** Largest polish request body read; a draft is capped in characters, so the JSON around it is small. */
+const PROMPT_POLISH_BODY_MAX = 160 * 1024
+
+/**
+ * Read one polish request and answer with the rewritten draft (D121). An empty or
+ * oversized draft is answered 400 or 413 rather than thrown at the server, and a
+ * host with no model answers 501 so the page can say so instead of waiting.
+ */
+async function polishRequest(req: DshRequest, res: DshResponse, service: () => PromptPolishService | null) {
+  const body = await readJsonBody(req, res, PROMPT_POLISH_BODY_MAX)
+  if (!body.ok) return
+  const parsed = body.value
+  const request = parsed !== null && typeof parsed === 'object'
+    ? parsed as { draft?: unknown, style?: unknown }
+    : null
+  const draft = typeof request?.draft === 'string' ? request.draft : ''
+  if (draft.trim() === '') {
+    sendJson(res, 400, { ok: false, error: 'empty draft' })
+    return
+  }
+  if (draft.length > PROMPT_POLISH_MAX) {
+    sendJson(res, 413, { ok: false, error: 'draft too long' })
+    return
+  }
+  const asked = typeof request?.style === 'string' ? request.style : PROMPT_POLISH_NATURAL
+  const styles: readonly string[] = PROMPT_POLISH_STYLES
+  const style = styles.includes(asked) ? asked as typeof PROMPT_POLISH_NATURAL : PROMPT_POLISH_NATURAL
+  const polish = service()
+  if (polish === null || !polish.available) {
+    sendJson(res, 501, { ok: false, error: 'no model' })
+    return
+  }
+  sendJson(res, 200, { ok: true, ...await polish.polish(draft, style) })
+}
+
 /**
  * Read one badge request and apply its count. The count is the request's own
  * boundary: a malformed or oversized body answers 400 or 413, and a count the
@@ -146,7 +183,13 @@ async function applyTaskbarBadge(req: DshRequest, res: DshResponse, badge: Taskb
  * @param scope - the inject scope that carries the `webServer` declaration, or
  *     `ctx` itself on a host whose context injects nothing.
  */
-export function registerRoutes(ctx: DshContext, scope: DshScope, config?: HostConfigSource, sharedUsage?: UsageService) {
+export function registerRoutes(
+  ctx: DshContext,
+  scope: DshScope,
+  config?: HostConfigSource,
+  sharedUsage?: UsageService,
+  sharedPolish?: () => PromptPolishService | null,
+) {
   // The built output and the bundled fonts hang off the plugin package's own
   // directory; the fonts a user drops in live under the harness home.
   const root = packageRoot()
@@ -319,7 +362,7 @@ export function registerRoutes(ctx: DshContext, scope: DshScope, config?: HostCo
 
     // GET answers whether this machine can play the cues; POST plays one.
     // Both sit behind the same fence as every other route, and a failure to
-    // start the player answers 500 so the browser half can fall back (D89).
+    // start the player answers 500 so the browser half can fall back (D120).
     registerGuarded('sound', 'exact', SOUND_PATH, ['GET', 'POST'], (req, res) => {
       if (req.method !== 'POST') {
         sendJson(res, 200, soundCapability())
@@ -337,6 +380,13 @@ export function registerRoutes(ctx: DshContext, scope: DshScope, config?: HostCo
         return
       }
       void applyTaskbarBadge(req, res, taskbarBadge).catch((error: unknown) => routeFailure(res, error))
+    })
+
+    // POST rewrites one draft through the host's own model (D121): the model and its
+    // credential stay on the host, and the page only ever sees the rewritten text.
+    const polish = sharedPolish ?? (() => null)
+    registerGuarded('prompt polish', 'exact', PROMPT_POLISH_PATH, ['POST'], (req, res) => {
+      void polishRequest(req, res, polish).catch((error: unknown) => routeFailure(res, error))
     })
 
     register('session delete', {

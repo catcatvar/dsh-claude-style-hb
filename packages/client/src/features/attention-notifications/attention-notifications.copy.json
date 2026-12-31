@@ -7,5 +7,6 @@
   "requestFailed": { "zh": "无法获取通知权限，请检查此网站的权限设置后重试。", "en": "Couldn't request notification permission. Check this site's permissions and try again." },
   "notificationTitle": { "zh": "DeepSeek Harness", "en": "DeepSeek Harness" },
   "permission": { "zh": "有会话需要你处理请求。", "en": "A session needs your input." },
+  "question": { "zh": "模型在等你回答一个问题。", "en": "The model is waiting on your answer." },
   "finished": { "zh": "任务已结束。", "en": "A task has ended." }
 }

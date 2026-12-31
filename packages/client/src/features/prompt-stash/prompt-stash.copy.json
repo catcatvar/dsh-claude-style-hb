@@ -1,0 +1,4 @@
+{
+  "promptStashTitle": { "zh": "提示词暂存", "en": "Prompt stash" },
+  "promptStashDesc": { "zh": "Ctrl+S 把当前草稿收起来，输入框空着时再按一次取回最近一条", "en": "Ctrl+S puts the draft away; press it on an empty composer to take the newest one back" }
+}

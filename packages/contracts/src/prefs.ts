@@ -24,7 +24,8 @@ export {
   CONTEXT_RAMP_MODE_CUSTOM,
   CONTEXT_RAMP_MODE_DEFAULT,
 } from '@dsh-claude-style/contracts/context-ramp'
-import { SOUND_LEVELS, SOUND_LEVEL_OFF } from '@dsh-claude-style/contracts/sound'
+import { SOUND_CHOICES, SOUND_TRIGGER_OFF, SOUND_TRIGGERS, SOUND_VOLUME_DEFAULT } from '@dsh-claude-style/contracts/sound'
+import { PROMPT_POLISH_NATURAL, PROMPT_POLISH_STYLES } from '@dsh-claude-style/contracts/prompt'
 import { clampFontStack, FONT_NAME_MAX, FONT_STACK_MAX } from '@dsh-claude-style/contracts/typeface'
 
 /** The billing choice's off value: no figure is drawn and no settlement is priced. */
@@ -430,8 +431,22 @@ export const PREFS = {
   caretMotion: { type: 'choice', values: CARET_MOTIONS, default: CARET_MOTION_TYPING },
   messageEnter: { type: 'choice', values: MESSAGE_ENTER_MODES, default: MESSAGE_ENTER_FLIGHT },
   processRows: { type: 'choice', values: PROCESS_ROWS_LAYOUTS, default: PROCESS_ROWS_FLAT },
-  /** Completion/blocked cue gain; default off to avoid unsolicited interruption (D89). */
-  soundCues: { type: 'choice', values: SOUND_LEVELS, default: SOUND_LEVEL_OFF },
+  /** When the cues sound: never, only while the page is out of front, or every time (D120). */
+  soundTrigger: { type: 'choice', values: SOUND_TRIGGERS, default: SOUND_TRIGGER_OFF },
+  /** The voice a finished turn plays; `none` silences that moment alone (D120). */
+  soundTurnComplete: { type: 'choice', values: SOUND_CHOICES, default: 'tink' },
+  /** The voice a permission prompt plays (D120). */
+  soundApproval: { type: 'choice', values: SOUND_CHOICES, default: 'pop' },
+  /** The voice a question the model asks plays (D120). */
+  soundQuestion: { type: 'choice', values: SOUND_CHOICES, default: 'none' },
+  /** The gain every cue is sent at, as a percentage of full scale (D120). */
+  soundVolume: { type: 'text', default: SOUND_VOLUME_DEFAULT, max: 3 },
+  /** Whether Ctrl/Cmd+S puts the draft away and brings the last one back (D121). */
+  promptStash: { type: 'boolean', default: false },
+  /** Whether Ctrl/Cmd+Shift+P rewrites the draft through the host's own model (D121). */
+  promptPolish: { type: 'boolean', default: false },
+  /** How a draft is rewritten: natural prose, a structured brief, or an engineering task. */
+  promptPolishStyle: { type: 'choice', values: PROMPT_POLISH_STYLES, default: PROMPT_POLISH_NATURAL },
   /** Background system notifications; the reader grants permission from the settings switch. */
   systemNotifications: { type: 'boolean', default: false },
   /** Windows taskbar unread badge; the host half draws it, so only a desktop host carries the choice. */

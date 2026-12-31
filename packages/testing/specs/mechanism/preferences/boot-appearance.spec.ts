@@ -44,7 +44,7 @@ test('restores the confirmed form fields and overlay without keeping non-appeara
     rewindStorageDir: 'D:\\private\\checkpoints',
     billingTable: ['deepseek-chat|1|2|3'],
     systemNotifications: true,
-    soundCues: 'off',
+    soundTrigger: 'off',
     quickProviders: ['private-provider'],
     statusDetail: false,
   })

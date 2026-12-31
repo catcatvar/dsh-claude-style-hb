@@ -88,11 +88,14 @@ export const FONT_FILES_PATH = `${ROUTE_PREFIX}/fonts/`
 /** Lists optional font files present at the drop point; the browser declares only these (D75). */
 export const WEBFONTS_PATH = `${ROUTE_PREFIX}/webfonts`
 
-/** `GET` reports system-cue capability and `POST` plays one using OS files (D89). */
+/** `GET` reports system-cue capability and `POST` plays one using OS files (D120). */
 export const SOUND_PATH = `${ROUTE_PREFIX}/sound`
 
 /** `GET` reports taskbar-badge capability and `POST { count }` applies the unread count (D119). */
 export const TASKBAR_BADGE_PATH = `${ROUTE_PREFIX}/taskbar-badge`
+
+/** `POST { draft, style }` rewrites a draft through the host's own model (D121). */
+export const PROMPT_POLISH_PATH = `${ROUTE_PREFIX}/prompt-polish`
 
 /** `?id=` selects the session; the answer is the session panel sections' folded data (D113). */
 export const SESSION_PANEL_PATH = `${ROUTE_PREFIX}/session-panel`

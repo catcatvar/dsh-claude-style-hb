@@ -4,6 +4,12 @@ import type { HostSessionListSnapshot, HostSessionStatusSnapshot } from '@dsh-cl
 export interface AttentionReading {
   /** The session waits on the reader right now. */
   pending: boolean
+  /**
+   * What it waits on: a tool approval, or a question the model asked (D120).
+   * Anything else the host reports as pending reads as an approval, which is what
+   * every pending interaction meant before the two were told apart.
+   */
+  pendingKind: 'approval' | 'question' | null
   /** The session runs, as the live status or the list's summary says. */
   running: boolean
   /** The session is a top-level conversation, not a subagent. */
@@ -12,8 +18,19 @@ export interface AttentionReading {
   unread: boolean
 }
 
-/** What a reading changed: a prompt the reader has not answered, or a finished run. */
-export type AttentionEvent = 'permission' | 'finished'
+/** What a reading changed: a prompt the reader has not answered, or a finished run (D120). */
+export type AttentionEvent = 'permission' | 'question' | 'finished'
+
+/**
+ * What one pending interaction asks for. The host names the kind it carries; a
+ * question is one whose kind says so, and every other pending interaction is an
+ * approval, which is how the cues read them before the kinds were told apart.
+ */
+export function pendingKindOf(interaction: unknown): 'approval' | 'question' | null {
+  if (interaction === undefined || interaction === null) return null
+  const kind = typeof interaction === 'object' ? String((interaction as { kind?: unknown }).kind ?? '').toLowerCase() : ''
+  return kind.includes('question') ? 'question' : 'approval'
+}
 
 /** One session's change, shared by the sound and system-notification readers. */
 export interface AttentionChange {
@@ -36,6 +53,7 @@ export function attentionReading(status: HostSessionStatusSnapshot | null, list:
       const live = status?.get(id)
       readings.set(id, {
         pending: live?.pendingInteraction !== undefined,
+        pendingKind: pendingKindOf(live?.pendingInteraction),
         running: live?.running ?? row?.running === true,
         topLevel: row?.origin !== 'subagent',
         unread: live?.completionUnread === true,
@@ -47,6 +65,7 @@ export function attentionReading(status: HostSessionStatusSnapshot | null, list:
       if (readings.has(id)) continue
       readings.set(id, {
         pending: live.pendingInteraction !== undefined,
+        pendingKind: pendingKindOf(live.pendingInteraction),
         running: live.running === true,
         topLevel: false,
         unread: live.completionUnread === true,
@@ -67,7 +86,7 @@ export function attentionChanges(previous: ReadonlyMap<string, AttentionReading>
   for (const [id, now] of next) {
     const before = previous.get(id)
     if (before === undefined) continue
-    if (now.pending && !before.pending) changes.push({ event: 'permission', sessionId: id })
+    if (now.pending && !before.pending) changes.push({ event: now.pendingKind === 'question' ? 'question' : 'permission', sessionId: id })
     if (now.topLevel && before.running && !now.running) changes.push({ event: 'finished', sessionId: id })
   }
   return changes

@@ -26,15 +26,15 @@ export default {
       actual.length === target.length && new Set(actual).size === target.length && target.every((item) => actual.includes(item))
     const PALETTE_CHILDREN = ['paletteCards', 'markdownPalette', 'backgroundOpacity']
     const expected = {
-      general: ['brand', 'username', 'pageZoom', 'interfaceFontSize', 'sodium', 'soundCues', 'systemNotifications', 'statsFooterTokenFormat', 'billingCurrency', 'billingTable'],
+      general: ['brand', 'username', 'pageZoom', 'interfaceFontSize', 'sodium', 'systemNotifications', 'taskbarBadge', 'soundTrigger', 'soundTurnComplete', 'soundApproval', 'soundQuestion', 'soundVolume', 'statsFooterTokenFormat', 'billingCurrency', 'billingTable'],
       appearance: ['sidebarBrand', 'brandLockup', 'typeface', 'homeLayout', 'homeSessionScope', 'homeRipple', 'mascot', 'mascotScope', 'palette', ...PALETTE_CHILDREN],
       conversation: ['viewTabs', 'hideToolbarOutsideConversation', 'headerBand', 'processRows', 'questionCard', 'answerAnchor', 'turnNavPosition', 'messageActions'],
-      composer: ['composerScope', 'composerBottomGap', 'permissionsControl', 'modelPicker', 'effortSlider', 'effortAccent', 'modelDescriptions', 'modelGroupsFolded', 'quickProviders', 'peakrate', 'contextDisplay', 'statsPosition'],
+      composer: ['composerScope', 'composerBottomGap', 'permissionsControl', 'modelPicker', 'effortSlider', 'effortAccent', 'modelDescriptions', 'modelGroupsFolded', 'quickProviders', 'peakrate', 'promptStash', 'promptPolish', 'contextDisplay', 'statsPosition'],
       sidebar: ['collapseFooter', 'banLocale', 'sidebarSearch', 'searchStyle', 'workspaceView', 'sidebarPeek', 'sidebarEntries', 'sidebarLayout', 'sessionPanel'],
       motion: ['motion', 'chatAnimations', 'chatWait', 'statusDetail', 'statusMotion', 'chatReveal', 'chatSend', 'messageEnter', 'caretMotion', 'ongoingIndicator', 'reasoningDisplay', 'autoPopover'],
     }
     const generalGroups = [
-      { label: 'Basics and notifications', rows: ['brand', 'username', 'pageZoom', 'interfaceFontSize', 'sodium', 'soundCues', 'systemNotifications'] },
+      { label: 'Basics and notifications', rows: ['brand', 'username', 'pageZoom', 'interfaceFontSize', 'sodium', 'systemNotifications', 'taskbarBadge', 'soundTrigger', 'soundTurnComplete', 'soundApproval', 'soundQuestion', 'soundVolume'] },
       { label: 'Usage and billing', rows: ['statsFooterTokenFormat', 'billingCurrency', 'billingTable'] },
     ]
     const conversationGroups = [
@@ -42,13 +42,13 @@ export default {
       { label: 'Transcript and rewind', rows: ['processRows', 'questionCard', 'answerAnchor', 'turnNavPosition', 'messageActions'] },
     ]
     const composerGroups = [
-      { label: 'Input and models', rows: ['composerScope', 'composerBottomGap', 'permissionsControl', 'modelPicker', 'effortSlider', 'effortAccent', 'modelDescriptions', 'modelGroupsFolded', 'quickProviders', 'peakrate'] },
+      { label: 'Input and models', rows: ['composerScope', 'composerBottomGap', 'permissionsControl', 'modelPicker', 'effortSlider', 'effortAccent', 'modelDescriptions', 'modelGroupsFolded', 'quickProviders', 'peakrate', 'promptStash', 'promptPolish'] },
       { label: 'Meter and statistics bar', rows: ['contextDisplay', 'statsPosition'] },
     ]
     const REWIND_CHILDREN = ['rewindCheckpoints', 'rewindStorageLimit', 'rewindStorageDir']
     const MODEL_CHILDREN = ['effortSlider', 'effortAccent', 'modelDescriptions', 'modelGroupsFolded', 'quickProviders', 'peakrate']
-    const expectedGrey = { appearance: ['homeSessionScope'], conversation: ['headerBand'] }
-    const expectedNotes = { appearance: ['homeSessionScope'], conversation: ['headerBand'] }
+    const expectedGrey = { general: ['taskbarBadge'], appearance: ['homeSessionScope'], conversation: ['headerBand'] }
+    const expectedNotes = { general: ['taskbarBadge'], appearance: ['homeSessionScope'], conversation: ['headerBand'] }
     const notesOf = tab => ((pages[tab] || {}).notes || []).filter(key => key !== 'typeface')
     const pages = settings.pages || {}
     for (const tab of Object.keys(expected)) {
@@ -130,7 +130,7 @@ export default {
       JSON.stringify({ appearance, offAppearance }))
     const unmet = settings.requirementsOff || {}
     check('with the composer restyle off, bottom gap folds away, the model picker with its sub-rows, the permission control and the meter/bar rows grey out while global billing in General stays live; with the footer takeover off, its sub-row folds away',
-      !!unmet.general && sameMembers(unmet.general.disabled, []) &&
+      !!unmet.general && sameMembers(unmet.general.disabled, ['taskbarBadge']) &&
         !!unmet.composer && sameMembers(unmet.composer.rows, expected.composer.filter(key => key !== 'composerBottomGap')) &&
         sameMembers(unmet.composer.disabled, ['permissionsControl', 'modelPicker', ...MODEL_CHILDREN, 'contextDisplay', 'statsPosition']) &&
         sameMembers(unmet.composer.notes, ['permissionsControl', 'modelPicker', 'contextDisplay', 'statsPosition']) &&
@@ -169,7 +169,7 @@ export default {
     const link = settings.link || {}
     const mark = settings.mark || {}
     check('the heading carries the plugin\'s repository link, opening in a new tab with an accessible name',
-      link.href === 'https://github.com/Nwflower/dsh-claude-style' && link.target === '_blank' &&
+      link.href === 'https://github.com/catcatvar/dsh-claude-style-hb' && link.target === '_blank' &&
         (link.rel || '').includes('noopener') && typeof link.label === 'string' && link.label.length > 0,
       JSON.stringify(link))
     check('the link\'s mark is the inlined asset, painted as a mask in the quiet ink',
@@ -237,23 +237,30 @@ export default {
         statusRowOff.disabled === true && statusRowOff.cards.length === 2 && statusRowOff.cards.every((off) => off === true) &&
         JSON.stringify(statusRowOff.labels) === JSON.stringify(['Highlight sweep', 'Colour wash']),
       JSON.stringify({ statusRow, enterRowOff, statusRowOff }))
-    // The sound row: three named levels drawn by the feature itself, and the
-    // cue each press asks for. Off carries no gain and stays silent; a second
-    // press of the level already in force sounds again, because that press is
-    // the reader asking to hear it.
-    const soundRow = settings.soundRow || {}
+    // The sound manager: one trigger of three picks, one voice pick and a preview per
+    // moment, and a volume field. The default is off, so the trigger stands on Off while
+    // the three moments keep the voices they ship with and the volume its 55%.
+    const soundTrigger = settings.soundTrigger || {}
+    const soundVoices = settings.soundVoices || {}
+    const soundVolume = settings.soundVolume || {}
     const soundAsks = settings.soundAsks || []
-    const soundRowAfter = settings.soundRowAfter || []
-    check('the sound row is one named group of three levels, each a pick of its own with the level in force pressed',
-      soundRow.label === 'Sound cue' &&
-        JSON.stringify((soundRow.buttons || []).map(button => [button.label, button.disabled])) ===
-          JSON.stringify([['Off', false], ['Soft', false], ['Clear', false]]) &&
-        (soundRow.buttons || []).map(button => button.pressed).join() === 'true,false,false',
-      JSON.stringify(soundRow))
-    check('picking a level sounds its own cue at the gain it just chose, the repeat of the level in force sounds again, and the off pick stays silent',
-      JSON.stringify(soundAsks) === JSON.stringify([{ name: 'tink', volume: 0.2 }, { name: 'tink', volume: 0.55 }, { name: 'tink', volume: 0.2 }]) &&
-        soundRowAfter.map(button => button.pressed).join() === 'false,true,false',
-      JSON.stringify({ soundAsks, soundRowAfter }))
+    check('the cue trigger is three picks, the default off standing pressed and the two that sound ready',
+      JSON.stringify((soundTrigger.buttons || []).map(button => [button.label, button.disabled])) ===
+        JSON.stringify([['Off', false], ['When unfocused', false], ['Always', false]]) &&
+      (soundTrigger.buttons || []).map(button => button.pressed).join() === 'true,false,false',
+    JSON.stringify(soundTrigger))
+    const voices = [soundVoices.turnComplete || {}, soundVoices.approval || {}, soundVoices.question || {}]
+    check('each moment holds a voice of its own over every voice the contract names, beside a preview that sounds it',
+      JSON.stringify(voices.map(voice => voice.value)) === JSON.stringify(['tink', 'pop', 'none']) &&
+        voices.every(voice => voice.optionCount >= 1) &&
+        voices.every(voice => voice.previewLabel === 'Preview' && voice.previewReady === true),
+      JSON.stringify(soundVoices))
+    check('the volume row is a percentage field over a 0 to 100 seekbar, standing on the shipped 55',
+      soundVolume.text === '55' && JSON.stringify(soundVolume.range) === JSON.stringify({ min: 0, max: 100, step: 1, value: 55 }),
+      JSON.stringify(soundVolume))
+    check('pressing a moment\'s preview sounds the voice that row holds at the volume on hand',
+      JSON.stringify(soundAsks) === JSON.stringify([{ name: 'pop', volume: 0.55 }]),
+      JSON.stringify(soundAsks))
     const ongoingSide = settings.ongoingSide || {}
     check('the marker side stands in the ongoing-effect row\'s title line as a named group of two choices, the default left one pressed, and no row of its own',
       ongoingSide.label === 'Marker side' && JSON.stringify(ongoingSide.buttons) === JSON.stringify([{ label: 'Left', pressed: 'true' }, { label: 'Right', pressed: 'false' }]),

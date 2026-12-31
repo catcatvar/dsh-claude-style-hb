@@ -12,7 +12,7 @@ import { attentionCount } from '@dsh-claude-style/client/pure'
 import type { AttentionReading } from '@dsh-claude-style/client/pure'
 
 function reading(patch: Partial<AttentionReading>): AttentionReading {
-  return { pending: false, running: false, topLevel: true, unread: false, ...patch }
+  return { pending: false, pendingKind: null, running: false, topLevel: true, unread: false, ...patch }
 }
 
 test('a page where nothing waits shows no badge', () => {

@@ -8,11 +8,12 @@ import { attentionChanges, attentionEvents, attentionReading } from '@dsh-claude
 import type { AttentionReading } from '@dsh-claude-style/client/pure'
 import type { HostSessionListSnapshot, HostSessionStatusSnapshot } from '@dsh-claude-style/contracts/services'
 
-interface Reading { pending?: boolean, running?: boolean, topLevel?: boolean, unread?: boolean }
+interface Reading { pending?: boolean, pendingKind?: 'approval' | 'question' | null, running?: boolean, topLevel?: boolean, unread?: boolean }
 
 function readings(entries: Record<string, Reading>): Map<string, AttentionReading> {
   return new Map(Object.entries(entries).map(([id, entry]) => [id, {
     pending: entry.pending === true,
+    pendingKind: entry.pending === true ? entry.pendingKind ?? 'approval' : null,
     running: entry.running === true,
     topLevel: entry.topLevel !== false,
     unread: entry.unread === true,
@@ -76,14 +77,14 @@ test('the reading lays the live status over the list and leaves unknown sessions
     status({ a: { running: false }, s: { running: true, pendingInteraction: { kind: 'permission' } } }),
     list(['a', 'b'], { a: { running: true }, b: { running: true, origin: 'subagent' } }),
   )
-  expect(snapshot.get('a')).toEqual({ pending: false, running: false, topLevel: true, unread: false })
-  expect(snapshot.get('b')).toEqual({ pending: false, running: true, topLevel: false, unread: false })
-  expect(snapshot.get('s')).toEqual({ pending: true, running: true, topLevel: false, unread: false })
+  expect(snapshot.get('a')).toEqual({ pending: false, pendingKind: null, running: false, topLevel: true, unread: false })
+  expect(snapshot.get('b')).toEqual({ pending: false, pendingKind: null, running: true, topLevel: false, unread: false })
+  expect(snapshot.get('s')).toEqual({ pending: true, pendingKind: 'approval', running: true, topLevel: false, unread: false })
 })
 
 test('a missing list keeps the live status, and a missing status reads the list', () => {
-  expect(attentionReading(status({ a: { running: true, pendingInteraction: {} } }), null).get('a')).toEqual({ pending: true, running: true, topLevel: false, unread: false })
-  expect(attentionReading(null, list(['a'], { a: { running: true } })).get('a')).toEqual({ pending: false, running: true, topLevel: true, unread: false })
+  expect(attentionReading(status({ a: { running: true, pendingInteraction: {} } }), null).get('a')).toEqual({ pending: true, pendingKind: 'approval', running: true, topLevel: false, unread: false })
+  expect(attentionReading(null, list(['a'], { a: { running: true } })).get('a')).toEqual({ pending: false, pendingKind: null, running: true, topLevel: true, unread: false })
   expect(attentionReading(null, null).size).toBe(0)
 })
 
@@ -91,4 +92,12 @@ test("the host's unread mark rides the reading the badge counts", () => {
   const snapshot = attentionReading(status({ a: { completionUnread: true }, b: { completionUnread: false } }), list(['a', 'b'], {}))
   expect(snapshot.get('a')?.unread).toBe(true)
   expect(snapshot.get('b')?.unread).toBe(false)
+})
+
+test('a question reads as its own event while every other prompt stays an approval', () => {
+  expect(attentionReading(status({ q: { pendingInteraction: { kind: 'question' } }, p: { pendingInteraction: { kind: 'permission' } } }), null).get('q')?.pendingKind).toBe('question')
+  expect(attentionEvents(
+    readings({ a: { running: true }, b: { running: true } }),
+    readings({ a: { pending: true, pendingKind: 'question', running: true }, b: { pending: true, running: true } }),
+  )).toEqual(['question', 'permission'])
 })

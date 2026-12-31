@@ -1,7 +1,7 @@
 import { SOUND_PATH } from '@dsh-claude-style/contracts/routes'
 import { readHostJson } from '@dsh-claude-style/engine/resource'
 import { createSynth } from './synth'
-import type { HostSoundCapability, SoundName } from '@dsh-claude-style/contracts/sound'
+import type { HostSoundCapability, SoundChoice, SoundName } from '@dsh-claude-style/contracts/sound'
 
 /**
  * Whether the page is served from this machine. Host audio plays on the host,
@@ -15,13 +15,16 @@ function loopbackPage() {
 
 /**
  * Play one cue through the host when it can, and through the browser otherwise
- * (D89). The capability is read on the first cue and kept; a failed play
- * downgrades for the rest of the generation instead of throwing into the status
- * feed.
+ * (D120). The host half carries only the two files macOS ships, so a voice it does
+ * not have is synthesised here even on a loopback page (D120).
+ *
+ * The capability is read on the first cue and kept; a failed play downgrades for
+ * the rest of the generation instead of throwing into the status feed.
  */
 export function createSoundPlayer() {
   const synth = createSynth()
   let mode: 'system' | 'browser' | null = null
+  let systemVoices: readonly string[] = []
   let warned = false
 
   async function resolveMode(): Promise<'system' | 'browser'> {
@@ -29,7 +32,8 @@ export function createSoundPlayer() {
     if (!loopbackPage()) return (mode = 'browser')
     try {
       const answer = await readHostJson(SOUND_PATH) as HostSoundCapability | null
-      mode = answer?.playback === 'system' && Array.isArray(answer.sounds) && answer.sounds.length > 0 ? 'system' : 'browser'
+      systemVoices = answer?.playback === 'system' && Array.isArray(answer.sounds) ? answer.sounds : []
+      mode = systemVoices.length > 0 ? 'system' : 'browser'
     } catch {
       // A host without the route, or a page the route cannot authenticate,
       // still has the browser voices; a decorative cue stops at this read.
@@ -38,13 +42,14 @@ export function createSoundPlayer() {
     return mode
   }
 
-  async function play(name: SoundName, gain: number) {
-    if (await resolveMode() === 'system') {
+  async function play(voice: SoundChoice, gain: number) {
+    if (voice === 'none' || gain <= 0) return
+    if (await resolveMode() === 'system' && systemVoices.includes(voice)) {
       try {
         await readHostJson(SOUND_PATH, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ name, volume: gain }),
+          body: JSON.stringify({ name: voice as SoundName, volume: gain }),
         })
         return
       } catch (error) {
@@ -57,7 +62,7 @@ export function createSoundPlayer() {
         }
       }
     }
-    synth.play(name, gain)
+    synth.play(voice, gain)
   }
 
   return { play, dispose: synth.dispose }
