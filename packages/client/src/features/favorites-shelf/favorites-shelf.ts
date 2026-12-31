@@ -8,6 +8,7 @@ import { QUIET_ATTR } from '../../constants'
 import { readPrefs } from '../../core/prefs'
 import { archivedSet, favoritesRow, favoritesSlice } from '../../shared/favorites'
 import { seedDraft } from '../../shared/composer-draft'
+import { createHostToast } from '../../shared/host-toast'
 import { copy } from './copy'
 import type { HostSessionListSnapshot, HostSessionStatusSnapshot } from '@dsh-claude-style/contracts/services'
 import type { HostContext } from '@dsh-claude-style/engine/host'
@@ -34,6 +35,8 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   let favorites: string[] = []
   /** The row whose task input is open; null when none is. */
   let openId: string | null = null
+  /** The row whose input should take focus the next time it is drawn. */
+  let focusId: string | null = null
   let collapsed = false
   /** The text typed into each row's input, kept across re-renders. */
   const drafts = new Map<string, string>()
@@ -41,6 +44,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   /** The last drawn state, so a pass that changes nothing leaves the DOM alone. */
   let signature = ''
   const stops: (() => void)[] = []
+  const toast = createHostToast()
 
   function schedule() {
     if (!disposed) ui.schedule?.()
@@ -79,6 +83,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     openSession(id)
     try {
       await seedDraft(ctx, id, trimmed, false)
+      toast.show({ text: copy('favoritesDraftOnly') })
       return true
     } catch (error) {
       console.warn('favorites-shelf: the task could not be handed to the session', error)
@@ -119,6 +124,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
       act.disabled = !row.live
       act.addEventListener('click', () => {
         openId = openId === id ? null : id
+        if (openId === id) focusId = id
         schedule()
       })
       item.appendChild(act)
@@ -149,6 +155,10 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
           }
         })
         item.appendChild(input)
+        if (focusId === id) {
+          focusId = null
+          requestAnimationFrame(() => { input.focus() })
+        }
       }
 
       list.appendChild(item)
@@ -262,6 +272,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     window.removeEventListener('focus', onVisibility)
     window.clearInterval(timer)
     shelf?.remove()
+    toast.dispose()
     shelf = null
     delete ui.favoritesShelf
   }
