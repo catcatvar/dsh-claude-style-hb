@@ -1,7 +1,7 @@
-import * as React from 'react'
 import { PROMPT_POLISH_PATH } from '@dsh-claude-style/contracts/routes'
+import { CONVERSATION_ACTIVITY_SLOT_SELECTOR } from '@dsh-claude-style/contracts/dom'
 import { readHostJson } from '@dsh-claude-style/engine/resource'
-import { registerSlotEntries } from '@dsh-claude-style/engine/host'
+import { observeMatches, subscribeMutations } from '@dsh-claude-style/engine/bus'
 import { readPrefs } from '../../core/prefs'
 import { currentComposer } from '../../shared/composer-draft'
 import { copy } from './copy'
@@ -9,15 +9,6 @@ import type { PromptPolishAnswer } from '@dsh-claude-style/contracts/prompt'
 import type { HostContext } from '@dsh-claude-style/engine/host'
 import type { FeatureUi } from '../../core/feature'
 import type manifest from './prompt-polish.manifest'
-
-/**
- * The host slot the button stands in (D121): the activity seat the host's own voice
- * input takes, entered ahead of it so the reader reaches the rewrite first.
- */
-const BUTTON_SLOT = 'conversation.input.activity'
-
-/** Ahead of the host's own entry in that seat, which registers with the default order. */
-const BUTTON_ORDER = -10
 
 /** The draft a rewrite replaced, and the text it became, so one pair can be undone. */
 interface Rewrite {
@@ -68,20 +59,57 @@ function createPolisher(ctx: HostContext) {
   return { run }
 }
 
-/** The toolbar button: one press rewrites, the next press hands the reader's text back. */
-function createPolishButton(run: () => Promise<void>) {
-  return function PolishButton() {
-    const [busy, setBusy] = React.useState(false)
-    return React.createElement('button', {
-      type: 'button',
-      className: 'dsh-claude-prompt-tool',
-      disabled: busy,
-      title: copy('promptPolishButton'),
-      onClick: () => {
-        setBusy(true)
-        void run().finally(() => { setBusy(false) })
-      },
-    }, copy('promptPolishButton'))
+/**
+ * The button itself, standing immediately before the dictation seat (D121). That seat
+ * is a single-owner slot the host's own voice input fills, so a second registration
+ * there never renders; the button is written into the page ahead of it instead, and
+ * put back whenever the host redraws the row around it.
+ */
+function createPolishElement(run: () => Promise<void>) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.className = 'dsh-claude-prompt-tool'
+  button.title = copy('promptPolishButton')
+  button.textContent = copy('promptPolishButton')
+  let busy = false
+  button.addEventListener('click', () => {
+    if (busy) return
+    busy = true
+    button.disabled = true
+    void run().finally(() => {
+      busy = false
+      button.disabled = false
+    })
+  })
+  return button
+}
+
+/**
+ * Keep the button immediately before the dictation seat. The seat's element is the
+ * slot the host renders its microphone into, so standing ahead of it puts the rewrite
+ * where the reader already looks (D121).
+ */
+function mountPolishButton(button: HTMLButtonElement) {
+  let matches: { all(): HTMLElement[], release(): void } | null = null
+  function place() {
+    const seat = matches === null ? undefined : matches.all()[0]
+    if (seat === undefined) return
+    const parent = seat.parentElement
+    if (parent === null) return
+    if (button.parentElement === parent && button.nextElementSibling === seat) return
+    if (button.parentElement !== null && button.parentElement !== parent) button.remove()
+    parent.insertBefore(button, seat)
+  }
+  // The seat arrives and leaves with the composer, and a redraw of the row around it
+  // may drop a node the host does not own, so both are read rather than assumed (D40).
+  matches = observeMatches<HTMLElement>(CONVERSATION_ACTIVITY_SLOT_SELECTOR, place)
+  const stopRedraws = subscribeMutations(document.body, { childList: true, subtree: true, skipQuiet: true }, place)
+  place()
+  return () => {
+    button.remove()
+    stopRedraws()
+    matches?.release()
+    matches = null
   }
 }
 
@@ -117,16 +145,13 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   }
 
   window.addEventListener('keydown', onKeyDown, true)
-  const fiber = registerSlotEntries(ctx, [{
-    options: { name: BUTTON_SLOT, id: 'claude-style-prompt-polish', order: BUTTON_ORDER },
-    component: createPolishButton(polish),
-  }], 'dsh-claude-style-hb: prompt polish button')
+  const unmount = mountPolishButton(createPolishElement(polish))
   ui.promptPolish = {}
 
   return () => {
     disposed = true
     window.removeEventListener('keydown', onKeyDown, true)
-    fiber?.dispose()
+    unmount()
     delete ui.promptPolish
   }
 }
