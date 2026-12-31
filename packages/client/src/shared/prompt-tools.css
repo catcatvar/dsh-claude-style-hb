@@ -1,0 +1,22 @@
+/* The prompt tools' buttons in the host's right-hand composer slot (D121). They
+   borrow the toolbar's own height so the row reads as one control strip, and they
+   carry no colour of their own: the host draws the ink. */
+body[data-dsh-claude-style] .dsh-claude-prompt-tool {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+body[data-dsh-claude-style] .dsh-claude-prompt-tool:hover:not(:disabled) {
+  background: var(--dsh-claude-hover-bg, rgba(0, 0, 0, 0.08));
+}
+body[data-dsh-claude-style] .dsh-claude-prompt-tool:disabled {
+  cursor: default;
+  opacity: 0.55;
+}

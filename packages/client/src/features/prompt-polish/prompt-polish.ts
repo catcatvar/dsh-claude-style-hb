@@ -1,12 +1,17 @@
+import * as React from 'react'
 import { PROMPT_POLISH_PATH } from '@dsh-claude-style/contracts/routes'
 import { readHostJson } from '@dsh-claude-style/engine/resource'
+import { registerSlotEntries } from '@dsh-claude-style/engine/host'
 import { readPrefs } from '../../core/prefs'
 import { currentComposer } from '../../shared/composer-draft'
-import type { CurrentComposer } from '../../shared/composer-draft'
+import { copy } from './copy'
 import type { PromptPolishAnswer } from '@dsh-claude-style/contracts/prompt'
 import type { HostContext } from '@dsh-claude-style/engine/host'
 import type { FeatureUi } from '../../core/feature'
 import type manifest from './prompt-polish.manifest'
+
+/** The host slot the button stands in, beside the composer's own controls (D121). */
+const BUTTON_SLOT = 'conversation.input.right'
 
 /** The draft a rewrite replaced, and the text it became, so one pair can be undone. */
 interface Rewrite {
@@ -16,31 +21,28 @@ interface Rewrite {
 }
 
 /**
- * Ctrl/Cmd+Shift+P rewrites the draft through the host's own model, and the same keys
- * on the rewrite it just made hand the reader's own text back (D121).
+ * One polish (D121): rewrite the draft through the host's own model, or hand the
+ * reader's own text back when the draft is the rewrite just made.
  *
- * The draft never leaves the machine it was typed on further than its own host: the
- * model and its credential live on the host half, and the page carries text in and
+ * The model and its credential stay on the host half; the page carries text in and
  * text out. A refused rewrite leaves the draft exactly as the reader wrote it and
  * reports once, because the composer is not the place for a modal (D12).
  */
-export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
-  let disposed = false
-  /** Whether a rewrite is in flight; a second press while one runs is ignored. */
-  let busy = false
+function createPolisher(ctx: HostContext) {
   let last: Rewrite | null = null
 
-  async function run(composer: CurrentComposer) {
+  async function run() {
+    const composer = currentComposer(ctx)
+    if (composer === null) return
     const draft = composer.input.state.getSnapshot().draft
     if (draft.trim() === '') return
-    // The same keys on the text the last rewrite produced give the reader's own back.
+    // The same press on the text the last rewrite produced gives the reader's own back.
     if (last !== null && last.sessionId === composer.sessionId && last.polished === draft) {
       composer.input.setDraft(last.draft)
       composer.input.focus()
       last = null
       return
     }
-    busy = true
     try {
       const answer = await readHostJson(PROMPT_POLISH_PATH, {
         method: 'POST',
@@ -54,6 +56,46 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
       composer.input.focus()
     } catch (error) {
       console.warn('prompt-polish: the draft was not rewritten', error)
+    }
+  }
+
+  return { run }
+}
+
+/** The toolbar button: one press rewrites, the next press hands the reader's text back. */
+function createPolishButton(run: () => Promise<void>) {
+  return function PolishButton() {
+    const [busy, setBusy] = React.useState(false)
+    return React.createElement('button', {
+      type: 'button',
+      className: 'dsh-claude-prompt-tool',
+      disabled: busy,
+      title: copy('promptPolishButton'),
+      onClick: () => {
+        setBusy(true)
+        void run().finally(() => { setBusy(false) })
+      },
+    }, copy('promptPolishButton'))
+  }
+}
+
+/**
+ * Ctrl/Cmd+Shift+P and the composer's own button both run the same polish (D121).
+ * The button sits in the host's right-hand input slot, so the reader finds it where
+ * the other composer controls are; the shortcut remains for the reader who would
+ * rather not leave the keyboard.
+ */
+export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
+  let disposed = false
+  /** Whether a rewrite is in flight; a second press while one runs is ignored. */
+  let busy = false
+  const polisher = createPolisher(ctx)
+
+  async function polish() {
+    if (disposed || busy) return
+    busy = true
+    try {
+      await polisher.run()
     } finally {
       busy = false
     }
@@ -61,20 +103,24 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
 
   function onKeyDown(event: KeyboardEvent) {
     if (disposed || busy) return
-    const polish = (event.ctrlKey || event.metaKey) && event.shiftKey && !event.altKey && event.key.toLowerCase() === 'p'
-    if (!polish) return
-    const composer = currentComposer(ctx)
-    if (composer === null) return
+    const pressed = (event.ctrlKey || event.metaKey) && event.shiftKey && !event.altKey && event.key.toLowerCase() === 'p'
+    if (!pressed) return
+    if (currentComposer(ctx) === null) return
     event.preventDefault()
-    void run(composer)
+    void polish()
   }
 
   window.addEventListener('keydown', onKeyDown, true)
+  const fiber = registerSlotEntries(ctx, [{
+    options: { name: BUTTON_SLOT, id: 'claude-style-prompt-polish', order: 30 },
+    component: createPolishButton(polish),
+  }], 'dsh-claude-style-hb: prompt polish button')
   ui.promptPolish = {}
 
   return () => {
     disposed = true
     window.removeEventListener('keydown', onKeyDown, true)
+    fiber?.dispose()
     delete ui.promptPolish
   }
 }

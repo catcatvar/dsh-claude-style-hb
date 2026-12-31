@@ -3,7 +3,7 @@ import type { FeatureManifest } from '../../core/feature'
 export default {
   id: 'promptStash',
   order: 54,
-  contracts: [],
+  contracts: ['composer.right-slot'],
   pref: 'promptStash',
   stylesheets: [],
   // One switch: the shortcut is the whole feature, and it is off by default so a

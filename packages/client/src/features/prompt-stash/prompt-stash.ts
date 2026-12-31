@@ -1,8 +1,14 @@
+import * as React from 'react'
+import { registerSlotEntries } from '@dsh-claude-style/engine/host'
 import { currentComposer } from '../../shared/composer-draft'
 import { readStash, stashDraft, takeDraft } from '../../shared/prompt-draft'
+import { copy } from './copy'
 import type { HostContext } from '@dsh-claude-style/engine/host'
 import type { FeatureUi } from '../../core/feature'
 import type manifest from './prompt-stash.manifest'
+
+/** The host slot the button stands in, beside the composer's own controls (D121). */
+const BUTTON_SLOT = 'conversation.input.right'
 
 /** The key one session's drafts live under; the session keeps its own list (D121). */
 const KEY_PREFIX = 'dsh-claude-style-hb.promptStash.'
@@ -13,8 +19,8 @@ function read(key: string): string[] {
     const raw = localStorage.getItem(key)
     return raw === null ? [] : readStash(JSON.parse(raw))
   } catch (error) {
-    // The stash is a convenience the reader rebuilds by stashing again, so a stored
-    // list that cannot be read is dropped rather than stopping the shortcut (D12).
+    // A stored list that cannot be read is a convenience the reader rebuilds by
+    // stashing again, so it is dropped rather than stopping the press (D12).
     console.warn('prompt-stash: the stored drafts could not be read', error)
     return []
   }
@@ -31,20 +37,14 @@ function write(key: string, entries: readonly string[]) {
 }
 
 /**
- * Ctrl/Cmd+S puts the draft away and Ctrl/Cmd+S on an empty composer brings the
- * newest one back (D121). The list belongs to the session on screen: a draft stashed
+ * One press of the stash (D121): put the draft away, or take the newest one back when
+ * the composer is empty. The list belongs to the session on screen, so a draft stashed
  * in one conversation is not offered in another.
  */
-export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
-  let disposed = false
-
-  function onKeyDown(event: KeyboardEvent) {
-    if (disposed) return
-    const save = (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 's'
-    if (!save) return
+function createStasher(ctx: HostContext) {
+  function toggle() {
     const composer = currentComposer(ctx)
     if (composer === null) return
-    event.preventDefault()
     const key = KEY_PREFIX + composer.sessionId
     const entries = read(key)
     const draft = composer.input.state.getSnapshot().draft
@@ -61,12 +61,50 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     composer.input.focus()
   }
 
+  return { toggle }
+}
+
+/** The toolbar button: the same two-way press the shortcut makes. */
+function createStashButton(toggle: () => void) {
+  return function StashButton() {
+    return React.createElement('button', {
+      type: 'button',
+      className: 'dsh-claude-prompt-tool',
+      title: copy('promptStashButton'),
+      onClick: toggle,
+    }, copy('promptStashButton'))
+  }
+}
+
+/**
+ * Ctrl/Cmd+S and the composer's own button both run the stash (D121). The button sits
+ * in the host's right-hand input slot so the reader finds it beside the other composer
+ * controls; the shortcut remains for the reader working at the keyboard.
+ */
+export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
+  let disposed = false
+  const stasher = createStasher(ctx)
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (disposed) return
+    const pressed = (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 's'
+    if (!pressed) return
+    if (currentComposer(ctx) === null) return
+    event.preventDefault()
+    stasher.toggle()
+  }
+
   window.addEventListener('keydown', onKeyDown, true)
+  const fiber = registerSlotEntries(ctx, [{
+    options: { name: BUTTON_SLOT, id: 'claude-style-prompt-stash', order: 31 },
+    component: createStashButton(stasher.toggle),
+  }], 'dsh-claude-style-hb: prompt stash button')
   ui.promptStash = {}
 
   return () => {
     disposed = true
     window.removeEventListener('keydown', onKeyDown, true)
+    fiber?.dispose()
     delete ui.promptStash
   }
 }
