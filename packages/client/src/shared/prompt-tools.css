@@ -61,9 +61,13 @@ body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-c
    line of a draft to be recognised, and short enough that a full list scrolls instead
    of covering the composer it is about. */
 body[data-dsh-claude-style] .dsh-claude-stash-menu {
+  position: fixed;
   width: 320px;
   max-width: calc(100vw - 32px);
   max-height: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   overflow-y: auto;
 }
 body[data-dsh-claude-style] .dsh-claude-stash-empty {
