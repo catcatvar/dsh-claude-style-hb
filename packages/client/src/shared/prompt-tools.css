@@ -28,11 +28,24 @@ body[data-dsh-claude-style] .dsh-claude-prompt-tool:focus-visible:not(:disabled)
 body[data-dsh-claude-style] .dsh-claude-prompt-tool:disabled {
   cursor: default;
 }
-/* Each button keeps the free space on its own outer side, so a slot wider than its
-   control leaves the button against the edge it belongs to (D121). */
+/* The stashed-draft button keeps the free space on its outer side, so a slot wider
+   than its control leaves the button against the edge it belongs to (D121). */
 body[data-dsh-claude-style] .dsh-claude-prompt-tool-left {
   margin-inline-end: auto;
 }
-body[data-dsh-claude-style] .dsh-claude-prompt-tool-right {
-  margin-inline-start: auto;
+/* The rewrite stands on the input line, one control to the left of the send arrow
+   (D121). That arrow and the stop button beside it are lifted out of the toolbar's
+   flow onto the input line (features/composer/inline.css), so a toolbar entry next
+   to them is read from the same box rather than from the row: the same anchor, moved
+   left by the arrow's own box and the gap after it. */
+body[data-dsh-claude-style] [data-composer-card][data-composer-variant="inline"] .dsh-claude-prompt-tool,
+body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-composer-variant="hero"]) [data-composer-card] .dsh-claude-prompt-tool {
+  position: absolute;
+  bottom: calc(var(--dsh-claude-composer-toolbar-height, 28px) + 25px);
+  right: 40px;
+  translate: 0 50%;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 6px;
+  z-index: var(--dsh-claude-layer-control);
 }
