@@ -6,7 +6,7 @@
 
 import type { HostPermissionModesService } from '@dsh-claude-style/contracts/permission-modes'
 import type { HostAccountService } from '@dsh-claude-style/contracts/account'
-import type { HostAgentTeamsRemote, HostBundleListAnswer, HostChatTarget, HostConfigFormsService, HostConversationService, HostInventoryAnswer, HostLocaleService, HostModelDirectoriesService, HostPluginBundle, HostPluginPackagesSnapshot, HostPluginSectionGroup, HostPluginSectionNavigation, HostServiceLookup, HostSession, HostSessionRenameAnswer, HostSessionsService, HostSessionStatusService, HostShortcutsService, HostSidebarPins, HostSlotOptions, HostSlotsService, HostSnapshotSource, HostUiConversationService, HostUiSessionService, HostUiWorkspaceService, HostWorkspacesService, HostWorkspaceViewStore } from '@dsh-claude-style/contracts/services'
+import type { HostAgentTeamsRemote, HostBundleListAnswer, HostChatTarget, HostConfigFormsService, HostContextMenusService, HostConversationService, HostInventoryAnswer, HostLocaleService, HostModelDirectoriesService, HostPluginBundle, HostPluginPackagesSnapshot, HostPluginSectionGroup, HostPluginSectionNavigation, HostServiceLookup, HostSession, HostSessionRenameAnswer, HostSessionsService, HostSessionStatusService, HostShortcutsService, HostSidebarPins, HostSlotOptions, HostSlotsService, HostSnapshotSource, HostUiConversationService, HostUiSessionService, HostUiWorkspaceService, HostWorkspacesService, HostWorkspaceViewStore } from '@dsh-claude-style/contracts/services'
 // Bundled into the client artifact by esbuild (`HOST_PACKAGES` does not externalize it),
 // so devDependencies must stay aligned with the supported host API (>=0.4.0-alpha.2).
 import { fileAddressFor } from '@deepseek-ai/dsh-util-workspace-path'
@@ -297,6 +297,16 @@ export function hostWorkspaceView(lookup: HostContext | null | undefined): HostW
  */
 export function hostUiWorkspace(lookup: HostServiceLookup | null | undefined): HostUiWorkspaceService | null {
   return (lookup?.get('uiWorkspace') as HostUiWorkspaceService | undefined) ?? null
+}
+
+/**
+ * The shell's own context menus: one shared popup whose entries are the
+ * contributions registered for the target, so a menu the skin opens for its own
+ * row carries the very commands the host's rows do (D122). Null on a host that
+ * mounts no menu, where the caller keeps its own rows.
+ */
+export function hostContextMenus(lookup: HostServiceLookup | null | undefined): HostContextMenusService | null {
+  return (lookup?.get('contextMenus') as HostContextMenusService | undefined) ?? null
 }
 
 function hostRightPane(lookup: HostServiceLookup): HostValue {

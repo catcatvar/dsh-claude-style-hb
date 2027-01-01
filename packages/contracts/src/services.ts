@@ -718,3 +718,28 @@ export interface HostContextPressureProjection {
   pressureTokens?: number
   contextWindow?: number
 }
+
+/** Where a menu opens: viewport coordinates in CSS pixels. */
+export interface HostMenuPoint {
+  x: number
+  y: number
+}
+
+/** The object one menu is about; a session's menu carries its id and the title it is listed under. */
+export interface HostSessionMenuTarget {
+  kind: 'session'
+  value: { sessionId: string, displayTitle: string }
+}
+
+/**
+ * The shell's own context menus (D122): one shared popup whose entries are the
+ * contributions registered for that target, so a menu opened from the skin's
+ * own rows carries the very commands the host's rows do — the archive
+ * manager's favorite toggle and archive among them.
+ */
+export interface HostContextMenusService {
+  open(target: HostSessionMenuTarget, point: HostMenuPoint, options?: { opener: string }): void
+  close(): void
+  /** The target the shared popup is about; null while none stands. A caller that opened it follows this to act once the menu is gone. */
+  active?: HostSnapshotSource<unknown>
+}

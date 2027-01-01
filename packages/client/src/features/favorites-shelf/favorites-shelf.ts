@@ -3,8 +3,8 @@ import { FAVORITES_DISPATCH_SEND, normalizeFavoriteIds } from '@dsh-claude-style
 import { buildElement } from '@dsh-claude-style/engine/dom'
 import { cacheFirstMatch } from '@dsh-claude-style/engine/host'
 import { readHostJson } from '@dsh-claude-style/engine/resource'
-import { hostConversation, hostSessions, hostSessionStatus, hostSnapshot, hostUiWorkspace, hostWorkspaces } from '@dsh-claude-style/engine/host'
-import { QUIET_ATTR } from '../../constants'
+import { hostContextMenus, hostConversation, hostSessions, hostSessionStatus, hostSnapshot, hostUiWorkspace, hostWorkspaces } from '@dsh-claude-style/engine/host'
+import { QUIET_ATTR, SIDEBAR_RUNNING_TITLE_ATTR, SIDEBAR_STATUS_ATTR, STAMPED_PART_ATTR } from '../../constants'
 import { readPrefs } from '../../core/prefs'
 import { archivedSet, favoritesRow, favoritesSlice } from '../../shared/favorites'
 import { seedDraft } from '../../shared/composer-draft'
@@ -100,19 +100,56 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     const { shown, rest } = favoritesSlice(favorites)
     for (const id of shown) {
       const row = favoritesRow(id, sessions, archived)
+      const running = status?.get(id)?.running === true || row.running
       const item = buildElement('div', 'dsh-claude-fav-row')
       item.setAttribute('data-dsh-claude-fav-row', id)
       item.setAttribute('data-live', row.live ? 'true' : 'false')
-      item.setAttribute('data-running', row.running ? 'true' : 'false')
       item.setAttribute('data-archived', row.archived ? 'true' : 'false')
       item.setAttribute('data-missing', row.missing ? 'true' : 'false')
+      // The row plays the host session row's part here (D101, D122): the socket
+      // the skin's own session-row rules read, so height, type, hover plate and
+      // status seat come from those rules instead of a second copy of them.
+      item.setAttribute(STAMPED_PART_ATTR, 'session-row')
+      item.setAttribute(SIDEBAR_STATUS_ATTR, running ? 'active' : 'idle')
+      if (running) item.setAttribute(SIDEBAR_RUNNING_TITLE_ATTR, '')
+      // The row's own menu is the shell's: the contributions registered for a
+      // session target — the archive manager's favorite toggle and archive among
+      // them — so a favorite is managed here exactly as it is in its project.
+      item.addEventListener('contextmenu', (event) => {
+        const menus = hostContextMenus(ctx)
+        if (menus === null) return
+        event.preventDefault()
+        event.stopPropagation()
+        menus.open({ kind: 'session', value: { sessionId: id, displayTitle: row.title } }, { x: event.clientX, y: event.clientY })
+        // The menu can take the favorite away: re-read the list once it closes,
+        // so the row leaves at once instead of at the next minute's refresh.
+        const active = menus.active
+        if (typeof active?.subscribe !== 'function') return
+        let stop: (() => void) | null = null
+        const release = () => {
+          stop?.()
+          stop = null
+        }
+        stop = active.subscribe(() => {
+          if (active.getSnapshot() !== null) return
+          release()
+          void refreshFavorites()
+        })
+        stops.push(release)
+      })
 
-      const dot = buildElement('span', 'dsh-claude-fav-dot')
-      const live = status?.get(id)?.running === true || row.running
-      dot.setAttribute('data-running', live ? 'true' : 'false')
-      item.appendChild(dot)
+      const slot = buildElement('span', 'dsh-claude-fav-slot')
+      slot.setAttribute(STAMPED_PART_ATTR, 'row-slot')
+      if (running) {
+        const dot = buildElement('span', 'dsh-claude-fav-dot')
+        dot.setAttribute('data-state', 'ongoing')
+        dot.setAttribute(STAMPED_PART_ATTR, 'state-spinner')
+        slot.appendChild(dot)
+      }
+      item.appendChild(slot)
 
       const open = buildElement('button', 'dsh-claude-fav-open', row.title)
+      open.setAttribute(STAMPED_PART_ATTR, 'row-title')
       open.type = 'button'
       open.disabled = !row.live
       open.setAttribute('aria-label', row.live ? copy('favoritesTitle') : copy('favoritesUnavailable'))

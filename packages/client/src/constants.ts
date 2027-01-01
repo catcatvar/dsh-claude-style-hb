@@ -204,7 +204,7 @@ export const PART_ATTR = 'data-dsh-claude-part'
 /** On a host element a feature names itself, where the host's own class is no part of the region (features/composer names a docked card's row): the part it plays, which the finished sheet reads beside the part's classes (D101). */
 export const STAMPED_PART_ATTR = 'data-dsh-claude-stamped-part'
 /** The parts a feature stamps that way. */
-export const STAMPED_PARTS: readonly string[] = ['row']
+export const STAMPED_PARTS: readonly string[] = ['row', 'session-row', 'row-slot', 'row-title', 'state-spinner']
 /** A class, id and tag no element carries (D101): what a written-out selector negates to stand at its list's weight, and the selector of a rule whose parts name no class on this page. */
 export const ABSENT_NAME = 'dsh-claude-absent'
 /** On a host element, naming the parts its own subtree holds (packages/engine/src/parts.ts, packages/engine/src/parts-table.ts). Rules naming an element from what its subtree contains (`A:has(B)`) read this mark.

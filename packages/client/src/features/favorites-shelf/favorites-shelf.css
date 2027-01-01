@@ -1,6 +1,7 @@
 /* The favorites shelf (D122): the skin's own section above the workspace list.
-   It borrows the sidebar's row size and ink so it reads as part of the tree, and
-   carries no colour of its own. */
+   Its rows play the host session row's part (data-dsh-claude-stamped-part), so
+   height, type, hover plate and the status mark come from the skin's own
+   session-row rules; what stands here is only what those rules do not say. */
 body[data-dsh-claude-style] .dsh-claude-fav-shelf {
   margin-block: 2px 6px;
 }
@@ -43,57 +44,36 @@ body[data-dsh-claude-style] .dsh-claude-fav-list {
   flex-direction: column;
   gap: 1px;
 }
+/* The row itself is laid out by the session-row rules; wrapping is the one thing
+   this shelf adds, so the task input can stand under the row's own line. */
 body[data-dsh-claude-style] .dsh-claude-fav-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  min-height: 28px;
-  padding: 0 6px;
-  border-radius: 6px;
-  font-family: var(--dsw-font-family);
+  flex-wrap: wrap;
+  cursor: default;
 }
-body[data-dsh-claude-style] .dsh-claude-fav-row:hover {
-  background: var(--dsh-claude-hover-bg, rgba(0, 0, 0, 0.08));
-}
-body[data-dsh-claude-style] .dsh-claude-fav-dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--dsw-alias-label-tertiary, #9a9294);
-}
-body[data-dsh-claude-style] .dsh-claude-fav-dot[data-running="true"] {
-  background: var(--dsw-alias-brand-primary, #d97757);
-}
+/* The title is a button so the row opens from the keyboard, with the typography
+   the row-title rules give it. */
 body[data-dsh-claude-style] .dsh-claude-fav-open {
   flex: 1 1 auto;
   min-width: 0;
-  height: 24px;
-  padding: 0 2px;
+  padding: 0;
   border: none;
   background: transparent;
-  color: var(--dsw-alias-label-secondary, #70686a);
-  font: inherit;
-  font-size: calc(13px * var(--dsh-claude-interface-font-scale, 1));
-  line-height: 18px;
   text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
 }
-body[data-dsh-claude-style] .dsh-claude-fav-row[data-live="true"]:hover .dsh-claude-fav-open {
-  color: var(--dsw-alias-label-primary, #161616);
-}
-body[data-dsh-claude-style] .dsh-claude-fav-open:disabled,
-body[data-dsh-claude-style] .dsh-claude-fav-act:disabled {
+body[data-dsh-claude-style] .dsh-claude-fav-row[data-live="false"] .dsh-claude-fav-open {
   cursor: default;
-  opacity: 0.45;
+  opacity: 0.55;
 }
 body[data-dsh-claude-style] .dsh-claude-fav-act {
   flex: none;
   height: 22px;
+  margin-inline-start: 4px;
   padding: 0 6px;
   border: none;
   border-radius: 5px;
@@ -111,6 +91,10 @@ body[data-dsh-claude-style] .dsh-claude-fav-act:focus-visible {
 body[data-dsh-claude-style] .dsh-claude-fav-act:hover:not(:disabled) {
   background: var(--dsh-claude-hover-bg, rgba(0, 0, 0, 0.08));
   color: var(--dsw-alias-label-primary, #161616);
+}
+body[data-dsh-claude-style] .dsh-claude-fav-act:disabled {
+  cursor: default;
+  opacity: 0.45;
 }
 body[data-dsh-claude-style] .dsh-claude-fav-input {
   flex: 1 1 100%;
