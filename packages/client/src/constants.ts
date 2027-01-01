@@ -165,6 +165,8 @@ export const BACKGROUND_OPACITY_ATTR = 'data-dsh-claude-background-opacity'
 
 /** 背景不透明度走的自定义属性：0 到 1 的系数，画布填充的 color-mix 读它。 */
 export const BACKGROUND_OPACITY_VAR = '--dsh-claude-background-opacity'
+/** The ongoing-conversation marker's colour (theme/sidebar.css, features/sidebar-status), written from the `ongoingColor` preference. */
+export const ONGOING_COLOR_VAR = '--dsh-claude-ongoing-color'
 
 
 /** Present while the ported chat-area follow is installed (features/chat-follow/). The rules hanging off it are that feature's own: a capped process group's body scrolls vertically alone, so the catch-up measures the distance the host's own smooth scroll does.

@@ -1,5 +1,5 @@
 import { writeBodyProperty } from '@dsh-claude-style/engine/body-properties'
-import { BACKGROUND_OPACITY_ATTR, BACKGROUND_OPACITY_MAX, BACKGROUND_OPACITY_VAR, BRAND_ATTR, BRAND_DEEPSEEK, COMPOSER_ATTR, COMPOSER_GAP_ATTR, COMPOSER_GAP_THEME, CONTEXT_DISPLAY_ATTR, CONTEXT_NUMBERS_ATTR, EFFORT_ACCENT_ATTR, FOOTER_ATTR, INTERFACE_FONT_SIZE_ATTR, INTERFACE_FONT_SIZE_VAR, MARKDOWN_PALETTE_ATTR, MASCOT_ATTR, MASCOT_BRAND, MASCOT_CRAB, MASCOT_DEEPY, MOTION_ATTR, MOTION_FULL, MOTION_REDUCED, ONGOING_INDICATOR_ATTR, ONGOING_SIDE_ATTR, PAGE_ZOOM_ATTR, PAGE_ZOOM_VAR, PACKAGE_NAME, PALETTE_ATTR, PALETTE_CARD_ATTR, SEARCH_STYLE_ATTR, SETTINGS_ENTRY_FALLBACK, SIDEBAR_BRAND_ATTR, SIDEBAR_LAYOUT_ATTR, STATS_POSITION_ATTR, STATUS_MOTION_ATTR, TURN_NAV_POSITION_ATTR, TYPEFACE_ATTR, WORKSPACE_FOLDER_ATTR } from '../constants'
+import { BACKGROUND_OPACITY_ATTR, BACKGROUND_OPACITY_MAX, BACKGROUND_OPACITY_VAR, BRAND_ATTR, BRAND_DEEPSEEK, COMPOSER_ATTR, COMPOSER_GAP_ATTR, COMPOSER_GAP_THEME, CONTEXT_DISPLAY_ATTR, CONTEXT_NUMBERS_ATTR, EFFORT_ACCENT_ATTR, FOOTER_ATTR, INTERFACE_FONT_SIZE_ATTR, INTERFACE_FONT_SIZE_VAR, MARKDOWN_PALETTE_ATTR, MASCOT_ATTR, MASCOT_BRAND, MASCOT_CRAB, MASCOT_DEEPY, MOTION_ATTR, MOTION_FULL, MOTION_REDUCED, ONGOING_COLOR_VAR, ONGOING_INDICATOR_ATTR, ONGOING_SIDE_ATTR, PAGE_ZOOM_ATTR, PAGE_ZOOM_VAR, PACKAGE_NAME, PALETTE_ATTR, PALETTE_CARD_ATTR, SEARCH_STYLE_ATTR, SETTINGS_ENTRY_FALLBACK, SIDEBAR_BRAND_ATTR, SIDEBAR_LAYOUT_ATTR, STATS_POSITION_ATTR, STATUS_MOTION_ATTR, TURN_NAV_POSITION_ATTR, TYPEFACE_ATTR, WORKSPACE_FOLDER_ATTR } from '../constants'
 import { backgroundOpacityOf, projectBackgroundOpacity } from '../shared/background-opacity'
 import { interfaceFontSizeOf, projectInterfaceFontSize } from '../shared/interface-font-size'
 import { pageZoomOf, pageZoomText, projectPageZoomFactor } from '../shared/page-zoom'
@@ -230,6 +230,8 @@ export function adoptPrefs(next: Prefs) {
     // from the attribute here, like the scale above.
     projectBackgroundOpacity()
     projectCustomTypefaces(next)
+    // The ongoing marker's colour: an empty value hands the marker back to the theme.
+    writeBodyProperty(ONGOING_COLOR_VAR, next.ongoingColor === '' ? null : next.ongoingColor)
     writeMotionAttribute(next.motion)
     // After the body marks: a rule painting the document reads the copy on
     // <html> (core/root-mirror.ts). The sheet mounts after this call (entry.ts),
@@ -254,6 +256,7 @@ export function clearPrefsAttributes() {
   writeBodyProperty(PAGE_ZOOM_VAR, null)
   writeBodyProperty(INTERFACE_FONT_SIZE_VAR, null)
   writeBodyProperty(BACKGROUND_OPACITY_VAR, null)
+  writeBodyProperty(ONGOING_COLOR_VAR, null)
   clearCustomTypefaces()
 }
 

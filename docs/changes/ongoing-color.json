@@ -1,0 +1,8 @@
+{
+  "at": "2027-01-01",
+  "group": "new",
+  "order": 11,
+  "external": true,
+  "zh": "进行中对话的动效（圆环、呼吸点）可以设置颜色，在设置的动效页选择，留空跟随主题",
+  "en": "The colour of the ongoing-conversation marker (the spinning ring and the breathing dot) can be chosen on the Motion settings tab; empty keeps the theme's own"
+}

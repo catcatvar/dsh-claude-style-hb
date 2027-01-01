@@ -61,7 +61,7 @@ body[data-dsh-claude-style] [data-dsh-claude-row-status="active"] > [data-dsh-cl
 body[data-dsh-claude-style]:not([data-dsh-claude-ongoing-indicator="ring"]) [data-dsh-claude-row-status="active"] > [data-dsh-claude-part~="row-slot"] > [data-state="ongoing"],
 body[data-dsh-claude-style] .dsh-claude-ongoing-preview:not([data-look="ring"]) .dsh-claude-ongoing-mark,
 body[data-dsh-claude-style] .dsh-claude-sidebar-group-seat .dsh-claude-ongoing-mark:not([data-look="ring"]) {
-  background: var(--dsh-claude-status-running);
+  background: var(--dsh-claude-ongoing-color, var(--dsh-claude-status-running));
   animation: dsh-claude-status-breathe var(--dsh-claude-period-status-breathe) var(--dsh-claude-ease-in-out) infinite var(--dsh-claude-loop-play-state, running);
 }
 @keyframes dsh-claude-status-breathe {
@@ -205,4 +205,23 @@ body[data-dsh-claude-style]:not([data-dsh-claude-ongoing-side="left"]) [data-dsh
   body[data-dsh-claude-style]:not([data-dsh-claude-ongoing-side="left"]) [data-dsh-claude-part~="project-row"][data-dsh-claude-workspace-running]:is(:hover, [data-dsh-claude-part~="row-menu-open"]) {
     padding-inline-end: 6px;
   }
+}
+/* The colour control for that marker (features/sidebar-status/sidebar-status.settings.ts):
+   the swatch is the system colour picker in a plate the size of the row's own controls. */
+body[data-dsh-claude-style] .dsh-claude-ongoing-color-swatch {
+  width: 30px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-1);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+body[data-dsh-claude-style] .dsh-claude-ongoing-color-hex {
+  width: 90px;
+  max-width: none;
+  height: 30px;
+  font-family: var(--dsh-claude-font-code);
+  font-variant-numeric: tabular-nums;
 }

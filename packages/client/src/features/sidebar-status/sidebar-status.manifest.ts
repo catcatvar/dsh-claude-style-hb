@@ -19,6 +19,15 @@ export default {
     placement: 'header',
     title: 'sideTitle',
     choiceLabels: { left: 'sideLeft', right: 'sideRight' },
+  }, {
+    tab: 'motion',
+    // Right under the indicator card it dresses: the colour the chosen look is drawn in.
+    rank: 42,
+    pref: 'ongoingColor',
+    title: 'colorTitle',
+    desc: 'colorDesc',
+    control: 'ongoing-color',
+    controlLayout: 'inline',
   }],
   cases: [],
 } satisfies FeatureManifest

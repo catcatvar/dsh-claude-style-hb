@@ -1,5 +1,9 @@
 {
   "sideTitle": { "zh": "标记位置", "en": "Marker side" },
   "sideLeft": { "zh": "左侧", "en": "Left" },
-  "sideRight": { "zh": "右侧", "en": "Right" }
+  "sideRight": { "zh": "右侧", "en": "Right" },
+  "colorTitle": { "zh": "进行中标记颜色", "en": "Ongoing marker colour" },
+  "colorDesc": { "zh": "进行中对话的圆环与呼吸点用这个颜色；留空跟随主题", "en": "The colour of the ring and breathing dot on running conversations; leave empty to follow the theme" },
+  "colorHex": { "zh": "颜色值，例如 #3984ff", "en": "Colour value, for example #3984ff" },
+  "colorFollowTheme": { "zh": "跟随主题", "en": "Follow theme" }
 }

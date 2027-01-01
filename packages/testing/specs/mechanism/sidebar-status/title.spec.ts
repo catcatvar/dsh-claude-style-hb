@@ -6,7 +6,7 @@
 import { expect, test } from 'vitest'
 import { SIDEBAR_STATUS_SHEET } from '@dsh-claude-style/client/mechanisms'
 import { DARK_THEME_ATTRIBUTE, SESSION_PHASE_ATTRIBUTE, SESSION_TITLE_MARQUEE_ATTRIBUTE } from '@dsh-claude-style/contracts/dom'
-import { surfaceAttribute } from '../../fixtures/surface'
+import { surfaceAttribute, surfaceProperty } from '../../fixtures/surface'
 import { bodyAttribute, ENABLED, mount, nativeDot, painted, PART, removeAfterTest, sheetRules, STATUS } from './fixture'
 
 const RUNNING_TITLE = surfaceAttribute('sidebar-status.running-title')
@@ -78,6 +78,29 @@ test.each([null, 'breathe'])('preference %s keeps the original breathing marker 
     expect(getComputedStyle(view.dot as Element).backgroundColor).toBe('rgb(137, 135, 129)')
     expect(getComputedStyle(view.dot as Element).animationDuration).toBe('1.2s')
   }
+})
+
+test('a colour the reader picks dresses both looks, and without one the theme keeps its own', () => {
+  const colourVariable = surfaceProperty('sidebar-status.ongoing-color')
+  bodyAttribute(DARK_THEME_ATTRIBUTE, '')
+  bodyAttribute(surfaceAttribute('skin.motion'), 'full')
+  bodyAttribute(surfaceAttribute('skin.ongoing-indicator'), 'breathe')
+  const view = mount('ongoing')
+  view.sync()
+  const dot = view.dot as Element
+  expect(getComputedStyle(dot).backgroundColor).toBe('rgb(137, 135, 129)')
+  document.body.style.setProperty(colourVariable, '#2f80ed')
+  try {
+    expect(getComputedStyle(dot).backgroundColor).toBe('rgb(47, 128, 237)')
+    bodyAttribute(surfaceAttribute('skin.ongoing-indicator'), 'ring')
+    expect(getComputedStyle(dot).borderTopColor).toBe('rgb(47, 128, 237)')
+  } finally {
+    document.body.style.removeProperty(colourVariable)
+  }
+  bodyAttribute(surfaceAttribute('skin.ongoing-indicator'), 'breathe')
+  expect(getComputedStyle(dot).backgroundColor).toBe('rgb(137, 135, 129)')
+  bodyAttribute(surfaceAttribute('skin.ongoing-indicator'), 'ring')
+  expect(getComputedStyle(dot).borderTopColor).toBe('rgb(22, 22, 22)')
 })
 
 test('shimmer animates the running title while native nodes, listeners and accessible labels survive', () => {

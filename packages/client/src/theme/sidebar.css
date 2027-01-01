@@ -604,7 +604,7 @@ body[data-dsh-claude-style] .dsh-claude-ongoing-mark {
   border: none;
   border-radius: 50%;
   corner-shape: round;
-  background: var(--dsw-alias-label-secondary);
+  background: var(--dsh-claude-ongoing-color, var(--dsw-alias-label-secondary));
   /* The shared pulse, whose whole motion is opacity: a light that changes size
      with its brightness reads as a growing dot, not as a lamp. */
   animation: dsh-claude-pulse var(--dsh-claude-period-breathe) var(--dsh-claude-ease-in-out) infinite var(--dsh-claude-loop-play-state, running);
@@ -626,7 +626,7 @@ body[data-dsh-claude-style][data-dsh-claude-ongoing-indicator="ring"] span[data-
   min-height: 10px;
   max-height: 10px;
   border: 1.5px solid rgba(255, 255, 255, 0.18);
-  border-top-color: var(--dsw-alias-label-primary);
+  border-top-color: var(--dsh-claude-ongoing-color, var(--dsw-alias-label-primary));
   background: transparent;
   animation: dsh-claude-ongoing-spin var(--dsh-claude-period-spin) linear infinite var(--dsh-claude-loop-play-state, running);
   transform-origin: center center;
@@ -635,7 +635,7 @@ body[data-dsh-claude-style]:not([data-ds-dark-theme]) .dsh-claude-ongoing-mark[d
 body[data-dsh-claude-style]:not([data-ds-dark-theme])[data-dsh-claude-ongoing-indicator="ring"] svg[data-state="ongoing"],
 body[data-dsh-claude-style]:not([data-ds-dark-theme])[data-dsh-claude-ongoing-indicator="ring"] span[data-state="ongoing"][data-dsh-claude-part~="state-spinner"] {
   border-color: rgba(20, 20, 19, 0.12);
-  border-top-color: var(--dsw-alias-label-secondary);
+  border-top-color: var(--dsh-claude-ongoing-color, var(--dsw-alias-label-secondary));
 }
 @keyframes dsh-claude-ongoing-spin {
   from { transform: rotate(0deg); }

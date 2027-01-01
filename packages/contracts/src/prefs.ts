@@ -478,6 +478,8 @@ export const PREFS = {
   autoFilter: { type: 'boolean', default: true },
   /** Whether a workspace row keeps the host's own folder glyph in front of it; off leaves only the active folder's. */
   workspaceFolderIcon: { type: 'boolean', default: false },
+  /** The colour the sidebar's ongoing-conversation marker takes; empty keeps the theme's own. */
+  ongoingColor: { type: 'color', default: '' },
 } as const satisfies Record<string, PrefSpec>
 
 /** One preference's key. */
