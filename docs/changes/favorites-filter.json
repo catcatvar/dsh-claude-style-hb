@@ -1,0 +1,8 @@
+{
+  "at": "2027-01-01",
+  "group": "new",
+  "order": 4,
+  "external": true,
+  "zh": "侧栏只看收藏的星标按钮，放在日期铃铛左边，按下后列表只留收藏的会话",
+  "en": "A favorites-only star in the sidebar header, left of the date bell, that keeps only favorite sessions in the list"
+}

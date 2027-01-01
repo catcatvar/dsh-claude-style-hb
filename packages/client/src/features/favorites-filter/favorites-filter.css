@@ -1,0 +1,27 @@
+/* The favorites-only filter (D123): a star in the sidebar's workspace header,
+   left of the date-view bell, and the list it filters. The button's own shape,
+   hover and focus live in shared/header-action.css; what stands here is what is
+   this filter's alone:
+   - 星标按下时填实、取配色卡的强调色；
+   - 被筛掉的行、空的工作区分组、日期视图里没有行的日期标题：都只是藏起来。 */
+
+body[data-dsh-claude-style] .dsh-claude-favorites-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* 只看收藏开着：星标填实，墨色与背光取配色卡自己的强调色。 */
+body[data-dsh-claude-style] .dsh-claude-favorites-filter-trigger[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent);
+  color: var(--dsw-alias-brand-primary);
+}
+
+body[data-dsh-claude-style] .dsh-claude-favorites-filter-trigger[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+/* 被筛掉的行、空的工作区分组、日期视图里没有行的日期标题：都只是藏起来。 */
+body[data-dsh-claude-style] [data-dsh-claude-favorites-hidden] {
+  display: none;
+}

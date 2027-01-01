@@ -1,0 +1,41 @@
+/* The action buttons the skin adds to the sidebar's workspace section header
+   (D122, D123): the date-view bell and the favorites-only star share one shape.
+   - 一枚与宿主标题行里图标按钮同尺寸的安静按钮（28px 盒、16px 图标、1px 描边）；
+   - 悬停与焦点与宿主标题行的图标按钮一致；
+   - 按下态由各功能自己的规则画（它们取同一个配色卡的强调色）。 */
+
+body[data-dsh-claude-style] .dsh-claude-header-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--dsh-claude-duration-feedback) var(--dsh-claude-ease-standard),
+    color var(--dsh-claude-duration-feedback) var(--dsh-claude-ease-standard);
+}
+
+body[data-dsh-claude-style] .dsh-claude-header-action:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-primary);
+}
+
+body[data-dsh-claude-style] .dsh-claude-header-action:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 1px;
+}
+
+body[data-dsh-claude-style] .dsh-claude-header-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}

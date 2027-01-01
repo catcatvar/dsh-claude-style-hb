@@ -76,6 +76,7 @@ const THEME_SHEETS = [
   { file: 'theme/sidebar.css', rank: 110 },
   { file: 'theme/third-party.css', rank: 300 },
   { file: 'shared/prompt-tools.css', rank: 285 },
+  { file: 'shared/header-action.css', rank: 137 },
   { file: 'shared/page-scale.css', rank: 390 },
   // Last: the page on a wallpaper restates what the features paint on the shell
   { file: 'theme/wallpaper.css', rank: 400 },

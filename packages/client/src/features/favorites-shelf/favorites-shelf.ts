@@ -1,12 +1,11 @@
-import { FAVORITES_PATH } from '@dsh-claude-style/contracts/routes'
-import { FAVORITES_DISPATCH_SEND, normalizeFavoriteIds } from '@dsh-claude-style/contracts/favorites'
+import { FAVORITES_DISPATCH_SEND } from '@dsh-claude-style/contracts/favorites'
 import { buildElement } from '@dsh-claude-style/engine/dom'
 import { cacheFirstMatch } from '@dsh-claude-style/engine/host'
-import { readHostJson } from '@dsh-claude-style/engine/resource'
 import { hostContextMenus, hostConversation, hostSessions, hostSessionStatus, hostSnapshot, hostUiWorkspace, hostWorkspaces } from '@dsh-claude-style/engine/host'
 import { QUIET_ATTR, SIDEBAR_RUNNING_TITLE_ATTR, SIDEBAR_STATUS_ATTR, STAMPED_PART_ATTR } from '../../constants'
 import { readPrefs } from '../../core/prefs'
 import { archivedSet, favoritesRow, favoritesSlice } from '../../shared/favorites'
+import { createFavoritesSource } from '../../shared/favorites-source'
 import { seedDraft } from '../../shared/composer-draft'
 import { createHostToast } from '../../shared/host-toast'
 import { copy } from './copy'
@@ -17,9 +16,6 @@ import type manifest from './favorites-shelf.manifest'
 
 /** The sidebar's own tree container: the shelf stands above the workspace list inside it (D122). */
 const treeBody = cacheFirstMatch<HTMLElement>('[data-dsh-claude-part~="tree-body"]')
-/** How often the favorites file is re-read while the page is in front (D122). */
-const REFRESH_MS = 10_000
-
 /**
  * The favorites shelf (D122): a section of the skin's own, above the workspace
  * list, listing the sessions the archive manager marked as favorites. Clicking a
@@ -121,21 +117,6 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
         event.preventDefault()
         event.stopPropagation()
         menus.open({ kind: 'session', value: { sessionId: id, displayTitle: row.title } }, { x: event.clientX, y: event.clientY })
-        // The menu can take the favorite away: re-read the list once it closes,
-        // so the row leaves at once instead of at the next minute's refresh.
-        const active = menus.active
-        if (typeof active?.subscribe !== 'function') return
-        let stop: (() => void) | null = null
-        const release = () => {
-          stop?.()
-          stop = null
-        }
-        stop = active.subscribe(() => {
-          if (active.getSnapshot() !== null) return
-          release()
-          void refreshFavorites()
-        })
-        stops.push(release)
       })
 
       const slot = buildElement('span', 'dsh-claude-fav-slot')
@@ -256,21 +237,6 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     }
   }
 
-  async function refreshFavorites(): Promise<void> {
-    let ids: string[] = []
-    try {
-      const answer = await readHostJson(FAVORITES_PATH)
-      if (answer !== null && Array.isArray(answer.sessionIds)) ids = normalizeFavoriteIds(answer.sessionIds)
-    } catch (error) {
-      // The favorites file belongs to another plugin; when it cannot be read the
-      // shelf stands down rather than reporting to the reader (D122).
-      console.warn('favorites-shelf: the favorites could not be read', error)
-    }
-    if (disposed) return
-    favorites = ids
-    schedule()
-  }
-
   if (shelf === null) {
     shelf = buildElement('section', 'dsh-claude-fav-shelf')
     shelf.setAttribute('data-dsh-claude-fav-shelf', '')
@@ -288,28 +254,11 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   const status = hostSessionStatus(ctx)
   if (status !== null) stops.push(status.subscribe(() => schedule()))
 
-  const onVisibility = () => { if (document.visibilityState === 'visible') void refreshFavorites() }
-  document.addEventListener('visibilitychange', onVisibility)
-  window.addEventListener('focus', onVisibility)
-  const timer = window.setInterval(() => {
-    if (document.visibilityState === 'visible') void refreshFavorites()
-  }, REFRESH_MS)
-
-  // The archive manager's favorite toggle lives in the host's own session menu:
-  // the menu closes once the choice is made, and the list is read again right
-  // then, so a favorite added from a project row is on the shelf at once.
-  const menuSource = hostContextMenus(ctx)?.active
-  if (typeof menuSource?.subscribe === 'function') {
-    let open = menuSource.getSnapshot() !== null
-    const stop = menuSource.subscribe(() => {
-      const nowOpen = menuSource.getSnapshot() !== null
-      if (open && !nowOpen) void refreshFavorites()
-      open = nowOpen
-    })
-    stops.push(stop)
-  }
-
-  void refreshFavorites()
+  const source = createFavoritesSource(ctx)
+  const stopSource = source.subscribe(() => {
+    favorites = [...source.ids()]
+    schedule()
+  })
 
   ui.favoritesShelf = {
     sync: render,
@@ -319,9 +268,8 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   return () => {
     disposed = true
     for (const stop of stops) stop()
-    document.removeEventListener('visibilitychange', onVisibility)
-    window.removeEventListener('focus', onVisibility)
-    window.clearInterval(timer)
+    stopSource()
+    source.dispose()
     shelf?.remove()
     toast.dispose()
     shelf = null

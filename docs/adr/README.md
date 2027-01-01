@@ -47,6 +47,7 @@
 | [D120](D120-sound-manager.md) | 三个时刻各自选音色，一个触发时机与一个音量 | D89 |
 | [D121](D121-prompt-tools.md) | 暂存留在页面，润色借宿主的模型 |  |
 | [D122](D122-favorites-shelf.md) | 收藏夹是一个只读分组 |  |
+| [D123](D123-favorites-filter.md) | 侧栏的只看收藏筛选 |  |
 
 ## 作废的编号
 
