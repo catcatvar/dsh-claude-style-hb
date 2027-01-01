@@ -1,6 +1,6 @@
 {
   "id": "claude-style-hb",
-  "name": "Claude Code HuBan",
+  "name": "Claude HuBan",
   "tagline": "Claude Code Desktop 深度定制化主题",
   "accent": "#d97757",
   "bodyAttr": "data-dsh-claude-style",
