@@ -18,7 +18,7 @@ import type manifest from './favorites-shelf.manifest'
 /** The sidebar's own tree container: the shelf stands above the workspace list inside it (D122). */
 const treeBody = cacheFirstMatch<HTMLElement>('[data-dsh-claude-part~="tree-body"]')
 /** How often the favorites file is re-read while the page is in front (D122). */
-const REFRESH_MS = 60_000
+const REFRESH_MS = 10_000
 
 /**
  * The favorites shelf (D122): a section of the skin's own, above the workspace
@@ -294,6 +294,20 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   const timer = window.setInterval(() => {
     if (document.visibilityState === 'visible') void refreshFavorites()
   }, REFRESH_MS)
+
+  // The archive manager's favorite toggle lives in the host's own session menu:
+  // the menu closes once the choice is made, and the list is read again right
+  // then, so a favorite added from a project row is on the shelf at once.
+  const menuSource = hostContextMenus(ctx)?.active
+  if (typeof menuSource?.subscribe === 'function') {
+    let open = menuSource.getSnapshot() !== null
+    const stop = menuSource.subscribe(() => {
+      const nowOpen = menuSource.getSnapshot() !== null
+      if (open && !nowOpen) void refreshFavorites()
+      open = nowOpen
+    })
+    stops.push(stop)
+  }
 
   void refreshFavorites()
 
