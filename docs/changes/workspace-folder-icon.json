@@ -1,0 +1,8 @@
+{
+  "at": "2027-01-01",
+  "group": "new",
+  "order": 10,
+  "external": true,
+  "zh": "侧栏工作区行前面可以显示文件夹图标，设置里新增同名开关，默认关闭时只保留当前工作区那一个",
+  "en": "Workspace rows can carry the host's own folder glyph, with a matching settings switch; off keeps only the current workspace's glyph"
+}

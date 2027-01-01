@@ -476,6 +476,8 @@ export const PREFS = {
   unreadFilter: { type: 'boolean', default: true },
   /** Whether the sidebar header carries the automated-tasks-only clock (D125). */
   autoFilter: { type: 'boolean', default: true },
+  /** Whether a workspace row keeps the host's own folder glyph in front of it; off leaves only the active folder's. */
+  workspaceFolderIcon: { type: 'boolean', default: false },
 } as const satisfies Record<string, PrefSpec>
 
 /** One preference's key. */

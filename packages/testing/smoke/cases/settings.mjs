@@ -30,7 +30,7 @@ export default {
       appearance: ['sidebarBrand', 'brandLockup', 'typeface', 'homeLayout', 'homeSessionScope', 'homeRipple', 'mascot', 'mascotScope', 'palette', ...PALETTE_CHILDREN],
       conversation: ['viewTabs', 'hideToolbarOutsideConversation', 'headerBand', 'processRows', 'questionCard', 'answerAnchor', 'turnNavPosition', 'messageActions'],
       composer: ['composerScope', 'composerBottomGap', 'permissionsControl', 'modelPicker', 'effortSlider', 'effortAccent', 'modelDescriptions', 'modelGroupsFolded', 'quickProviders', 'peakrate', 'promptStash', 'promptPolish', 'contextDisplay', 'statsPosition'],
-      sidebar: ['collapseFooter', 'unreadFilterHold', 'banLocale', 'sidebarSearch', 'searchStyle', 'workspaceView', 'sidebarPeek', 'sidebarEntries', 'sidebarLayout', 'sessionPanel', 'favoritesShelf', 'favoritesFilter', 'unreadFilter', 'autoFilter'],
+      sidebar: ['collapseFooter', 'unreadFilterHold', 'banLocale', 'sidebarSearch', 'searchStyle', 'workspaceView', 'workspaceFolderIcon', 'sidebarPeek', 'sidebarEntries', 'sidebarLayout', 'sessionPanel', 'favoritesShelf', 'favoritesFilter', 'unreadFilter', 'autoFilter'],
       motion: ['motion', 'chatAnimations', 'chatWait', 'statusDetail', 'statusMotion', 'chatReveal', 'chatSend', 'messageEnter', 'caretMotion', 'ongoingIndicator', 'reasoningDisplay', 'autoPopover'],
     }
     const generalGroups = [

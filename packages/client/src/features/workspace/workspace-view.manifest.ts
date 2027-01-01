@@ -14,6 +14,13 @@ export default {
     pref: 'workspaceView',
     title: 'workspaceTitle',
     desc: 'workspaceDesc',
+  }, {
+    tab: 'sidebar',
+    // Right under the view switch: this one dresses the workspace rows themselves.
+    rank: 33,
+    pref: 'workspaceFolderIcon',
+    title: 'folderIconTitle',
+    desc: 'folderIconDesc',
   }],
   cases: ['switches', 'popovers'],
   scenarios: ['sidebarRail'],

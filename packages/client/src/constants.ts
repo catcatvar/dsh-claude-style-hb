@@ -112,6 +112,8 @@ export const SEARCH_STYLE_ATTR = 'data-dsh-claude-search-style'
 export const SIDEBAR_LAYOUT_ATTR = 'data-dsh-claude-sidebar-layout'
 /** Present as `off` while the sidebar's brand area is hidden (theme/sidebar.css); the Brand row's switch writes it. */
 export const SIDEBAR_BRAND_ATTR = 'data-dsh-claude-sidebar-brand'
+/** Present while a workspace row keeps the host's own folder glyph in front of it (theme/sidebar.css). */
+export const WORKSPACE_FOLDER_ATTR = 'data-dsh-claude-workspace-folder'
 /** The mark a running conversation carries in the sidebar (theme/sidebar.css): its presence and value pick the breathing light or the turning ring. */
 export const ONGOING_INDICATOR_ATTR = 'data-dsh-claude-ongoing-indicator'
 /** Which end of its row that mark takes (features/sidebar-status/sidebar-status.css): `left` keeps the host's leading slot in the row's flow, `right` moves the mark to the trailing column. */

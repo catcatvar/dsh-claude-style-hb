@@ -497,7 +497,11 @@ body[data-dsh-claude-style] [data-dsh-claude-part~="project-row"]:hover [data-ds
 body[data-dsh-claude-style] [data-dsh-claude-part~="project-row"] [data-dsh-claude-part~="row-folder-active"] {
   color: inherit;
 }
-body[data-dsh-claude-style] [data-dsh-claude-part~="project-row"] [data-dsh-claude-part~="row-folder"] {
+/* The host draws a folder glyph on every workspace row; the skin keeps only the
+   active folder's own (the accent mark above). A reader who wants the plain rows
+   to carry their folders too turns the settings row on, which puts this mark on
+   the body and lets the host's own glyph stand. */
+body[data-dsh-claude-style]:not([data-dsh-claude-workspace-folder]) [data-dsh-claude-part~="project-row"] [data-dsh-claude-part~="row-folder"] {
   display: none;
 }
 /* Title left, dropdown arrow beside it. The label takes its content width and
