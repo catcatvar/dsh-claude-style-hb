@@ -109,6 +109,7 @@ export type { ArchiveDeleteNoticeKey } from './features/workspace/archive-delete
 export type { ArchivedList } from './features/workspace/archived-list'
 export { attentionChanges, attentionCount, attentionEvents, attentionReading } from './shared/attention'
 export { readStash, stashDraft, takeAt, takeDraft } from './shared/prompt-draft'
+export { nextExpiry, nextHold, withinHold } from './shared/sidebar-hold'
 export { archivedSet, favoritesRow, favoritesSlice } from './shared/favorites'
 export type { AttentionEvent, AttentionReading } from './shared/attention'
 export { createNotificationBatch, notificationsInBackground } from './features/attention-notifications/batch'

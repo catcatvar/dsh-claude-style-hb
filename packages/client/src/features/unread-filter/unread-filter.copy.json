@@ -1,3 +1,11 @@
 {
-  "unreadOnly": { "zh": "只看未读", "en": "Unread only" }
+  "unreadOnly": { "zh": "只看未读", "en": "Unread only" },
+  "unreadHoldTitle": { "zh": "点开后保留", "en": "Keep after opening" },
+  "unreadHoldDesc": { "zh": "只看未读时，打开的会话在列表里再留多久才消失；0 表示立刻消失", "en": "While unread-only is on, how long a session you open stays listed; 0 drops it at once" },
+  "unreadHoldOff": { "zh": "立刻消失", "en": "Drop at once" },
+  "unreadHold1": { "zh": "1 分钟", "en": "1 minute" },
+  "unreadHold3": { "zh": "3 分钟", "en": "3 minutes" },
+  "unreadHold5": { "zh": "5 分钟", "en": "5 minutes" },
+  "unreadHold10": { "zh": "10 分钟", "en": "10 minutes" },
+  "unreadHold30": { "zh": "30 分钟", "en": "30 minutes" }
 }

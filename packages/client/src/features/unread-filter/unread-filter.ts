@@ -1,4 +1,6 @@
 import { hostSessions, hostSessionStatus, hostSnapshot, hostWorkspaces } from '@dsh-claude-style/engine/host'
+import { readPrefs } from '../../core/prefs'
+import { nextExpiry, nextHold, withinHold } from '../../shared/sidebar-hold'
 import { installSidebarFilter } from '../../shared/sidebar-filter-feature'
 import { keptWorkspaceGroups } from '../../shared/sidebar-filter-groups'
 import { copy } from './copy'
@@ -25,16 +27,78 @@ const UNREAD_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" 
 
 export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   let disposed = false
+  /**
+   * The sessions that stopped being unread and the moment each did, so a row the reader
+   * just opened does not vanish under the pointer (D124).
+   */
+  let held = new Map<string, number>()
+  /** The unread set the last pass read; null before the first pass has read one. */
+  let previous: Set<string> | null = null
+  /** The grace the preference asks for, in milliseconds; 0 is the filter without its grace. */
+  let holdMs = 0
+  /** The clock this pass reads, so every row of one pass is judged at the same moment. */
+  let passNow = 0
+  let timer: ReturnType<typeof setTimeout> | null = null
+
   function schedule() {
     if (!disposed) ui.schedule?.()
   }
 
-  /** The host's own unread mark: finished unread, or a blank placeholder row. */
-  const keepUnread = (id: string) => {
+  /** The grace the preference names, in milliseconds; an unreadable value keeps the row at once. */
+  function holdMilliseconds(): number {
+    const minutes = Number.parseInt(readPrefs().unreadFilterHold, 10)
+    return Number.isFinite(minutes) && minutes > 0 ? minutes * 60_000 : 0
+  }
+
+  /** Every session the host marks unread right now. */
+  function unreadNow(): Set<string> {
+    const out = new Set<string>()
+    const live = hostSnapshot(hostSessionStatus(ctx))
+    if (live === null) return out
+    for (const [id, status] of live) if (status?.completionUnread === true) out.add(id)
+    return out
+  }
+
+  /**
+   * Whether one session stays listed while the filter is on: the host marks it unread,
+   * the host draws it as a blank placeholder, or it stopped being unread a moment ago
+   * and the grace the preference names has not run out (D124).
+   */
+  function keep(id: string) {
     const live = hostSnapshot(hostSessionStatus(ctx))
     const status = live?.get(id)
     const summary = hostSnapshot(hostSessions(ctx)?.list)?.byId?.[id]
-    return status?.completionUnread === true || summary?.blank === true
+    if (status?.completionUnread === true || summary?.blank === true) return true
+    return withinHold(held, id, passNow, holdMs)
+  }
+
+  /** Wake once for the earliest mark that runs out, so a held row leaves without another press. */
+  function arm(now: number) {
+    if (timer !== null) {
+      clearTimeout(timer)
+      timer = null
+    }
+    const due = nextExpiry(held, holdMs)
+    if (due === null) return
+    timer = setTimeout(() => {
+      timer = null
+      schedule()
+    }, Math.max(0, due - now) + 40)
+  }
+
+  /**
+   * One pass of the whole filter: read the clock and the grace, move the marks on, then
+   * let the shared filter mark the list (D124).
+   */
+  function sync() {
+    if (disposed) return
+    passNow = Date.now()
+    holdMs = holdMilliseconds()
+    const current = unreadNow()
+    held = nextHold(previous ?? current, current, held, passNow, holdMs)
+    previous = current
+    filter.pass()
+    arm(passNow)
   }
 
   const filter = installSidebarFilter({
@@ -46,16 +110,20 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     svg: UNREAD_SVG,
     label: copy('unreadOnly'),
     leftOf: FAVORITES_ACTIONS_SELECTOR,
-    keep: keepUnread,
+    keep,
     schedule,
     sources: () => [hostSessionStatus(ctx), hostSessions(ctx)?.list, hostWorkspaces(ctx)?.list],
-    groups: () => keptWorkspaceGroups(ctx, keepUnread),
+    groups: () => keptWorkspaceGroups(ctx, keep),
   })
 
-  ui.unreadFilter = { sync: filter.pass, skipOnContentOnly: true }
+  ui.unreadFilter = { sync, skipOnContentOnly: true }
 
   return () => {
     disposed = true
+    if (timer !== null) {
+      clearTimeout(timer)
+      timer = null
+    }
     delete ui.unreadFilter
     filter.dispose()
   }

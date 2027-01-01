@@ -1,0 +1,8 @@
+{
+  "at": "2027-01-01",
+  "group": "fixes",
+  "order": 8,
+  "external": true,
+  "zh": "只看未读时，刚打开的会话在列表里多留一段可设置的时间，不再一点开就消失",
+  "en": "Under the unread-only filter, a session you just opened stays listed for a configurable while instead of vanishing at once"
+}

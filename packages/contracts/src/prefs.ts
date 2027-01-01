@@ -97,6 +97,14 @@ export const PROCESS_ROWS_COLUMN = 'column'
 export const PROCESS_ROWS_LAYOUTS = [PROCESS_ROWS_FLAT, PROCESS_ROWS_COLUMN] as const
 
 /**
+ * How long the unread-only filter keeps a session listed after that session stops
+ * being unread, in minutes; `0` drops it at once (D124).
+ */
+export const UNREAD_HOLD_OFF = '0'
+export const UNREAD_HOLD_DEFAULT = '3'
+export const UNREAD_HOLD_MINUTES = [UNREAD_HOLD_OFF, '1', UNREAD_HOLD_DEFAULT, '5', '10', '30'] as const
+
+/**
  * The fills a taskbar badge may draw, named so both halves agree on the choice
  * while the host half keeps the values (D119). The set stays legible on a dark
  * taskbar, which is why there is no arbitrary colour: a reader-picked hex could
@@ -460,6 +468,8 @@ export const PREFS = {
   taskbarBadgeColor: { type: 'choice', values: TASKBAR_BADGE_COLORS, default: TASKBAR_BADGE_CLAY },
   /** How much of the overlay slot the badge fills; the slot's own size belongs to the shell. */
   taskbarBadgeSize: { type: 'choice', values: TASKBAR_BADGE_SIZES, default: TASKBAR_BADGE_MEDIUM },
+  /** How long a session opened under the unread-only filter stays listed, in minutes (D124). */
+  unreadFilterHold: { type: 'choice', values: UNREAD_HOLD_MINUTES, default: UNREAD_HOLD_DEFAULT },
 } as const satisfies Record<string, PrefSpec>
 
 /** One preference's key. */
