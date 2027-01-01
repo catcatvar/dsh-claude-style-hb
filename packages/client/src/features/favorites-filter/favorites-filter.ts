@@ -41,7 +41,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     triggerClassName: 'dsh-claude-favorites-filter-trigger',
     iconClassName: 'dsh-claude-favorites-filter-icon',
     svg: STAR_SVG,
-    label: copy('favoritesOnly'),
+    label: () => copy('favoritesOnly'),
     leftOf: BELL_ACTIONS_SELECTOR,
     keep: keepFavorites,
     schedule,

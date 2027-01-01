@@ -45,8 +45,12 @@ export interface SidebarFilterOptions {
   iconClassName: string
   /** The glyph, as an SVG string. */
   svg: string
-  /** The accessible name, also the label of the host tooltip. */
-  label: string
+  /**
+   * The accessible name, also the label of the host tooltip. Read on every pass:
+   * the host's locale service answers after a plugin installs, so a name read once
+   * at install time would stay in the fallback language.
+   */
+  label(): string
   /** The selector of the box the button stands immediately left of, when it is there. */
   leftOf: string
   /** Whether a session stays visible while the filter is on. */
@@ -88,6 +92,8 @@ function writeStored(key: string, on: boolean) {
 
 export function installSidebarFilter(options: SidebarFilterOptions): SidebarFilter {
   let on = readStored(options.storageKey)
+  /** The name the button and its tooltip were last given, so a pass writes only on a change. */
+  let spokenLabel = ''
 
   const member: SidebarFilterMember = {
     isOn: () => on,
@@ -102,12 +108,12 @@ export function installSidebarFilter(options: SidebarFilterOptions): SidebarFilt
 
   const seat = createHeaderSeat({
     boxClassName: options.boxClassName,
-    label: options.label,
+    label: options.label(),
     build: () => buildHeaderAction({
       className: options.triggerClassName,
       iconClassName: options.iconClassName,
       svg: options.svg,
-      label: options.label,
+      label: options.label(),
       pressed: on,
       onClick: () => {
         on = !on
@@ -136,6 +142,14 @@ export function installSidebarFilter(options: SidebarFilterOptions): SidebarFilt
     seatButton()
     const trigger = seat.trigger()
     if (trigger !== null) setAttributeIfChanged(trigger, 'aria-pressed', String(on))
+    // The name follows the interface language, which the host's locale service can
+    // name only after this plugin has installed (D12).
+    const label = options.label()
+    if (label !== spokenLabel) {
+      spokenLabel = label
+      if (trigger !== null) setAttributeIfChanged(trigger, 'aria-label', label)
+      seat.tip()?.setLabel(label)
+    }
     const sidebar = sidebarSlot()
     const groups = on ? options.groups() : null
     if (sidebar !== null) applySidebarRowFilter(sidebar, options.token, on, options.keep, groups)

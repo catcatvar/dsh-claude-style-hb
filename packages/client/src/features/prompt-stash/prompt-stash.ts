@@ -2,6 +2,7 @@ import * as React from 'react'
 import { AUTO_POPOVER_ALL } from '../../constants'
 import { buildElement } from '@dsh-claude-style/engine/dom'
 import { registerSlotEntries } from '@dsh-claude-style/engine/host'
+import { liveCopy } from '../../core/i18n'
 import { readPrefs } from '../../core/prefs'
 import { POPOVER_CLOSE_DELAY, POPOVER_OPEN_DELAY, buildPopoverItem, canOpenPopover, closeOtherPopovers, createHoverIntent, positionAnchoredPopover, registerPopover, setMenuPopoverOpen, unregisterPopover } from '../../shared/popover'
 import { currentComposer } from '../../shared/composer-draft'
@@ -253,6 +254,10 @@ function createStasher(ctx: HostContext) {
 function createStashButton(toggle: () => void, menu: ReturnType<typeof createStashMenu>) {
   return function StashButton() {
     const ref = React.useRef<HTMLButtonElement | null>(null)
+    // The host's locale service answers after a plugin installs, so the wording is
+    // read again on the next frame and on every language switch (D12).
+    const [, bump] = React.useState(0)
+    React.useEffect(() => liveCopy(() => bump(value => value + 1)), [])
     React.useEffect(() => {
       const button = ref.current
       if (button === null) return

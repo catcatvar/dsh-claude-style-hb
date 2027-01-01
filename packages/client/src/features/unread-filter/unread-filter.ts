@@ -108,7 +108,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     triggerClassName: 'dsh-claude-unread-filter-trigger',
     iconClassName: 'dsh-claude-unread-filter-icon',
     svg: UNREAD_SVG,
-    label: copy('unreadOnly'),
+    label: () => copy('unreadOnly'),
     leftOf: FAVORITES_ACTIONS_SELECTOR,
     keep,
     schedule,

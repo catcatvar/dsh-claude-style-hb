@@ -1,5 +1,6 @@
 import { PROMPT_POLISH_PATH } from '@dsh-claude-style/contracts/routes'
 import { COMPOSER_PRIMARY_BUTTON_SELECTOR } from '@dsh-claude-style/contracts/dom'
+import { liveCopy } from '../../core/i18n'
 import { readHostJson } from '@dsh-claude-style/engine/resource'
 import { observeMatches, subscribeMutations } from '@dsh-claude-style/engine/bus'
 import { readPrefs } from '../../core/prefs'
@@ -144,12 +145,21 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   }
 
   window.addEventListener('keydown', onKeyDown, true)
-  const unmount = mountPolishButton(createPolishElement(polish))
+  const button = createPolishElement(polish)
+  // The host's locale service answers after a plugin installs, so the button's
+  // wording is read again on the next frame and on every language switch (D12).
+  const stopWording = liveCopy(() => {
+    const text = copy('promptPolishButton')
+    if (button.title !== text) button.title = text
+    if (button.textContent !== text) button.textContent = text
+  }, ctx)
+  const unmount = mountPolishButton(button)
   ui.promptPolish = {}
 
   return () => {
     disposed = true
     window.removeEventListener('keydown', onKeyDown, true)
+    stopWording()
     unmount()
     delete ui.promptPolish
   }

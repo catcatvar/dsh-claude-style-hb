@@ -107,7 +107,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     triggerClassName: 'dsh-claude-auto-filter-trigger',
     iconClassName: 'dsh-claude-auto-filter-icon',
     svg: AUTO_SVG,
-    label: copy('autoOnly'),
+    label: () => copy('autoOnly'),
     leftOf: UNREAD_ACTIONS_SELECTOR,
     keep: keepAuto,
     schedule,

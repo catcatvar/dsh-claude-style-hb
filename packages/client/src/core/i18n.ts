@@ -66,6 +66,40 @@ export function createCopy<C extends CopyEntries>(entries: C) {
   return (key: keyof C & string, params?: CopyParams) => featureCopy(entries, key, params)
 }
 
+/**
+ * Keep one control's wording on the shell's language: write it now, again after the
+ * next frame, and again on every language switch. A plugin installs before the host's
+ * locale service answers, so a wording read once at build time lands in the fallback
+ * language and stays there while the rest of the page reads the reader's own.
+ */
+export function liveCopy(write: () => void, ctx?: HostContext | null): () => void {
+  /** Whether the host's locale service has named the language it is running in. */
+  function answered() {
+    const snapshot = hostLocale(ctx || hostCtx)?.getSnapshot?.()
+    return typeof snapshot?.active === 'string' && snapshot.active !== ''
+  }
+  let frame: number | null = null
+  let attempts = 0
+  /** Write now, and again each frame until the service answers or the cap is reached. */
+  function run() {
+    write()
+    if (answered() || attempts >= 120) {
+      frame = null
+      return
+    }
+    attempts += 1
+    frame = requestAnimationFrame(run)
+  }
+  run()
+  const locale = hostLocale(ctx || hostCtx)
+  const stop = typeof locale?.subscribe === 'function' ? locale.subscribe(write) : undefined
+  return () => {
+    if (frame !== null) cancelAnimationFrame(frame)
+    frame = null
+    if (stop !== undefined) stop()
+  }
+}
+
 /** The account-hold reproduction follows its own locale preference, independently of the shell. */
 export function copyIn(entries: CopyEntries, key: string, locale: string, params?: CopyParams) {
   const pair = entries[key]
