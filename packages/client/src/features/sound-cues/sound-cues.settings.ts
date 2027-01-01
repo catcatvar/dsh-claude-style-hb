@@ -101,6 +101,14 @@ function SoundVolume({ prefs, write, disabled }: SettingsRowView) {
     if (String(held) !== prefs.soundVolume) write({ soundVolume: String(held) })
   }
 
+  /** The slider's filled share of the track, from the value the field shows now. */
+  const parsed = Number.parseInt(text, 10)
+  const stored = Number.parseInt(prefs.soundVolume, 10)
+  let percent = Number.isFinite(parsed) ? parsed : stored
+  if (!Number.isFinite(percent)) percent = 0
+  const shown = Math.min(SOUND_VOLUME_MAX, Math.max(0, percent))
+  const share = Math.round((shown / SOUND_VOLUME_MAX) * 100)
+
   return React.createElement(
     'div',
     { className: 'dsh-claude-settings-inline-control dsh-claude-sound-volume' },
@@ -131,8 +139,9 @@ function SoundVolume({ prefs, write, disabled }: SettingsRowView) {
       max: SOUND_VOLUME_MAX,
       step: 1,
       disabled: disabled === true,
-      value: Number.parseInt(text, 10) || 0,
+      value: shown,
       'aria-label': copy('soundVolumeTrack'),
+      style: { '--dsh-claude-zoom-share': `${share}%` } as React.CSSProperties,
       onChange: (event: React.ChangeEvent<HTMLInputElement>) => { commit(Number.parseInt(event.target.value, 10)) },
     }),
   )
