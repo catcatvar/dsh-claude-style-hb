@@ -107,7 +107,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     leftOf: UNREAD_ACTIONS_SELECTOR,
     keep: (id) => kept.has(id),
     schedule,
-    follow: () => [],
+    sources: () => [],
   })
 
   ui.autoFilter = { sync: filter.pass, skipOnContentOnly: true }

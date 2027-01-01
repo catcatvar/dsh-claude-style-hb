@@ -5,6 +5,8 @@ import { cacheFirstMatch } from '@dsh-claude-style/engine/host'
 import { buildHeaderAction, createHeaderSeat, findSectionHeader, SECTION_ACTIONS_SELECTOR, SECTION_HEADER_SELECTOR } from './section-header'
 import { applySidebarRowFilter } from './sidebar-row-filter'
 import { watchSidebar } from './sidebar-watch'
+import { createSourceFollow } from './source-follow'
+import type { AnnouncingSource } from './source-follow'
 
 /**
  * The sidebar list's one-row filters (D123, D124): a button in the workspace
@@ -51,8 +53,12 @@ export interface SidebarFilterOptions {
   keep(id: string): boolean
   /** Ask the scheduler for a pass. */
   schedule(): void
-  /** Sources to follow: each answers the function that stops hearing it. */
-  follow(): (() => void)[]
+  /**
+   * The host sources this filter reads right now. Read again on every pass:
+   * a host service can arrive after this plugin installs and is replaced
+   * rather than mutated, so a service is never captured once at install.
+   */
+  sources(): readonly (AnnouncingSource | null | undefined)[]
 }
 
 export interface SidebarFilter {
@@ -124,6 +130,7 @@ export function installSidebarFilter(options: SidebarFilterOptions): SidebarFilt
   }
 
   function pass() {
+    followed.follow(options.sources())
     seatButton()
     const trigger = seat.trigger()
     if (trigger !== null) setAttributeIfChanged(trigger, 'aria-pressed', String(on))
@@ -134,7 +141,9 @@ export function installSidebarFilter(options: SidebarFilterOptions): SidebarFilt
   /** The header rows the bus knows: a rebuilt header brings the button back with it. */
   const headerWatch = observeMatches<HTMLElement>(SECTION_HEADER_SELECTOR, () => options.schedule())
   const stopWatch = watchSidebar(() => options.schedule())
-  const stops = [...options.follow(), stopWatch, () => { headerWatch.release() }]
+  /** One subscription on each source the last pass read. */
+  const followed = createSourceFollow(() => options.schedule())
+  const stops = [stopWatch, () => { headerWatch.release() }]
   // A page reloaded with several filters stored as on keeps only the last installed.
   if (on) {
     for (const other of members) other.turnOff()
@@ -147,6 +156,7 @@ export function installSidebarFilter(options: SidebarFilterOptions): SidebarFilt
     dispose() {
       members.delete(member)
       for (const stop of stops) stop()
+      followed.release()
       seat.dispose()
     },
   }

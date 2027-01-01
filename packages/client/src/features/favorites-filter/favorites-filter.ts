@@ -22,7 +22,6 @@ const STAR_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" st
 
 export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   const source = createFavoritesSource(ctx)
-  const sessions = hostSessions(ctx)
   let disposed = false
   function schedule() {
     if (!disposed) ui.schedule?.()
@@ -39,10 +38,10 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     leftOf: BELL_ACTIONS_SELECTOR,
     keep: (id) => {
       const favorites = new Set(source.ids())
-      return favorites.has(id) || hostSnapshot(sessions?.list)?.byId?.[id]?.blank === true
+      return favorites.has(id) || hostSnapshot(hostSessions(ctx)?.list)?.byId?.[id]?.blank === true
     },
     schedule,
-    follow: () => [source.subscribe(schedule), ...(sessions === null ? [] : [sessions.list.subscribe(schedule)])],
+    sources: () => [source, hostSessions(ctx)?.list],
   })
 
   ui.favoritesFilter = { sync: filter.pass, skipOnContentOnly: true }

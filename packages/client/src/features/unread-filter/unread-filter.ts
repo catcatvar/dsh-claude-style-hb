@@ -23,8 +23,6 @@ const FAVORITES_ACTIONS_SELECTOR = '.dsh-claude-favorites-filter-actions'
 const UNREAD_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 8.5l5.5-4"/></svg>'
 
 export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
-  const status = hostSessionStatus(ctx)
-  const sessions = hostSessions(ctx)
   let disposed = false
   function schedule() {
     if (!disposed) ui.schedule?.()
@@ -40,15 +38,13 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     label: copy('unreadOnly'),
     leftOf: FAVORITES_ACTIONS_SELECTOR,
     keep: (id) => {
-      const live = hostSnapshot(status)?.get(id)
-      const blank = hostSnapshot(sessions?.list)?.byId?.[id]?.blank === true
-      return live?.completionUnread === true || blank
+      const live = hostSnapshot(hostSessionStatus(ctx))
+      const status = live?.get(id)
+      const summary = hostSnapshot(hostSessions(ctx)?.list)?.byId?.[id]
+      return status?.completionUnread === true || summary?.blank === true
     },
     schedule,
-    follow: () => [
-      ...(status === null ? [] : [status.subscribe(schedule)]),
-      ...(sessions === null ? [] : [sessions.list.subscribe(schedule)]),
-    ],
+    sources: () => [hostSessionStatus(ctx), hostSessions(ctx)?.list],
   })
 
   ui.unreadFilter = { sync: filter.pass, skipOnContentOnly: true }
