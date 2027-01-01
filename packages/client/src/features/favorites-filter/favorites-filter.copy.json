@@ -1,4 +1,6 @@
 {
   "favoritesOnly": { "zh": "只看收藏", "en": "Favorites only" },
-  "favoritesOnlyOff": { "zh": "显示全部会话", "en": "Show all sessions" }
+  "favoritesOnlyOff": { "zh": "显示全部会话", "en": "Show all sessions" },
+  "favoritesFilterTitle": { "zh": "只看收藏按钮", "en": "Favorites-only button" },
+  "favoritesFilterDesc": { "zh": "侧栏标题行上显示星标，按下后只留下收藏的会话", "en": "Show the star in the sidebar header; pressing it keeps only favorite sessions" }
 }

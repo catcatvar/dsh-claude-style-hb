@@ -1,3 +1,5 @@
 {
-  "autoOnly": { "zh": "只看自动任务", "en": "Automated tasks only" }
+  "autoOnly": { "zh": "只看自动任务", "en": "Automated tasks only" },
+  "autoFilterTitle": { "zh": "只看自动任务按钮", "en": "Automated-tasks-only button" },
+  "autoFilterDesc": { "zh": "侧栏标题行上显示时钟，按下后只留下有启用中定时任务的会话", "en": "Show the clock in the sidebar header; pressing it keeps only sessions with an active scheduled task" }
 }

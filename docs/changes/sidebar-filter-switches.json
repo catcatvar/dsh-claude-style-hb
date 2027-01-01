@@ -1,0 +1,8 @@
+{
+  "at": "2027-01-01",
+  "group": "fixes",
+  "order": 9,
+  "external": true,
+  "zh": "侧栏三枚筛选按钮（收藏、未读、自动任务）各自有开关，可以在设置里单独关掉",
+  "en": "The three sidebar filter buttons (favorites, unread, automated tasks) each have their own switch so any one can be turned off in the settings"
+}

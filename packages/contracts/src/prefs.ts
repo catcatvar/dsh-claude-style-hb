@@ -470,6 +470,12 @@ export const PREFS = {
   taskbarBadgeSize: { type: 'choice', values: TASKBAR_BADGE_SIZES, default: TASKBAR_BADGE_MEDIUM },
   /** How long a session opened under the unread-only filter stays listed, in minutes (D124). */
   unreadFilterHold: { type: 'choice', values: UNREAD_HOLD_MINUTES, default: UNREAD_HOLD_DEFAULT },
+  /** Whether the sidebar header carries the favorites-only star (D123). */
+  favoritesFilter: { type: 'boolean', default: true },
+  /** Whether the sidebar header carries the unread-only envelope (D124). */
+  unreadFilter: { type: 'boolean', default: true },
+  /** Whether the sidebar header carries the automated-tasks-only clock (D125). */
+  autoFilter: { type: 'boolean', default: true },
 } as const satisfies Record<string, PrefSpec>
 
 /** One preference's key. */

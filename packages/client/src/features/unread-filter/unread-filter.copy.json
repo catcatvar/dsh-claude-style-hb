@@ -1,5 +1,7 @@
 {
   "unreadOnly": { "zh": "只看未读", "en": "Unread only" },
+  "unreadFilterTitle": { "zh": "只看未读按钮", "en": "Unread-only button" },
+  "unreadFilterDesc": { "zh": "侧栏标题行上显示信封，按下后只留下宿主标为未读的会话", "en": "Show the envelope in the sidebar header; pressing it keeps only sessions the host marks unread" },
   "unreadHoldTitle": { "zh": "点开后保留", "en": "Keep after opening" },
   "unreadHoldDesc": { "zh": "只看未读时，打开的会话在列表里再留多久才消失；0 表示立刻消失", "en": "While unread-only is on, how long a session you open stays listed; 0 drops it at once" },
   "unreadHoldOff": { "zh": "立刻消失", "en": "Drop at once" },
