@@ -9,7 +9,7 @@
 - 在未读信封左边加一枚时钟按钮，与另外两枚同一形状（`shared/header-action.css`），落座在未读信封的盒子里侧。按下时按钮进入按下态，并记在浏览器本地（`dsh-claude-style-hb.autoOnly`）。
 - 哪些会话算自动任务，取宿主定时任务目录（`remote:schedule` 的 `catalog()`）：任务状态为 `active`，且投递目标是某个已有会话或首次投递时创建的那个会话（`target.kind !== 'new'` 且 `target.sessionId` 是会话编号）。这与宿主自己给会话行挂时钟标记的判定一致（`shared/scheduled-sessions.ts`）。每次运行都新建会话的任务（`target.kind === 'new'`）没有固定的会话行，不保留任何行；暂停和已结束的任务也不保留。
 - 目录在 `remote:schedule` 服务就绪时读一次，之后每次 `schedule/changed` 与重连（`connection/reset`）再读；读取失败保留上一次结果，并按 2 秒、10 秒、30 秒的间隔重试三次。
-- 筛选沿用 `shared/sidebar-row-filter.ts`：被筛掉的行、外层盒子、空的工作区分组、宿主的「展开其余 N 个会话」按钮、没有可见行的日期标题都用 `data-dsh-claude-filter-hidden` 标记，值里是隐藏它的筛选名字 `auto`。与收藏、未读两枚筛选可以同时打开，各自加删自己的名字。
+- 筛选沿用 `shared/sidebar-row-filter.ts`：被筛掉的行、外层盒子、空的工作区分组、宿主的「展开其余 N 个会话」按钮、没有可见行的日期标题都用 `data-dsh-claude-filter-hidden` 标记，值里是隐藏它的筛选名字 `auto`。与收藏、未读两枚筛选互斥：按下其中一枚时，另外两枚立即关闭并清除各自的隐藏标记（D124）。
 
 ## 后果
 

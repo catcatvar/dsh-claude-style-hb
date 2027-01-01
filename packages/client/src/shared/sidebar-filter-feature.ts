@@ -9,14 +9,26 @@ import { watchSidebar } from './sidebar-watch'
 /**
  * The sidebar list's one-row filters (D123, D124): a button in the workspace
  * header that keeps only the sessions it names, and hides the rest in place.
- * The favorites-only star and the unread-only envelope are the two instances;
- * what each one keeps and how it looks are its own, the rest is here once.
+ * The favorites-only star, the unread-only envelope and the automated-tasks
+ * clock are the instances; what each one keeps and how it looks are its own,
+ * the rest is here once. Only one filter is ever on: switching one on releases
+ * the others at once, so their hidden marks are gone before the new one marks
+ * the list.
  */
 
 /** The bell's box (active-shelf): a filter's button stands immediately left of it. */
 export const BELL_ACTIONS_SELECTOR = '.dsh-claude-active-shelf-actions'
 /** The sidebar slot: the whole column a filter works within. */
 const sidebarSlot = cacheFirstMatch<HTMLElement>(SIDEBAR_SLOT_SELECTOR)
+
+/** One mounted filter, as its siblings know it: whether it is on, and how to switch it off. */
+interface SidebarFilterMember {
+  isOn(): boolean
+  turnOff(): void
+}
+
+/** Every mounted filter: the buttons are mutually exclusive, so one turning on turns the rest off. */
+const members = new Set<SidebarFilterMember>()
 
 export interface SidebarFilterOptions {
   /** The filter's own token in the shared hidden mark. */
@@ -69,6 +81,17 @@ function writeStored(key: string, on: boolean) {
 export function installSidebarFilter(options: SidebarFilterOptions): SidebarFilter {
   let on = readStored(options.storageKey)
 
+  const member: SidebarFilterMember = {
+    isOn: () => on,
+    turnOff() {
+      if (!on) return
+      on = false
+      writeStored(options.storageKey, false)
+      // Clear this filter's own marks now, before the new filter's pass reads the list.
+      pass()
+    },
+  }
+
   const seat = createHeaderSeat({
     boxClassName: options.boxClassName,
     label: options.label,
@@ -81,6 +104,11 @@ export function installSidebarFilter(options: SidebarFilterOptions): SidebarFilt
       onClick: () => {
         on = !on
         writeStored(options.storageKey, on)
+        if (on) {
+          for (const other of members) {
+            if (other !== member) other.turnOff()
+          }
+        }
         options.schedule()
       },
     }),
@@ -107,11 +135,17 @@ export function installSidebarFilter(options: SidebarFilterOptions): SidebarFilt
   const headerWatch = observeMatches<HTMLElement>(SECTION_HEADER_SELECTOR, () => options.schedule())
   const stopWatch = watchSidebar(() => options.schedule())
   const stops = [...options.follow(), stopWatch, () => { headerWatch.release() }]
+  // A page reloaded with several filters stored as on keeps only the last installed.
+  if (on) {
+    for (const other of members) other.turnOff()
+  }
+  members.add(member)
   options.schedule()
 
   return {
     pass,
     dispose() {
+      members.delete(member)
       for (const stop of stops) stop()
       seat.dispose()
     },
