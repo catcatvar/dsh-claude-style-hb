@@ -1,0 +1,7 @@
+/* The sidebar list's row filters (D123, D124): a row, its wrapper, an empty
+   workspace group, the overflow button or a date heading a filter hides is
+   marked with the shared attribute (shared/sidebar-row-filter.ts) and turned
+   off here. The mark is the filters' own; the host's own nodes stay mounted. */
+body[data-dsh-claude-style] [data-dsh-claude-filter-hidden] {
+  display: none;
+}

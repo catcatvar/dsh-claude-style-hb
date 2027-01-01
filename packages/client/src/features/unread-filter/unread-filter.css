@@ -1,0 +1,4 @@
+/* The unread-only filter (D124): a button in the sidebar's workspace header,
+   left of the favorites star. Its shape, hover, focus and pressed plate live
+   in shared/header-action.css (with the box it stands in), the hidden rows in
+   shared/sidebar-filter.css; nothing is this filter's alone to draw. */

@@ -126,7 +126,7 @@ export function createHeaderSeat(options: {
         return
       }
       if (box === null) {
-        box = buildElement('div', options.boxClassName)
+        box = buildElement('div', `dsh-claude-header-actions ${options.boxClassName}`)
         box.setAttribute(QUIET_ATTR, '')
         trigger = options.build()
         // The button is the skin's own; the tooltip is the host's, whose anchor

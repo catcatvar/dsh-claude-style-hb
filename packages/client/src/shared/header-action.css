@@ -4,6 +4,14 @@
    - 悬停与焦点与宿主标题行的图标按钮一致；
    - 按下态由各功能自己的规则画（它们取同一个配色卡的强调色）。 */
 
+/* The boxes the header controls stand in: one row, on the host buttons' own
+   centre line, however many controls share the box. */
+body[data-dsh-claude-style] .dsh-claude-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
 body[data-dsh-claude-style] .dsh-claude-header-action {
   position: relative;
   display: inline-flex;
@@ -30,6 +38,12 @@ body[data-dsh-claude-style] .dsh-claude-header-action:hover {
 body[data-dsh-claude-style] .dsh-claude-header-action:focus-visible {
   outline: 2px solid var(--dsw-alias-brand-primary);
   outline-offset: 1px;
+}
+
+/* 一枚切换按钮开着时的按下态：墨色与背光取配色卡自己的强调色。 */
+body[data-dsh-claude-style] .dsh-claude-header-action[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent);
+  color: var(--dsw-alias-brand-primary);
 }
 
 body[data-dsh-claude-style] .dsh-claude-header-action-icon {

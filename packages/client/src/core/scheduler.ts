@@ -74,6 +74,7 @@ export interface Handles {
   activeShelf: FeatureHandle
   dateGroups: FeatureHandle
   favoritesFilter: FeatureHandle
+  unreadFilter: FeatureHandle
   widthHandle: FeatureHandle
 }
 

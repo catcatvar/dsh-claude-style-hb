@@ -1,0 +1,8 @@
+{
+  "at": "2027-01-01",
+  "group": "new",
+  "order": 5,
+  "external": true,
+  "zh": "侧栏只看未读的信封按钮，放在只看收藏左边，按下后列表只留未读的会话",
+  "en": "An unread-only button in the sidebar header, left of the favorites star, that keeps only unread sessions in the list"
+}
