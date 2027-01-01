@@ -504,6 +504,12 @@ body[data-dsh-claude-style] [data-dsh-claude-part~="project-row"] [data-dsh-clau
 body[data-dsh-claude-style]:not([data-dsh-claude-workspace-folder]) [data-dsh-claude-part~="project-row"] [data-dsh-claude-part~="row-folder"] {
   display: none;
 }
+/* The host's own sheet takes the folder glyph away on hover and shows the chevron
+   in its place; a reader who turned the glyph on wants it to stay, so it is put
+   back at the same moment the host takes it away. */
+body[data-dsh-claude-style][data-dsh-claude-workspace-folder] [data-dsh-claude-part~="project-row"]:hover [data-dsh-claude-part~="row-folder"] {
+  display: inline-flex;
+}
 /* Title left, dropdown arrow beside it. The label takes its content width and
    yields past it, which keeps the hover actions inside the column. */
 body[data-dsh-claude-style] [data-dsh-claude-part~="project-row"] {
