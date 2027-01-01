@@ -1,5 +1,6 @@
-import { hostSessions, hostSessionStatus, hostSnapshot } from '@dsh-claude-style/engine/host'
+import { hostSessions, hostSessionStatus, hostSnapshot, hostWorkspaces } from '@dsh-claude-style/engine/host'
 import { installSidebarFilter } from '../../shared/sidebar-filter-feature'
+import { keptWorkspaceGroups } from '../../shared/sidebar-filter-groups'
 import { copy } from './copy'
 import type { HostContext } from '@dsh-claude-style/engine/host'
 import type { FeatureUi } from '../../core/feature'
@@ -28,6 +29,14 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     if (!disposed) ui.schedule?.()
   }
 
+  /** The host's own unread mark: finished unread, or a blank placeholder row. */
+  const keepUnread = (id: string) => {
+    const live = hostSnapshot(hostSessionStatus(ctx))
+    const status = live?.get(id)
+    const summary = hostSnapshot(hostSessions(ctx)?.list)?.byId?.[id]
+    return status?.completionUnread === true || summary?.blank === true
+  }
+
   const filter = installSidebarFilter({
     token: 'unread',
     storageKey: 'dsh-claude-style-hb.unreadOnly',
@@ -37,14 +46,10 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     svg: UNREAD_SVG,
     label: copy('unreadOnly'),
     leftOf: FAVORITES_ACTIONS_SELECTOR,
-    keep: (id) => {
-      const live = hostSnapshot(hostSessionStatus(ctx))
-      const status = live?.get(id)
-      const summary = hostSnapshot(hostSessions(ctx)?.list)?.byId?.[id]
-      return status?.completionUnread === true || summary?.blank === true
-    },
+    keep: keepUnread,
     schedule,
-    sources: () => [hostSessionStatus(ctx), hostSessions(ctx)?.list],
+    sources: () => [hostSessionStatus(ctx), hostSessions(ctx)?.list, hostWorkspaces(ctx)?.list],
+    groups: () => keptWorkspaceGroups(ctx, keepUnread),
   })
 
   ui.unreadFilter = { sync: filter.pass, skipOnContentOnly: true }

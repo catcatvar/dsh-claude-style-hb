@@ -1,6 +1,7 @@
-import { hostSessions, hostSnapshot } from '@dsh-claude-style/engine/host'
+import { hostSessions, hostWorkspaces, hostSnapshot } from '@dsh-claude-style/engine/host'
 import { createFavoritesSource } from '../../shared/favorites-source'
 import { BELL_ACTIONS_SELECTOR, installSidebarFilter } from '../../shared/sidebar-filter-feature'
+import { keptWorkspaceGroups } from '../../shared/sidebar-filter-groups'
 import { copy } from './copy'
 import type { HostContext } from '@dsh-claude-style/engine/host'
 import type { FeatureUi } from '../../core/feature'
@@ -27,6 +28,12 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     if (!disposed) ui.schedule?.()
   }
 
+  /** The stored favorites list, or a blank placeholder row. */
+  const keepFavorites = (id: string) => {
+    const favorites = new Set(source.ids())
+    return favorites.has(id) || hostSnapshot(hostSessions(ctx)?.list)?.byId?.[id]?.blank === true
+  }
+
   const filter = installSidebarFilter({
     token: 'favorites',
     storageKey: 'dsh-claude-style-hb.favoritesOnly',
@@ -36,12 +43,10 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     svg: STAR_SVG,
     label: copy('favoritesOnly'),
     leftOf: BELL_ACTIONS_SELECTOR,
-    keep: (id) => {
-      const favorites = new Set(source.ids())
-      return favorites.has(id) || hostSnapshot(hostSessions(ctx)?.list)?.byId?.[id]?.blank === true
-    },
+    keep: keepFavorites,
     schedule,
-    sources: () => [source, hostSessions(ctx)?.list],
+    sources: () => [source, hostSessions(ctx)?.list, hostWorkspaces(ctx)?.list],
+    groups: () => keptWorkspaceGroups(ctx, keepFavorites),
   })
 
   ui.favoritesFilter = { sync: filter.pass, skipOnContentOnly: true }

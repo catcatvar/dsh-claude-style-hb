@@ -1,0 +1,8 @@
+{
+  "at": "2027-01-01",
+  "group": "fixes",
+  "order": 7,
+  "external": true,
+  "zh": "侧栏筛选在收起的工作区上也能保留含符合条件会话的工作区分组",
+  "en": "Sidebar filters keep a collapsed workspace group visible when the workspace holds a kept session"
+}

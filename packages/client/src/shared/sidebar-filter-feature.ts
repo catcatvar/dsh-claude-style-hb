@@ -59,6 +59,8 @@ export interface SidebarFilterOptions {
    * rather than mutated, so a service is never captured once at install.
    */
   sources(): readonly (AnnouncingSource | null | undefined)[]
+  /** The workspace groups holding a kept session while this filter is on, from the host's lists; null while unavailable. */
+  groups(): ReadonlySet<string> | null
 }
 
 export interface SidebarFilter {
@@ -135,7 +137,8 @@ export function installSidebarFilter(options: SidebarFilterOptions): SidebarFilt
     const trigger = seat.trigger()
     if (trigger !== null) setAttributeIfChanged(trigger, 'aria-pressed', String(on))
     const sidebar = sidebarSlot()
-    if (sidebar !== null) applySidebarRowFilter(sidebar, options.token, on, options.keep)
+    const groups = on ? options.groups() : null
+    if (sidebar !== null) applySidebarRowFilter(sidebar, options.token, on, options.keep, groups)
   }
 
   /** The header rows the bus knows: a rebuilt header brings the button back with it. */

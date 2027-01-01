@@ -1,4 +1,5 @@
-import { hostRemote, hostRemoteSchedule, injectAssociatedService } from '@dsh-claude-style/engine/host'
+import { hostRemote, hostRemoteSchedule, hostSessions, hostWorkspaces, injectAssociatedService } from '@dsh-claude-style/engine/host'
+import { keptWorkspaceGroups } from '../../shared/sidebar-filter-groups'
 import { installSidebarFilter } from '../../shared/sidebar-filter-feature'
 import { scheduledSessionIds } from '../../shared/scheduled-sessions'
 import { copy } from './copy'
@@ -96,6 +97,9 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   }
   const stopReset = ctx.on?.('connection/reset', reload) ?? null
 
+  /** The sessions an active scheduled task delivers to. */
+  const keepAuto = (id: string) => kept.has(id)
+
   const filter = installSidebarFilter({
     token: 'auto',
     storageKey: 'dsh-claude-style-hb.autoOnly',
@@ -105,9 +109,10 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     svg: AUTO_SVG,
     label: copy('autoOnly'),
     leftOf: UNREAD_ACTIONS_SELECTOR,
-    keep: (id) => kept.has(id),
+    keep: keepAuto,
     schedule,
-    sources: () => [],
+    sources: () => [hostSessions(ctx)?.list, hostWorkspaces(ctx)?.list],
+    groups: () => keptWorkspaceGroups(ctx, keepAuto),
   })
 
   ui.autoFilter = { sync: filter.pass, skipOnContentOnly: true }

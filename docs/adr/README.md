@@ -50,6 +50,7 @@
 | [D123](D123-favorites-filter.md) | 侧栏的只看收藏筛选 |  |
 | [D124](D124-unread-filter.md) | 侧栏的只看未读筛选 |  |
 | [D125](D125-auto-filter.md) | 侧栏的只看自动任务筛选 |  |
+| [D126](D126-filter-collapsed-groups.md) | 筛选保留收起的工作区分组 |  |
 
 ## 作废的编号
 

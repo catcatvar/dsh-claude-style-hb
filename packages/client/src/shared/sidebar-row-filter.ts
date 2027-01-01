@@ -1,4 +1,4 @@
-import { SESSION_ROW_KEY_ATTRIBUTE, SESSION_ROW_SELECTOR } from '@dsh-claude-style/contracts/dom'
+import { SESSION_ROW_KEY_ATTRIBUTE, SESSION_ROW_SELECTOR, WORKSPACE_ROW_SELECTOR } from '@dsh-claude-style/contracts/dom'
 
 /**
  * The sidebar list's row filters (D123, D124): the favorites-only star and the
@@ -47,17 +47,29 @@ function headingHasRow(heading: HTMLElement): boolean {
   return false
 }
 
+/** The group key of a workspace section: its own workspace row's key, '' for the ungrouped bucket, null without one. */
+function groupKeyOf(section: HTMLElement): string | null {
+  const row = section.querySelector<HTMLElement>(WORKSPACE_ROW_SELECTOR)
+  if (row === null) return null
+  const key = row.getAttribute(SESSION_ROW_KEY_ATTRIBUTE) ?? ''
+  return key.startsWith('workspace:') ? key.slice('workspace:'.length) : null
+}
+
 /**
  * Mark the list for one filter. `keep` says whether a session stays visible
  * while the filter is on; with the filter off every row it marked is released.
  * Empty group sections, the host's overflow button and date headings with no
- * visible row beneath them follow the filter.
+ * visible row beneath them follow the filter. A group section whose workspace
+ * stands closed renders no session rows at all, so `keptGroups` names the
+ * groups that hold a kept session by the host's own lists (D126); such a
+ * section stays visible with only its workspace row.
  */
 export function applySidebarRowFilter(
   sidebar: HTMLElement,
   token: string,
   active: boolean,
   keep: (id: string) => boolean,
+  keptGroups?: ReadonlySet<string> | null,
 ): void {
   for (const row of sidebar.querySelectorAll<HTMLElement>(SESSION_ROW_SELECTOR)) {
     const key = row.getAttribute(SESSION_ROW_KEY_ATTRIBUTE) ?? ''
@@ -69,7 +81,9 @@ export function applySidebarRowFilter(
   for (const section of sidebar.querySelectorAll<HTMLElement>(GROUP_SECTION_SELECTOR)) {
     const hasRow = [...section.querySelectorAll<HTMLElement>(SESSION_ROW_SELECTOR)]
       .some(row => row.parentElement !== null && !row.parentElement.hasAttribute(FILTER_HIDDEN_ATTRIBUTE))
-    setFilterHidden(section, token, active && !hasRow)
+    const groupKey = keptGroups === null || keptGroups === undefined ? null : groupKeyOf(section)
+    const keptGroup = groupKey !== null && keptGroups !== null && keptGroups !== undefined && keptGroups.has(groupKey)
+    setFilterHidden(section, token, active && !hasRow && !keptGroup)
   }
   for (const button of sidebar.querySelectorAll<HTMLElement>(OVERFLOW_SELECTOR)) setFilterHidden(button, token, active)
   for (const heading of sidebar.querySelectorAll<HTMLElement>(DATE_HEADER_SELECTOR)) {
