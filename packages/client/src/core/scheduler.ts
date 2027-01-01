@@ -75,6 +75,7 @@ export interface Handles {
   dateGroups: FeatureHandle
   favoritesFilter: FeatureHandle
   unreadFilter: FeatureHandle
+  autoFilter: FeatureHandle
   widthHandle: FeatureHandle
 }
 

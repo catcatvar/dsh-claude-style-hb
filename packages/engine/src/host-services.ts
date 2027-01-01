@@ -7,6 +7,7 @@
 import type { HostPermissionModesService } from '@dsh-claude-style/contracts/permission-modes'
 import type { HostAccountService } from '@dsh-claude-style/contracts/account'
 import type { HostAgentTeamsRemote, HostBundleListAnswer, HostChatTarget, HostConfigFormsService, HostContextMenusService, HostConversationService, HostInventoryAnswer, HostLocaleService, HostModelDirectoriesService, HostPluginBundle, HostPluginPackagesSnapshot, HostPluginSectionGroup, HostPluginSectionNavigation, HostServiceLookup, HostSession, HostSessionRenameAnswer, HostSessionsService, HostSessionStatusService, HostShortcutsService, HostSidebarPins, HostSlotOptions, HostSlotsService, HostSnapshotSource, HostUiConversationService, HostUiSessionService, HostUiWorkspaceService, HostWorkspacesService, HostWorkspaceViewStore } from '@dsh-claude-style/contracts/services'
+import type { HostScheduleRemote } from '@dsh-claude-style/contracts/schedule'
 // Bundled into the client artifact by esbuild (`HOST_PACKAGES` does not externalize it),
 // so devDependencies must stay aligned with the supported host API (>=0.4.0-alpha.2).
 import { fileAddressFor } from '@deepseek-ai/dsh-util-workspace-path'
@@ -223,6 +224,15 @@ export function hostRenameSession(lookup: HostServiceLookup | null | undefined, 
 
 export function hostRemotePermissionPresets(lookup: HostServiceLookup | null | undefined): HostValue {
   return associatedService(lookup, 'remote.permissionPresets')
+}
+
+/** The scheduled-task remote: its catalog lists every task the host holds; null where the host carries no schedule plugin. */
+export function hostRemoteSchedule(lookup: HostServiceLookup | null | undefined): HostScheduleRemote | null {
+  const facet = associatedService(lookup, 'remote.schedule')
+  if (facet !== null && facet !== undefined) return facet as HostScheduleRemote
+  const root = hostRemote(lookup)
+  const schedule = root?.schedule as HostScheduleRemote | undefined
+  return schedule ?? null
 }
 
 export function hostWorkspaces(lookup: HostServiceLookup | null | undefined): HostWorkspacesService | null {

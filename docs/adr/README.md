@@ -49,6 +49,7 @@
 | [D122](D122-favorites-shelf.md) | 收藏夹是一个只读分组 |  |
 | [D123](D123-favorites-filter.md) | 侧栏的只看收藏筛选 |  |
 | [D124](D124-unread-filter.md) | 侧栏的只看未读筛选 |  |
+| [D125](D125-auto-filter.md) | 侧栏的只看自动任务筛选 |  |
 
 ## 作废的编号
 

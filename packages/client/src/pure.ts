@@ -116,3 +116,4 @@ export { notificationPermission, notificationTag } from './features/attention-no
 export { runningWorkspaces } from './features/sidebar-status/running-groups'
 export { composerViewportGap } from './features/composer/visual-viewport'
 export { initialStreamArrival, nextStreamArrival } from './features/chat-follow/stream-arrival'
+export { scheduledSessionIds } from './shared/scheduled-sessions'

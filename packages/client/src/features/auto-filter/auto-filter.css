@@ -1,0 +1,5 @@
+/* The automated-tasks-only filter (D125): a clock in the sidebar's workspace
+   header, left of the unread envelope. Its shape, hover, focus and pressed
+   plate live in shared/header-action.css (with the box it stands in), the
+   hidden rows in shared/sidebar-filter.css; nothing is this filter's alone
+   to draw. */
