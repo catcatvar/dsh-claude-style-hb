@@ -69,6 +69,39 @@ Where the host declares the matching native slots, the home greeting headline, t
 
 Import a directory or ZIP under Appearance → Mascot to pin a local character or switch by model. Packs reuse existing scenes with default action rotation, ping-pong frames, clips, a shared reference height and optional audio. The plugin bundles no third-party character artwork and executes no pack code. See [Local mascot packs](docs/MASCOT-PACKS.md) for the format and storage contract.
 
+## New features
+
+These are additions `catcatvar/dsh-claude-style-hb` makes on top of the upstream theme; each has its own switch in the settings and none gets in the way by default.
+
+### Prompt stash and polish
+
+- **Prompt stash**: `Ctrl/Cmd+S` puts the current draft away and empties the composer; press it again on an empty composer to bring the newest one back and focus it. Drafts are kept per session, up to 10 per session, text only, in this browser. The composer toolbar carries a matching button whose hover menu lists the stashed drafts; press one to put it back.
+- **Prompt polish**: `Ctrl/Cmd+Shift+P` rewrites the draft with the model the host is configured with; press it again to put your own text back. Styles: natural prose, a structured brief, an engineering task. The rewrite runs on the host half, so the model and its credential never leave the host.
+
+### Sound manager
+
+Pick a voice for each of the three moments — a finished turn, a permission prompt, a question from the model — with a preview button, plus one trigger (off / only unfocused / always) and a volume slider.
+
+### Taskbar unread badge
+
+Shows on the Windows taskbar icon how many sessions wait for you, with a choice of colour and size. Drawn by the host half.
+
+### Sidebar filters
+
+Three filter buttons sit on the workspace heading: favorites only (star), unread only (envelope), automated tasks only (clock). Only one is in force at a time, and each can be switched off in the settings.
+
+- Under unread only, a session you open stays listed for a while instead of vanishing at once; set how long under Keep after opening (3 minutes by default, up to 30 minutes, or drop at once).
+- Filters keep a collapsed workspace group visible when that workspace holds a matching session.
+
+### Favorites shelf
+
+Lists your favorite sessions at the top of the sidebar and lets you dispatch a task to them directly.
+
+### Appearance details
+
+- **Workspace folder icon**: show the host's own folder glyph on every workspace row, kept on hover; off by default, when only the current workspace's glyph shows.
+- **Ongoing marker colour**: choose the colour of the running-conversation ring and breathing dot under Motion settings; leave it empty to follow the theme.
+
 ## Installation
 
 Add the package name from the official Plugins page, or install from a terminal:
