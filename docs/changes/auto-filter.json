@@ -1,8 +1,0 @@
-{
-  "at": "2027-01-01",
-  "group": "new",
-  "order": 6,
-  "external": true,
-  "zh": "侧栏只看自动任务的时钟按钮，放在只看未读左边，按下后列表只留启用中定时任务投递的会话",
-  "en": "An automated-tasks-only clock button in the sidebar header, left of the unread envelope, that keeps only sessions an active scheduled task delivers to"
-}

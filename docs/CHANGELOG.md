@@ -2,6 +2,48 @@
 
 All notable changes to `dsh-claude-style` are documented here, newest first.
 
+## [0.26.0] - 2027-01-02
+
+[中文](#cn-0.26.0) | [English](#en-0.26.0)
+
+<h3 id="cn-0.26.0">新增功能</h3>
+
+- Windows 任务栏未读角标，显示等待你处理的会话数量，可选颜色与大小
+- 提示音管理，三个时刻各自选音色并可试听，另有触发时机与音量
+- 提示词暂存与润色，Ctrl+S 收起草稿，Ctrl+Shift+P 借宿主模型改写
+- 收藏夹，在侧边栏顶部列出已收藏的会话并可直接给它们下达任务
+- 侧栏只看收藏的星标按钮，放在日期铃铛左边，按下后列表只留收藏的会话
+- 侧栏只看未读的信封按钮，放在只看收藏左边，按下后列表只留未读的会话
+- 侧栏只看自动任务的时钟按钮，放在只看未读左边，按下后列表只留启用中定时任务投递的会话
+- 侧栏工作区行前面可以显示文件夹图标，设置里新增同名开关，默认关闭时只保留当前工作区那一个
+- 进行中对话的动效（圆环、呼吸点）可以设置颜色，在设置的动效页选择，留空跟随主题
+
+### 问题修复
+
+- 侧栏筛选在收起的工作区上也能保留含符合条件会话的工作区分组
+- 只看未读时，刚打开的会话在列表里多留一段可设置的时间，不再一点开就消失
+- 侧栏三枚筛选按钮（收藏、未读、自动任务）各自有开关，可以在设置里单独关掉
+- 只看未读也保留运行中的会话；运行结束变已读后同样按「点开后保留」的时长再离开列表
+
+<h3 id="en-0.26.0">New Features</h3>
+
+- A Windows taskbar unread badge showing how many sessions wait on you, with its own colour and size
+- Cue management with a voice and a preview per moment, plus a trigger and a volume
+- Prompt stash and polish, Ctrl+S puts a draft away and Ctrl+Shift+P rewrites it with the host's own model
+- Favorites shelf listing the favorite sessions at the top of the sidebar, with a task input on each row
+- A favorites-only star in the sidebar header, left of the date bell, that keeps only favorite sessions in the list
+- An unread-only button in the sidebar header, left of the favorites star, that keeps only unread sessions in the list
+- An automated-tasks-only clock button in the sidebar header, left of the unread envelope, that keeps only sessions an active scheduled task delivers to
+- Workspace rows can carry the host's own folder glyph, with a matching settings switch; off keeps only the current workspace's glyph
+- The colour of the ongoing-conversation marker (the spinning ring and the breathing dot) can be chosen on the Motion settings tab; empty keeps the theme's own
+
+### Bug Fixes
+
+- Sidebar filters keep a collapsed workspace group visible when the workspace holds a kept session
+- Under the unread-only filter, a session you just opened stays listed for a configurable while instead of vanishing at once
+- The three sidebar filter buttons (favorites, unread, automated tasks) each have their own switch so any one can be turned off in the settings
+- The unread-only filter also keeps running sessions, and a session that finishes and becomes read still leaves after the configured grace
+
 ## [0.25.0] - 2026-12-29
 
 [中文](#cn-0.25.0) | [English](#en-0.25.0)
