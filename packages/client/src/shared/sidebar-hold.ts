@@ -7,6 +7,15 @@
  */
 
 /**
+ * Whether one session's live status reads as unread for the filter (D124): the host
+ * marks it finished and unread, or it is still running. A running conversation has
+ * not been read to the end yet, so it belongs in the same list as the unread ones.
+ */
+export function unreadLike(status: { running?: boolean, completionUnread?: boolean } | null | undefined): boolean {
+  return status?.completionUnread === true || status?.running === true
+}
+
+/**
  * The sessions to keep listed although they are no longer unread.
  *
  * `previous` is the unread set the last pass read and `current` the one this pass

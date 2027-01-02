@@ -1,0 +1,8 @@
+{
+  "at": "2027-01-02",
+  "group": "fixes",
+  "order": 9,
+  "external": true,
+  "zh": "只看未读也保留运行中的会话；运行结束变已读后同样按「点开后保留」的时长再离开列表",
+  "en": "The unread-only filter also keeps running sessions, and a session that finishes and becomes read still leaves after the configured grace"
+}

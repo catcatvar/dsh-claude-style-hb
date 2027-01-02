@@ -1,6 +1,6 @@
 import { hostSessions, hostSessionStatus, hostSnapshot, hostWorkspaces } from '@dsh-claude-style/engine/host'
 import { readPrefs } from '../../core/prefs'
-import { nextExpiry, nextHold, withinHold } from '../../shared/sidebar-hold'
+import { nextExpiry, nextHold, unreadLike, withinHold } from '../../shared/sidebar-hold'
 import { installSidebarFilter } from '../../shared/sidebar-filter-feature'
 import { keptWorkspaceGroups } from '../../shared/sidebar-filter-groups'
 import { copy } from './copy'
@@ -50,12 +50,12 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     return Number.isFinite(minutes) && minutes > 0 ? minutes * 60_000 : 0
   }
 
-  /** Every session the host marks unread right now. */
+  /** Every session that reads as unread right now: finished unread, or still running. */
   function unreadNow(): Set<string> {
     const out = new Set<string>()
     const live = hostSnapshot(hostSessionStatus(ctx))
     if (live === null) return out
-    for (const [id, status] of live) if (status?.completionUnread === true) out.add(id)
+    for (const [id, status] of live) if (unreadLike(status)) out.add(id)
     return out
   }
 
@@ -68,7 +68,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     const live = hostSnapshot(hostSessionStatus(ctx))
     const status = live?.get(id)
     const summary = hostSnapshot(hostSessions(ctx)?.list)?.byId?.[id]
-    if (status?.completionUnread === true || summary?.blank === true) return true
+    if (unreadLike(status) || summary?.blank === true) return true
     return withinHold(held, id, passNow, holdMs)
   }
 

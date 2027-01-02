@@ -7,7 +7,7 @@
  * @risk A session opened under the filter disappears at once, or one that is unread again is held back from the list, or a stale mark pins a read session there forever.
  */
 import { expect, test } from 'vitest'
-import { nextExpiry, nextHold, withinHold } from '@dsh-claude-style/client/pure'
+import { nextExpiry, nextHold, unreadLike, withinHold } from '@dsh-claude-style/client/pure'
 
 const MINUTE = 60_000
 
@@ -46,4 +46,14 @@ test('a held session reads as kept until its mark runs out', () => {
 test('the next expiry is the earliest mark that runs out', () => {
   expect(nextExpiry(hold([['a', 0], ['b', 5 * MINUTE]]), 3 * MINUTE)).toBe(3 * MINUTE)
   expect(nextExpiry(hold(), 3 * MINUTE)).toBeNull()
+})
+
+test('a running session reads as unread, whether or not it finished one', () => {
+  expect(unreadLike({ running: true })).toBe(true)
+  expect(unreadLike({ completionUnread: true })).toBe(true)
+  expect(unreadLike({ running: true, completionUnread: true })).toBe(true)
+  expect(unreadLike({ running: false, completionUnread: false })).toBe(false)
+  expect(unreadLike({})).toBe(false)
+  expect(unreadLike(null)).toBe(false)
+  expect(unreadLike(undefined)).toBe(false)
 })
