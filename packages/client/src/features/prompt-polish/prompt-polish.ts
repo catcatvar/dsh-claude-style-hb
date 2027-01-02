@@ -2,7 +2,8 @@ import { PROMPT_POLISH_PATH } from '@dsh-claude-style/contracts/routes'
 import { COMPOSER_PRIMARY_BUTTON_SELECTOR } from '@dsh-claude-style/contracts/dom'
 import { liveCopy } from '../../core/i18n'
 import { readHostJson } from '@dsh-claude-style/engine/resource'
-import { observeMatches, subscribeMutations } from '@dsh-claude-style/engine/bus'
+import { observeMatches, observeSize, subscribeMutations } from '@dsh-claude-style/engine/bus'
+import { writeBodyProperty } from '@dsh-claude-style/engine/body-properties'
 import { readPrefs } from '../../core/prefs'
 import { currentComposer } from '../../shared/composer-draft'
 import { copy } from './copy'
@@ -10,6 +11,9 @@ import type { PromptPolishAnswer } from '@dsh-claude-style/contracts/prompt'
 import type { HostContext } from '@dsh-claude-style/engine/host'
 import type { FeatureUi } from '../../core/feature'
 import type manifest from './prompt-polish.manifest'
+
+/** The rewrite button's own width plus the gap after it, so the stashed-draft button beside it knows where to stand. */
+const POLISH_OFFSET_VAR = '--dsh-claude-polish-offset'
 
 /** The draft a rewrite replaced, and the text it became, so one pair can be undone. */
 interface Rewrite {
@@ -154,11 +158,20 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
     if (button.textContent !== text) button.textContent = text
   }, ctx)
   const unmount = mountPolishButton(button)
+  // The stashed-draft button stands to the left of this one (shared/prompt-tools.css),
+  // so its right offset follows the width the rewrite button is measured at; a wording
+  // change moves the width and the observer writes the new one.
+  const stopMeasure = observeSize(button, () => {
+    if (!button.isConnected) return
+    writeBodyProperty(POLISH_OFFSET_VAR, `${button.offsetWidth + 4}px`)
+  })
   ui.promptPolish = {}
 
   return () => {
     disposed = true
     window.removeEventListener('keydown', onKeyDown, true)
+    stopMeasure()
+    writeBodyProperty(POLISH_OFFSET_VAR, null)
     stopWording()
     unmount()
     delete ui.promptPolish
